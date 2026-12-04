@@ -138,7 +138,19 @@
 <span class="k">fi</span>
 
 <span class="nb">let</span><span class="w"> </span><span class="nv">w</span><span class="o">=</span>w-<span class="si">${#</span><span class="nv">replacement</span><span class="si">}</span>
-awk<span class="w"> </span>-v<span class="w"> </span><span class="nv">w</span><span class="o">=</span><span class="s2">"</span><span class="nv">$w</span><span class="s2">"</span><span class="w"> </span>-v<span class="w"> </span><span class="nv">r</span><span class="o">=</span><span class="s2">"</span><span class="nv">$replacement</span><span class="s2">"</span><span class="w"> </span><span class="s1">'length($0) &gt; w { $0 = substr($0, 1, w) r } 1'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
+awk<span class="w"> </span>-v<span class="w"> </span><span class="nv">w</span><span class="o">=</span><span class="s2">"</span><span class="nv">$w</span><span class="s2">"</span><span class="w"> </span>-v<span class="w"> </span><span class="nv">r</span><span class="o">=</span><span class="s2">"</span><span class="nv">$replacement</span><span class="s2">"</span><span class="w"> </span><span class="s1">'</span>
+<span class="s1">function vislen(s,   t) { t = s; gsub(/\033\[[0-9;]*[A-Za-z]/, "", t); return length(t) }</span>
+<span class="s1">vislen($0) &gt; w {</span>
+<span class="s1">    limit = w - length(r); line = $0; res = ""; vis = 0</span>
+<span class="s1">    while (line != "" &amp;&amp; vis &lt; limit) {</span>
+<span class="s1">        if (match(line, /^\033\[[0-9;]*[A-Za-z]/)) {</span>
+<span class="s1">            res = res substr(line, 1, RLENGTH); line = substr(line, RLENGTH + 1)</span>
+<span class="s1">        } else {</span>
+<span class="s1">            res = res substr(line, 1, 1); line = substr(line, 2); vis++</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">    $0 = res "\033[0m" r</span>
+<span class="s1">} 1'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
 </code></pre></div>
         </div>
       </article>
@@ -157,7 +169,7 @@ awk<span class="w"> </span>-v<span class="w"> </span><span class="nv">w</span><s
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: November 27, 2026</p>
+      <p>Last updated: December 04, 2026</p>
     </footer>
 
     <div class="scroll-container">
