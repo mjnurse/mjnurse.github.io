@@ -110,28 +110,28 @@
 <td>Run last command</td>
 </tr>
 <tr>
-<td><code>!*:p</code></td>
-<td>Print out what !* would substitute</td>
-</tr>
-<tr>
-<td><code>!*</code></td>
-<td>The previous command except for the first word (e.g., if you type find some_file.txt /, then !* would give you some_file.txt /)</td>
+<td><code>!$</code></td>
+<td>The last word of the previous command (same as ALT+.)</td>
 </tr>
 <tr>
 <td><code>!$:p</code></td>
 <td>Print out the word that !$ would substitute</td>
 </tr>
 <tr>
-<td><code>!$</code></td>
-<td>The last word of the previous command (same as ALT+.)</td>
+<td><code>!*</code></td>
+<td>The previous command except for the first word (e.g., if you type find some_file.txt /, then !* would give you some_file.txt /)</td>
 </tr>
 <tr>
-<td><code>!blah:p</code></td>
-<td>Print out the command that !blah would run (also adds it as the latest command in the command history</td>
+<td><code>!*:p</code></td>
+<td>Print out what !* would substitute</td>
 </tr>
 <tr>
 <td><code>!blah</code></td>
 <td>Run the most recent command that starts with blah</td>
+</tr>
+<tr>
+<td><code>!blah:p</code></td>
+<td>Print out the command that !blah would run (also adds it as the latest command in the command history</td>
 </tr>
 </tbody>
 </table>
@@ -243,10 +243,6 @@
 <td>Use the last word of the previous command</td>
 </tr>
 <tr>
-<td><code>CTRL+_</code></td>
-<td>Undo last command</td>
-</tr>
-<tr>
 <td><code>CTRL+G</code></td>
 <td>Escape from history searching mode</td>
 </tr>
@@ -265,6 +261,10 @@
 <tr>
 <td><code>CTRL+R</code></td>
 <td>Search the history backwards</td>
+</tr>
+<tr>
+<td><code>CTRL+_</code></td>
+<td>Undo last command</td>
 </tr>
 </tbody>
 </table>
@@ -330,16 +330,8 @@
 <td>Publish</td>
 </tr>
 <tr>
-<td><code>CTRL+h</code></td>
-<td>Find / Replace</td>
-</tr>
-<tr>
-<td><code>CTRL+k</code></td>
-<td>Insert link</td>
-</tr>
-<tr>
-<td><code>CTRL+m</code></td>
-<td>Insert files &amp; images</td>
+<td><code>CTRL+SHIFT+I</code></td>
+<td>Insert table</td>
 </tr>
 <tr>
 <td><code>CTRL+SHIFT+a</code></td>
@@ -358,10 +350,6 @@
 <td>Preview</td>
 </tr>
 <tr>
-<td><code>CTRL+SHIFT+I</code></td>
-<td>Insert table</td>
-</tr>
-<tr>
 <td><code>CTRL+SHIFT+n</code></td>
 <td>Numbered list</td>
 </tr>
@@ -370,12 +358,20 @@
 <td>Strikethrough</td>
 </tr>
 <tr>
-<td><code>CTRL+y</code></td>
-<td>Redo</td>
+<td><code>CTRL+h</code></td>
+<td>Find / Replace</td>
 </tr>
 <tr>
-<td><code>e</code></td>
-<td>Open the editor</td>
+<td><code>CTRL+k</code></td>
+<td>Insert link</td>
+</tr>
+<tr>
+<td><code>CTRL+m</code></td>
+<td>Insert files &amp; images</td>
+</tr>
+<tr>
+<td><code>CTRL+y</code></td>
+<td>Redo</td>
 </tr>
 <tr>
 <td><code>SHIFT+ENTER</code></td>
@@ -388,6 +384,10 @@
 <tr>
 <td><code>TAB</code></td>
 <td>Indent item when in a list / Move cursor to next cell in the table</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>Open the editor</td>
 </tr>
 </tbody>
 </table>
@@ -813,12 +813,12 @@
 <td>Canvas Zoom In/Out</td>
 </tr>
 <tr>
-<td><code>CTRL - (Numpad)</code></td>
-<td>Zoom Out</td>
-</tr>
-<tr>
 <td><code>CTRL + (Numpad)</code></td>
 <td>Zoom In</td>
+</tr>
+<tr>
+<td><code>CTRL - (Numpad)</code></td>
+<td>Zoom Out</td>
 </tr>
 <tr>
 <td><code>CTRL 0</code></td>
@@ -1110,24 +1110,24 @@
 <td>Switch to the Week view</td>
 </tr>
 <tr>
-<td><code>Alt+=</code></td>
-<td>Switch to the Month view</td>
-</tr>
-<tr>
 <td><code>Alt+0</code></td>
 <td>View 10 days</td>
+</tr>
+<tr>
+<td><code>Alt+=</code></td>
+<td>Switch to the Month view</td>
 </tr>
 <tr>
 <td><code>Alt+Down</code></td>
 <td>Go to the same day in the next week</td>
 </tr>
 <tr>
-<td><code>Alt+key for number of days</code></td>
-<td>View from one through nine days</td>
-</tr>
-<tr>
 <td><code>Alt+Up</code></td>
 <td>Go to the same day in the previous week</td>
+</tr>
+<tr>
+<td><code>Alt+key for number of days</code></td>
+<td>View from one through nine days</td>
 </tr>
 <tr>
 <td><code>Ctrl+Tab or F6</code></td>
@@ -1258,10 +1258,6 @@
 <td>Switch to the Full Week view</td>
 </tr>
 <tr>
-<td><code>Alt+= or Ctrl+Alt+4</code></td>
-<td>Switch to Month view</td>
-</tr>
-<tr>
 <td><code>Alt+0</code></td>
 <td>Show ten days in the calendar</td>
 </tr>
@@ -1302,6 +1298,10 @@
 <td>Show nine days in the calendar</td>
 </tr>
 <tr>
+<td><code>Alt+= or Ctrl+Alt+4</code></td>
+<td>Switch to Month view</td>
+</tr>
+<tr>
 <td><code>Alt+D</code></td>
 <td>Dismiss the reminder</td>
 </tr>
@@ -1312,6 +1312,14 @@
 <tr>
 <td><code>Alt+End</code></td>
 <td>Go to the end of the week</td>
+</tr>
+<tr>
+<td><code>Alt+H+I</code></td>
+<td>Open the New Items menu to select which item you'd like to create</td>
+</tr>
+<tr>
+<td><code>Alt+H+R or Ctrl+Alt+1</code></td>
+<td>Show the daily view</td>
 </tr>
 <tr>
 <td><code>Alt+H,A,B</code></td>
@@ -1364,14 +1372,6 @@
 <tr>
 <td><code>Alt+H,X</code></td>
 <td>Show the next seven days</td>
-</tr>
-<tr>
-<td><code>Alt+H+I</code></td>
-<td>Open the New Items menu to select which item you'd like to create</td>
-</tr>
-<tr>
-<td><code>Alt+H+R or Ctrl+Alt+1</code></td>
-<td>Show the daily view</td>
 </tr>
 <tr>
 <td><code>Alt+Home</code></td>
@@ -1536,14 +1536,6 @@
 <td>Display the Format Text tab on the ribbon</td>
 </tr>
 <tr>
-<td><code>Ctrl+[ or Ctrl+Shift+&lt;</code></td>
-<td>Decrease the font size</td>
-</tr>
-<tr>
-<td><code>Ctrl+] or Ctrl+Shift+&gt;</code></td>
-<td>Increase the font size</td>
-</tr>
-<tr>
 <td><code>Ctrl+B</code></td>
 <td>Apply bold formatting</td>
 </tr>
@@ -1632,6 +1624,14 @@
 <td>Cut a selection</td>
 </tr>
 <tr>
+<td><code>Ctrl+[ or Ctrl+Shift+&lt;</code></td>
+<td>Decrease the font size</td>
+</tr>
+<tr>
+<td><code>Ctrl+] or Ctrl+Shift+&gt;</code></td>
+<td>Increase the font size</td>
+</tr>
+<tr>
 <td><code>Shift+F3</code></td>
 <td>Switch the case of the first letter in a selected word or line</td>
 </tr>
@@ -1647,6 +1647,10 @@
 </thead>
 <tbody>
 <tr>
+<td><code>Alt+H</code></td>
+<td>Go to the Home tab</td>
+</tr>
+<tr>
 <td><code>Alt+H,F,W</code></td>
 <td>Forward a message</td>
 </tr>
@@ -1661,10 +1665,6 @@
 <tr>
 <td><code>Alt+H,R,P</code></td>
 <td>Reply to a message</td>
-</tr>
-<tr>
-<td><code>Alt+H</code></td>
-<td>Go to the Home tab</td>
 </tr>
 <tr>
 <td><code>Alt+J,A,2,A,V</code></td>
@@ -1769,6 +1769,10 @@
 <td>Show email properties</td>
 </tr>
 <tr>
+<td><code>Alt+H+D</code></td>
+<td>Delete a message</td>
+</tr>
+<tr>
 <td><code>Alt+H,F,W</code></td>
 <td>Forward a message</td>
 </tr>
@@ -1787,10 +1791,6 @@
 <tr>
 <td><code>Alt+H,X</code></td>
 <td>Ignore a message</td>
-</tr>
-<tr>
-<td><code>Alt+H+D</code></td>
-<td>Delete a message</td>
 </tr>
 <tr>
 <td><code>Alt+J,S,M,C</code></td>
@@ -1833,12 +1833,12 @@
 <td>Move message to folder</td>
 </tr>
 <tr>
-<td><code>Ctrl+Shift+W,P</code></td>
-<td>Download blocked pictures or images</td>
-</tr>
-<tr>
 <td><code>Ctrl+Shift+W</code></td>
 <td>Display a blocked content menu</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+W,P</code></td>
+<td>Download blocked pictures or images</td>
 </tr>
 <tr>
 <td><code>Ctrl+Shift+Y</code></td>
@@ -2255,6 +2255,10 @@
 </thead>
 <tbody>
 <tr>
+<td><code>+ (Plus) OR A</code></td>
+<td>Show invite list during call</td>
+</tr>
+<tr>
 <td><code>:[Character]</code></td>
 <td>Show autocomplete options for emoji</td>
 </tr>
@@ -2279,18 +2283,6 @@
 <td>Notify active members of channel</td>
 </tr>
 <tr>
-<td><code>#[Character]</code></td>
-<td>Show autocomplete options for channel names</td>
-</tr>
-<tr>
-<td><code>+ (Plus) OR A</code></td>
-<td>Show invite list during call</td>
-</tr>
-<tr>
-<td><code>ALT+click message</code></td>
-<td>Mark message as oldest unread message</td>
-</tr>
-<tr>
 <td><code>ALT+DownArrow</code></td>
 <td>Jump to next channel or DM</td>
 </tr>
@@ -2307,16 +2299,16 @@
 <td>Jump to previous channel or DM</td>
 </tr>
 <tr>
+<td><code>ALT+click message</code></td>
+<td>Mark message as oldest unread message</td>
+</tr>
+<tr>
 <td><code>CTRL+,</code></td>
 <td>Open Preferences</td>
 </tr>
 <tr>
 <td><code>CTRL+.</code></td>
 <td>Toggle right-hand pane</td>
-</tr>
-<tr>
-<td><code>CTRL+[Number]</code></td>
-<td>Switch to specific workspace</td>
 </tr>
 <tr>
 <td><code>CTRL+/</code></td>
@@ -2343,24 +2335,16 @@
 <td>Open Quick Switcher</td>
 </tr>
 <tr>
-<td><code>CTRL+SHIFT+[</code></td>
-<td>Switch to previous workspace</td>
-</tr>
-<tr>
-<td><code>CTRL+SHIFT+]</code></td>
-<td>Switch to next workspace</td>
-</tr>
-<tr>
-<td><code>CTRL+SHIFT+&gt;</code></td>
-<td>Indent selected text</td>
-</tr>
-<tr>
 <td><code>CTRL+SHIFT+7</code></td>
 <td>Format selected text as numbered list</td>
 </tr>
 <tr>
 <td><code>CTRL+SHIFT+8</code></td>
 <td>Format selected text as bulleted list</td>
+</tr>
+<tr>
+<td><code>CTRL+SHIFT+&gt;</code></td>
+<td>Indent selected text</td>
 </tr>
 <tr>
 <td><code>CTRL+SHIFT+A</code></td>
@@ -2411,32 +2395,36 @@
 <td>Set or edit your Slack status</td>
 </tr>
 <tr>
+<td><code>CTRL+SHIFT+[</code></td>
+<td>Switch to previous workspace</td>
+</tr>
+<tr>
+<td><code>CTRL+SHIFT+]</code></td>
+<td>Switch to next workspace</td>
+</tr>
+<tr>
 <td><code>CTRL+U</code></td>
 <td>Upload file to current channel or DM</td>
 </tr>
 <tr>
-<td><code>e+(1-9)</code></td>
-<td>View and select emoji during call</td>
+<td><code>CTRL+[Number]</code></td>
+<td>Switch to specific workspace</td>
 </tr>
 <tr>
 <td><code>ESC</code></td>
 <td>Mark all messages in current channel or DM as read</td>
 </tr>
 <tr>
-<td><code>m</code></td>
-<td>Toggle mute during call</td>
-</tr>
-<tr>
 <td><code>SHIFT+DownArrow</code></td>
 <td>Select text to end of current line in message draft</td>
 </tr>
 <tr>
-<td><code>SHIFT+Enter</code></td>
-<td>Insert new line in message draft</td>
-</tr>
-<tr>
 <td><code>SHIFT+ESC</code></td>
 <td>Mark all messages as read</td>
+</tr>
+<tr>
+<td><code>SHIFT+Enter</code></td>
+<td>Insert new line in message draft</td>
 </tr>
 <tr>
 <td><code>SHIFT+UpArrow</code></td>
@@ -2445,6 +2433,18 @@
 <tr>
 <td><code>UpArrow</code></td>
 <td>Edit your last message in current channel or DM</td>
+</tr>
+<tr>
+<td><code>#[Character]</code></td>
+<td>Show autocomplete options for channel names</td>
+</tr>
+<tr>
+<td><code>e+(1-9)</code></td>
+<td>View and select emoji during call</td>
+</tr>
+<tr>
+<td><code>m</code></td>
+<td>Toggle mute during call</td>
 </tr>
 <tr>
 <td><code>v</code></td>
@@ -2534,7 +2534,7 @@
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: December 04, 2026</p>
+      <p>Last updated: December 05, 2026</p>
     </footer>
 
     <div class="scroll-container">
