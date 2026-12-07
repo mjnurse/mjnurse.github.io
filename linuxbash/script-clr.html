@@ -166,11 +166,14 @@
 <span class="w">        </span>-f<span class="p">|</span>--force<span class="o">)</span>
 <span class="w">            </span><span class="nv">force_yn</span><span class="o">=</span>y
 <span class="w">            </span><span class="p">;;</span>
-<span class="w">        </span>?*<span class="o">)</span>
+<span class="w">        </span>-*<span class="o">)</span>
 <span class="w">            </span>cecho<span class="w"> </span>lred<span class="w"> </span><span class="s2">"Unknown option: </span><span class="nv">$1</span><span class="s2">"</span>
 <span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$usage</span><span class="s2">"</span>
 <span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$try</span><span class="s2">"</span>
 <span class="w">            </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>*<span class="o">)</span>
+<span class="w">            </span><span class="k">break</span>
 <span class="w">            </span><span class="p">;;</span>
 <span class="w">    </span><span class="k">esac</span>
 <span class="w">    </span><span class="nb">shift</span>
@@ -421,7 +424,7 @@ cecho<span class="w"> </span>lgre<span class="w"> </span><span class="s2">"Check
 <span class="k">fi</span>
 
 <span class="k">for</span><span class="w"> </span>d<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">repos</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>*<span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>*<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">        </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">continue</span>
 <span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Checking repository: </span><span class="nv">$d</span><span class="s2">"</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>git<span class="w"> </span>fetch<span class="w"> </span>--quiet<span class="p">;</span><span class="w"> </span><span class="k">then</span>
@@ -663,7 +666,7 @@ cecho<span class="w"> </span>lgre<span class="w"> </span><span class="s2">"Check
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: November 25, 2026</p>
+      <p>Last updated: December 07, 2026</p>
     </footer>
 
     <div class="scroll-container">
