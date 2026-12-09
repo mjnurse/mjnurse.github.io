@@ -341,7 +341,7 @@ _dc_complete<span class="o">()</span><span class="w"> </span><span class="o">{</
 <span class="w">            </span><span class="nv">COMPREPLY</span><span class="o">=(</span><span class="w"> </span><span class="k">$(</span><span class="nb">compgen</span><span class="w"> </span>-W<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>docker<span class="w"> </span>network<span class="w"> </span>ls<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Name}}'</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="nv">$cur</span><span class="s2">"</span><span class="k">)</span><span class="w"> </span><span class="o">)</span>
 <span class="w">        </span><span class="k">fi</span>
 <span class="o">}</span>
-<span class="nb">complete</span><span class="w"> </span>-F<span class="w"> </span>_dc_complete<span class="w"> </span>dc<span class="w"> </span>@dhe<span class="w"> </span>@dli<span class="w"> </span>@drm<span class="w"> </span>@dps<span class="w"> </span>@dlo<span class="w"> </span>@der<span class="w"> </span>@dpu<span class="w"> </span>@dmv<span class="w"> </span>@dre<span class="w"> </span>@dru<span class="w"> </span>@dsh<span class="w"> </span>@dst<span class="w"> </span>@ds<span class="w"> </span>@dso<span class="w"> </span>@dcb<span class="w"> </span>@dcdo<span class="w"> </span>@dcls<span class="w"> </span>@dcre<span class="w"> </span>@dct<span class="w"> </span>@dcup<span class="w"> </span>@dcbup<span class="w"> </span>@dln<span class="w"> </span>@dpn<span class="w"> </span>@drn<span class="w"> </span>@dspa<span class="w"> </span>@dvls
+<span class="nb">complete</span><span class="w"> </span>-F<span class="w"> </span>_dc_complete<span class="w"> </span>dc<span class="w"> </span>@dhe<span class="w"> </span>@dli<span class="w"> </span>@drm<span class="w"> </span>@dps<span class="w"> </span>@dlo<span class="w"> </span>@der<span class="w"> </span>@dpu<span class="w"> </span>@dmv<span class="w"> </span>@dre<span class="w"> </span>@dru<span class="w"> </span>@dsh<span class="w"> </span>@dst<span class="w"> </span>@ds<span class="w"> </span>@dso<span class="w"> </span>@dcb<span class="w"> </span>@dcdo<span class="w"> </span>@dcls<span class="w"> </span>@dcre<span class="w"> </span>@dct<span class="w"> </span>@dcup<span class="w"> </span>@dcbup<span class="w"> </span>@dln<span class="w"> </span>@dpn<span class="w"> </span>@drn<span class="w"> </span>@dspa<span class="w"> </span>@dvls<span class="w"> </span>@d
 
 <span class="c1"># Shortcut aliases</span>
 <span class="nb">alias</span><span class="w"> </span>@dhe<span class="o">=</span><span class="s1">'dc dhe'</span>
@@ -370,6 +370,7 @@ _dc_complete<span class="o">()</span><span class="w"> </span><span class="o">{</
 <span class="nb">alias</span><span class="w"> </span>@drn<span class="o">=</span><span class="s1">'dc drn'</span>
 <span class="nb">alias</span><span class="w"> </span>@dspa<span class="o">=</span><span class="s1">'dc dspa'</span>
 <span class="nb">alias</span><span class="w"> </span>@dvls<span class="o">=</span><span class="s1">'dc dvls'</span>
+<span class="nb">alias</span><span class="w"> </span>@d<span class="o">=</span><span class="s1">'dc help'</span>
 </code></pre></div>
 
 <h2 id="bash-script">Bash script</h2>
@@ -398,7 +399,7 @@ print_command<span class="o">()</span><span class="w"> </span><span class="o">{<
 <span class="w">   </span><span class="nv">usage</span><span class="o">=</span><span class="s2">"\x1b[95mhelp \x1b[96m(dhe)\x1b[97m [filter]\x1b[92m # Show help, optionally filtered by pattern\x1b[0m"</span>
 <span class="w">   </span>check_params<span class="w"> </span><span class="nv">$#</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="s2">"Usage: </span><span class="nv">$usage</span><span class="s2">"</span>
 
-<span class="w">   </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"\x1b[95mgenerated:2026-12-03 14:47\x1b[0m"</span>
+<span class="w">   </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"\x1b[95mgenerated:2026-12-08 10:24\x1b[0m"</span>
 <span class="w">   </span><span class="nb">echo</span>
 <span class="w">   </span><span class="nv">filter</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
 <span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$filter</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>

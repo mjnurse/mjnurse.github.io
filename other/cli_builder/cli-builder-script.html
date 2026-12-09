@@ -559,6 +559,13 @@ def<span class="w"> </span>gen_script<span class="o">(</span>cli_name,<span clas
 <span class="s1">echo "Try \"{cli_name} help\" for more information."</span>
 <span class="s1">'''</span>
 
+<span class="w">    </span><span class="c1"># Bare lead alias (e.g. @gi) shows help, unless a command already uses that name</span>
+<span class="w">    </span><span class="nv">help_cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>next<span class="o">((</span>i<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span>cmds<span class="w"> </span><span class="k">if</span><span class="w"> </span>i<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'cmd'</span><span class="w"> </span>and<span class="w"> </span>i<span class="o">[</span><span class="m">1</span><span class="o">]</span>.keys<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">[</span><span class="s1">'help'</span><span class="o">])</span>,<span class="w"> </span>None<span class="o">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span>help_cmd:
+<span class="w">        </span><span class="nv">lead</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>help_cmd.shortcut<span class="o">[</span>:-2<span class="o">]</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span>lead<span class="w"> </span>and<span class="w"> </span>not<span class="w"> </span>any<span class="o">(</span>a.startswith<span class="o">(</span>f<span class="s2">"alias @{lead}="</span><span class="o">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>a<span class="w"> </span><span class="k">in</span><span class="w"> </span>aliases<span class="o">)</span>:
+<span class="w">            </span>aliases.append<span class="o">(</span>f<span class="s2">"alias @{lead}='{cli_name} help'"</span><span class="o">)</span>
+
 <span class="w">    </span><span class="k">return</span><span class="w"> </span>script,<span class="w"> </span>aliases,<span class="w"> </span>comp_opts
 
 def<span class="w"> </span>gen_alias_file<span class="o">(</span>cli_name,<span class="w"> </span>aliases,<span class="w"> </span>comp_opts<span class="o">)</span>:
@@ -717,7 +724,7 @@ def<span class="w"> </span>main<span class="o">()</span>:
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: October 27, 2026</p>
+      <p>Last updated: December 09, 2026</p>
     </footer>
 
     <div class="scroll-container">
