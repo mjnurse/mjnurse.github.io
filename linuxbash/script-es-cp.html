@@ -132,14 +132,22 @@
 <span class="s2">    mjnurse.github.io - 2025</span>
 <span class="s2">"</span>
 
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
 <span class="nv">help_line</span><span class="o">=</span><span class="s2">"Copy Elasticsearch index to new index with same settings and mappings"</span>
 <span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"Copy Elasticsearch index to new index with same settings and mappings"</span>
+
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
+
+<span class="c1"># NOTE: the template usage() awk function is intentionally NOT added here — this</span>
+<span class="c1"># script's help_text has an ENVIRONMENT VARIABLES section between USAGE and</span>
+<span class="c1"># OPTIONS, which the awk extractor would mis-parse as Usage: lines. The existing</span>
+<span class="c1"># hand-written usage message below is preserved instead. See es-cp.md.</span>
 
 <span class="c1"># Connection settings from environment or defaults</span>
 <span class="nv">ES_HOST</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">QES_HOST</span><span class="k">:-</span><span class="nv">localhost</span><span class="si">}</span><span class="s2">"</span>
 <span class="nv">ES_PORT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">QES_PORT</span><span class="k">:-</span><span class="nv">9200</span><span class="si">}</span><span class="s2">"</span>
 
-<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="k">in</span>
 <span class="w">        </span>-h<span class="p">|</span>--help<span class="o">)</span><span class="w"> </span><span class="c1"># arg: Show help text.</span>
 <span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
@@ -169,8 +177,10 @@
 <span class="k">fi</span>
 
 <span class="c1"># Extract settings and mappings (excluding auto-generated metadata)</span>
-<span class="nv">settings</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$ES_HOST</span><span class="s2">:</span><span class="nv">$ES_PORT</span><span class="s2">/</span><span class="nv">$old_index</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s2">".\"</span><span class="nv">$old_index</span><span class="s2">\".settings.index | del(.creation_date, .uuid, .provided_name, .version)"</span><span class="k">)</span>
-<span class="nv">mappings</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$ES_HOST</span><span class="s2">:</span><span class="nv">$ES_PORT</span><span class="s2">/</span><span class="nv">$old_index</span><span class="s2">/_mapping"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s2">".\"</span><span class="nv">$old_index</span><span class="s2">\".mappings"</span><span class="k">)</span>
+<span class="c1"># Guards preserve the original continue-on-failure behaviour: a curl/jq failure</span>
+<span class="c1"># leaves the value empty rather than aborting under set -e/pipefail.</span>
+<span class="nv">settings</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$ES_HOST</span><span class="s2">:</span><span class="nv">$ES_PORT</span><span class="s2">/</span><span class="nv">$old_index</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s2">".\"</span><span class="nv">$old_index</span><span class="s2">\".settings.index | del(.creation_date, .uuid, .provided_name, .version)"</span><span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">settings</span><span class="o">=</span><span class="s2">""</span>
+<span class="nv">mappings</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$ES_HOST</span><span class="s2">:</span><span class="nv">$ES_PORT</span><span class="s2">/</span><span class="nv">$old_index</span><span class="s2">/_mapping"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s2">".\"</span><span class="nv">$old_index</span><span class="s2">\".mappings"</span><span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">mappings</span><span class="o">=</span><span class="s2">""</span>
 
 <span class="c1"># Create new index with same configuration</span>
 curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="s2">"</span><span class="nv">$ES_HOST</span><span class="s2">:</span><span class="nv">$ES_PORT</span><span class="s2">/</span><span class="nv">$new_index</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span>@-<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
@@ -209,7 +219,7 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: October 19, 2026</p>
+      <p>Last updated: December 11, 2026</p>
     </footer>
 
     <div class="scroll-container">

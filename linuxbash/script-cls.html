@@ -98,20 +98,24 @@
 <div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
 <span class="nv">help_text</span><span class="o">=</span><span class="s2">"</span>
 <span class="s2">NAME</span>
-<span class="s2">  cls - Clear terminal and putty terminal buffer</span>
+<span class="s2">    cls - Clear terminal and putty terminal buffer</span>
 
 <span class="s2">USAGE</span>
-<span class="s2">  cls</span>
+<span class="s2">    cls</span>
 
 <span class="s2">DESCRIPTION</span>
-<span class="s2">  Clear terminal and putty terminal buffer.</span>
+<span class="s2">    Clear terminal and putty terminal buffer.</span>
 
 <span class="s2">AUTHOR</span>
-<span class="s2">  mjnurse.github.io - 2019</span>
+<span class="s2">    mjnurse.github.io - 2019</span>
 <span class="s2">"</span>
+
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
 <span class="nv">help_line</span><span class="o">=</span><span class="s2">"Clear terminal and putty terminal buffer"</span>
 <span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"Clear terminal and putty terminal buffer"</span>
 <span class="nv">pack_member</span><span class="o">=</span><span class="s2">"basics,default"</span>
+
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
 
 <span class="c1"># doesn't always work first time round so twice.</span>
 <span class="nb">printf</span><span class="w"> </span><span class="s1">'\033[3J'</span>
@@ -136,7 +140,7 @@ clear
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: October 19, 2026</p>
+      <p>Last updated: December 11, 2026</p>
     </footer>
 
     <div class="scroll-container">

@@ -97,21 +97,38 @@
           <h1><a class="link" href="#" data-clipboard="code ~/mjnurse/mjnurse-website/linuxbash/script-rep.md">rep: Repeats a command each time you press return</a></h1>
 <div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
 <span class="nv">help_text</span><span class="o">=</span><span class="s2">"</span>
-<span class="s2">usage: rep [options] &lt;command&gt;</span>
-<span class="s2">-h : This help text.</span>
+<span class="s2">NAME</span>
+<span class="s2">    rep - Repeats a command each time you press return</span>
+
+<span class="s2">USAGE</span>
+<span class="s2">    rep [options] &lt;command&gt;</span>
+
+<span class="s2">OPTIONS</span>
+<span class="s2">    -h, --help</span>
+<span class="s2">        Show help text and exit.</span>
+
+<span class="s2">DESCRIPTION</span>
+<span class="s2">    Runs the given command, prints a separator, then waits for Return to run</span>
+<span class="s2">    it again. Loops until you press CTRL-C.</span>
+
+<span class="s2">AUTHOR</span>
+<span class="s2">    mjnurse.github.io - 2026</span>
 <span class="s2">"</span>
 
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
 <span class="nv">help_line</span><span class="o">=</span><span class="s2">"Repeats a command each time you press return"</span>
 <span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"Repeats a command each time you press return"</span>
 
-<span class="k">case</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="k">in</span>
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
+
+<span class="k">case</span><span class="w"> </span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="w"> </span><span class="k">in</span>
 <span class="w">    </span>-h<span class="p">|</span>--help<span class="o">)</span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
-<span class="w">        </span><span class="nb">exit</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
+<span class="w">        </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
 <span class="w">        </span><span class="p">;;</span>
 <span class="k">esac</span>
 
-<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Error: no command provided"</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
 <span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
@@ -119,12 +136,12 @@
 
 <span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 
-<span class="w">    </span><span class="nv">$*</span>
+<span class="w">    </span><span class="nv">$*</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">    </span><span class="nb">echo</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"---------------------------------------"</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Press RTN to run again (or CTRL-C exit)"</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"---------------------------------------"</span>
-<span class="w">    </span><span class="nb">read</span><span class="w"> </span>dummy
+<span class="w">    </span><span class="nb">read</span><span class="w"> </span>dummy<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 
 <span class="k">done</span>
 </code></pre></div>
@@ -145,7 +162,7 @@
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: October 19, 2026</p>
+      <p>Last updated: December 11, 2026</p>
     </footer>
 
     <div class="scroll-container">

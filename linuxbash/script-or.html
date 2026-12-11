@@ -98,19 +98,23 @@
 <div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
 <span class="nv">help_text</span><span class="o">=</span><span class="s2">"</span>
 <span class="s2">NAME</span>
-<span class="s2">  or - Connect to oracle using sqlplus.</span>
+<span class="s2">    or - Connect to oracle using sqlplus.</span>
 
 <span class="s2">USAGE</span>
-<span class="s2">  or</span>
+<span class="s2">    or</span>
 
 <span class="s2">DESCRIPTION</span>
-<span class="s2">  Connect to oracle using sqlplus.</span>
+<span class="s2">    Connect to oracle using sqlplus.</span>
 
 <span class="s2">AUTHOR</span>
-<span class="s2">  mjnurse.github.io - 2020</span>
+<span class="s2">    mjnurse.github.io - 2020</span>
 <span class="s2">"</span>
+
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
 <span class="nv">help_line</span><span class="o">=</span><span class="s2">"Connect to oracle using sqlplus"</span>
 <span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"Connect to oracle using sqlplus"</span>
+
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
 
 <span class="nb">export</span><span class="w"> </span><span class="nv">ORACLE_PATH</span><span class="o">=</span>.:<span class="nv">$HOME</span>/code/oracle:<span class="nv">$HOME</span>/code/private/oracle
 
@@ -135,7 +139,7 @@ rlwrap<span class="w"> </span><span class="nv">$HOME</span>/oracle_client/produc
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: November 16, 2026</p>
+      <p>Last updated: December 11, 2026</p>
     </footer>
 
     <div class="scroll-container">
