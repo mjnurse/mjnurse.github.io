@@ -130,11 +130,26 @@
 <span class="s2">    mjnurse.github.io - 2026</span>
 <span class="s2">"</span>
 
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
 <span class="nv">help_line</span><span class="o">=</span><span class="s2">"Run a SQL query over a csv file"</span>
 <span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"Run a SQL query over a csv file"</span>
 
-<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage: csvsql &lt;csv_filename&gt; [&lt;sql_query (in quotes)&gt;]"</span>
+<span class="c1"># Display usage derived from the help_text</span>
+usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>awk<span class="w"> </span><span class="s1">'</span>
+<span class="s1">    /^USAGE$/ { u=1; next }</span>
+<span class="s1">    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }</span>
+<span class="s1">    u &amp;&amp; NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }</span>
+<span class="s1">    os &amp;&amp; /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }</span>
+<span class="s1">    os &amp;&amp; o &amp;&amp; NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;</span>
+<span class="s1">                    dsc[n]=d; l=length(o); if (l&gt;mw) mw=l; o="" }</span>
+<span class="s1">    END { for (i=1; i&lt;=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
+<span class="o">}</span>
+
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span>usage
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Try csvsql -h for more information"</span>
 <span class="w">  </span><span class="nb">exit</span>
 <span class="k">fi</span>
@@ -143,15 +158,15 @@
 <span class="nv">silent</span><span class="o">=</span><span class="nb">false</span>
 <span class="nv">sql_file</span><span class="o">=</span><span class="s2">""</span>
 <span class="nv">no_query</span><span class="o">=</span><span class="nb">false</span>
-<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="k">in</span>
 <span class="w">        </span>-d<span class="p">|</span>--database<span class="o">)</span>
 <span class="w">            </span><span class="nb">shift</span>
-<span class="w">            </span><span class="nv">database</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+<span class="w">            </span><span class="nv">database</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">            </span><span class="p">;;</span>
 <span class="w">        </span>-f<span class="p">|</span>--file<span class="o">)</span>
 <span class="w">            </span><span class="nb">shift</span>
-<span class="w">            </span><span class="nv">sql_file</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+<span class="w">            </span><span class="nv">sql_file</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">            </span><span class="p">;;</span>
 <span class="w">        </span>-h<span class="p">|</span>--help<span class="o">)</span>
 <span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
@@ -179,19 +194,19 @@
 <span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$sql_file</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="c1"># Run the SQL query from the file</span>
 <span class="w">    </span>sqlite3<span class="w"> </span><span class="s2">"</span><span class="nv">$database</span><span class="s2">"</span><span class="w"> </span>-cmd<span class="w"> </span><span class="s2">".mode csv"</span><span class="w"> </span>-cmd<span class="w"> </span><span class="s2">".import </span><span class="nv">$1</span><span class="s2"> t"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">            </span>-cmd<span class="w"> </span><span class="s2">".mode column"</span><span class="w"> </span>-header<span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$sql_file</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$filter</span><span class="s2">"</span>
+<span class="w">            </span>-cmd<span class="w"> </span><span class="s2">".mode column"</span><span class="w"> </span>-header<span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$sql_file</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$filter</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$no_query</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="c1"># Do not run any SQL query over the CSV file</span>
 <span class="w">    </span>sqlite3<span class="w"> </span><span class="s2">"</span><span class="nv">$database</span><span class="s2">"</span><span class="w"> </span>-cmd<span class="w"> </span><span class="s2">".mode csv"</span><span class="w"> </span>-cmd<span class="w"> </span><span class="s2">".import </span><span class="nv">$1</span><span class="s2"> t"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-cmd<span class="w"> </span><span class="s2">".mode column"</span><span class="w"> </span>-header<span class="w"> </span><span class="s2">".q"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
-<span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">2</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="c1"># Run sqlite3 in interactive mode</span>
 <span class="w">    </span>sqlite3<span class="w"> </span><span class="s2">"</span><span class="nv">$database</span><span class="s2">"</span><span class="w"> </span>-cmd<span class="w"> </span><span class="s2">".mode csv"</span><span class="w"> </span>-cmd<span class="w"> </span><span class="s2">".import </span><span class="nv">$1</span><span class="s2"> t"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">            </span>-cmd<span class="w"> </span><span class="s2">".mode column"</span><span class="w"> </span>-header<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
 <span class="k">else</span>
 <span class="w">    </span><span class="c1"># Run the SQL query from the command line</span>
 <span class="w">    </span>sqlite3<span class="w"> </span><span class="s2">"</span><span class="nv">$database</span><span class="s2">"</span><span class="w"> </span>-cmd<span class="w"> </span><span class="s2">".mode csv"</span><span class="w"> </span>-cmd<span class="w"> </span><span class="s2">".import </span><span class="nv">$1</span><span class="s2"> t"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">            </span>-cmd<span class="w"> </span><span class="s2">".mode column"</span><span class="w"> </span>-header<span class="w"> </span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$filter</span><span class="s2">"</span>
+<span class="w">            </span>-cmd<span class="w"> </span><span class="s2">".mode column"</span><span class="w"> </span>-header<span class="w"> </span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$filter</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="k">fi</span>
 </code></pre></div>
         </div>
@@ -211,7 +226,7 @@
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: December 09, 2026</p>
+      <p>Last updated: December 11, 2026</p>
     </footer>
 
     <div class="scroll-container">

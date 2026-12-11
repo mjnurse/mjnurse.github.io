@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Docker CheatSheet" />
+    <meta name="description" content="gen-readme: Create a README.md for the bash scripts repo" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="/static/styles.css" />
     <link rel="stylesheet" href="/static/syntax.css" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>Docker CheatSheet</title>
+    <title>gen-readme: Create a README.md for the bash scripts repo</title>
   </head>
   <body class="light" id="top">
     <header class="header center">
@@ -94,58 +94,48 @@
     <main>
       <article class="article">
         <div class="article-body">
-          <h1><a class="link" href="#" data-clipboard="code ~/mjnurse/mjnurse-website/cheatsheets/docker.md">Docker CheatSheet</a></h1>
-<h1 id="overview">Overview</h1>
-<table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>&gt; docker search &lt;name&gt;</code></td>
-<td>Search for a docker image to download.</td>
-</tr>
-<tr>
-<td><code>&gt; docker images</code></td>
-<td>List the images downloaded and available.</td>
-</tr>
-<tr>
-<td><code>&gt; docker pull &lt;name&gt;</code></td>
-<td>Download the image.</td>
-</tr>
-<tr>
-<td><code>&gt; docker rmi &lt;name&gt;</code></td>
-<td>Delete an image.</td>
-</tr>
-</tbody>
-</table>
-<h1 id="elasticsearch-in-a-container">Elasticsearch in a Container</h1>
-<p><code>&gt; docker pull docker.elastic.co/elasticsearch/elasticsearch:7.9.3</code></p>
-<p><code>&gt; docker run -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:7.9.3</code></p>
-<h1 id="postgresql-in-a-container">PostgreSQL in a Container</h1>
-<p><code>&gt; docker pull postgres</code></p>
-<p><code>&gt; docker run --name mjn-postgres -e POSTGRES_PASSWORD=postgres -d -p 5432:5432 postgres</code></p>
-<p><code>&gt; sudo apt-get install postgresql-client-12</code></p>
-<p>(Note may need to add extra repos to apt-get)</p>
-<div class="codehilite"><pre><span></span><code><span class="ch">#!/bin/bash</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PGPASSWORD</span><span class="o">=</span>postgres
+          <h1><a class="link" href="#" data-clipboard="code ~/mjnurse/mjnurse-website/linuxbash/script-gen-readme.md">gen-readme: Create a README.md for the bash scripts repo</a></h1>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="nv">help_text</span><span class="o">=</span><span class="s2">"</span>
+<span class="s2">NAME</span>
+<span class="s2">  gen-bash-readme - Create a README.md for the bash scripts repo.</span>
 
-<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">   </span>psql<span class="w"> </span>--host<span class="o">=</span>localhost<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span><span class="nv">$*</span>
-<span class="k">else</span>
-<span class="w">   </span>psql<span class="w"> </span>--host<span class="o">=</span>localhost<span class="w"> </span>-U<span class="w"> </span>postgres<span class="w"> </span>-f<span class="w"> </span><span class="nv">$1</span>
-<span class="k">fi</span>
+<span class="s2">USAGE</span>
+<span class="s2">  gen-bash-readme</span>
+
+<span class="s2">DESCRIPTION</span>
+<span class="s2">  Create a README.md for the bash scripts repo.</span>
+
+<span class="s2">AUTHOR</span>
+<span class="s2">  mjnurse.github.io - 2020</span>
+<span class="s2">"</span>
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
+<span class="nv">help_line</span><span class="o">=</span><span class="s2">"Create a README.md for the bash scripts repo"</span>
+<span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"Create a README.md for the bash scripts repo"</span>
+
+<span class="c1"># Display usage derived from the help_text</span>
+usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>awk<span class="w"> </span><span class="s1">'</span>
+<span class="s1">    /^USAGE$/ { u=1; next }</span>
+<span class="s1">    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }</span>
+<span class="s1">    u &amp;&amp; NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }</span>
+<span class="s1">    os &amp;&amp; /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }</span>
+<span class="s1">    os &amp;&amp; o &amp;&amp; NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;</span>
+<span class="s1">                    dsc[n]=d; l=length(o); if (l&gt;mw) mw=l; o="" }</span>
+<span class="s1">    END { for (i=1; i&lt;=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
+<span class="o">}</span>
+
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
+
+<span class="nv">rme</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/mjnurse/bash/README.md"</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"# Bash Scripts"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$rme</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$rme</span><span class="s2">"</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"| c | Script | Description |"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$rme</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"| - | ------ | ----------- |"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$rme</span><span class="s2">"</span>
+h<span class="w"> </span>-m<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s2">"s/^\(..\). /\1|\`/; s/: */\` | /; s/^/| /; s/</span>$<span class="s2">/ |/; s/  */ /g"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$rme</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 </code></pre></div>
-
-<h1 id="oracle-in-a-container">Oracle in a Container</h1>
-<p>Note:  Ideally the data would be stored in a folder on the client but Docker on windows using Azure Active Directory will not mount external folders...</p>
-<div class="codehilite"><pre><span></span><code>&gt;<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>oracle<span class="w"> </span>--privileged<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span>-p<span class="w"> </span><span class="m">1521</span>:1521<span class="w"> </span>absolutapps/oracle-12c-ee<span class="w"> </span>
-</code></pre></div>
-
-<hr>
         </div>
       </article>
     </main>
@@ -163,7 +153,7 @@
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: October 27, 2026</p>
+      <p>Last updated: December 11, 2026</p>
     </footer>
 
     <div class="scroll-container">
