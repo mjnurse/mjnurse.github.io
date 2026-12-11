@@ -100,9 +100,9 @@ base64 string.  This is a convenient way to copy a set of bash scripts
 into a linux environment using only a command line terminal.</p>
 <script>
   let packText=`# --------------------------------------------------------------------------------------------------
-# CONTENTS: calc, cls, file-watch-do
+# CONTENTS: calc, calc.md, cls, cls.md, file-watch-do, file-watch-do.md
 # --------------------------------------------------------------------------------------------------
-# FILE: calc 
+# FILE: calc
 # --------------------------------------------------------------------------------------------------
 echo 'H4sIAAAAAAACA41UXVPiMBR9z6+4hjoIIwbYfRLrjLiO67h+jOCTukxaAs1aWiZJERf573vTQoEVtZnJ0Nyce+5H7qG0wx
 KtmCcjJqIJeFwHJBDhuGfE1LiUXJ9cnRHA5fPQhxqcxqMRj/oQykiktiTkJlaE3HdOzteQD/HYyDjST3C0ROHxmJCb2+7FzXUnRd
@@ -116,7 +116,34 @@ WJZwH386/cC3B0C3EUILotTvQpm6cEf/7oYauVjRurdxwOq5s0sFNdCXXKHqts2AKULMt+FXNmS63MrY
 bV9a3FoPxZL3JXF5yMdZuAshsKxyu9F2uE0DxD6kAODOnHkSD/AJbOEwQqBwAA
 ' | base64 -d | gunzip > calc; chmod u+x calc
 # --------------------------------------------------------------------------------------------------
-# FILE: cls 
+# FILE: calc.md
+# --------------------------------------------------------------------------------------------------
+echo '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
+AA
+' | base64 -d | gunzip > calc.md
+# --------------------------------------------------------------------------------------------------
+# FILE: cls
 # --------------------------------------------------------------------------------------------------
 echo 'H4sIAAAAAAACA5WQvU7DMBRG9/sUF3fIAkkhE0OHqFRQJFrUnwmkyHZuiKnjRPY1oW9PEEidkMp6pO/o6JtcZDH4TBmXkf
 tAJUMDDdm+ZPrkmYBV8bQARG0DXuHckvTI5FvjpEXpKuwj8/GEVKxr8gD7bXH/uwO4W2znm+XzbrlejehcSQpQ7HcP6824ad9d9I
@@ -124,7 +151,33 @@ HSN8NNVKnpxpib6fUtiJ9YaxzNxLlmAQOpsqKg/z3spT6ULbWK/EyMZxkdLiuqZbQsACZYdRRcwijtII
 fokAejKYXeG8c1Jq/TPH/JHxPQ3yV/4S/D1RG9rAEAAA==
 ' | base64 -d | gunzip > cls; chmod u+x cls
 # --------------------------------------------------------------------------------------------------
-# FILE: file-watch-do 
+# FILE: cls.md
+# --------------------------------------------------------------------------------------------------
+echo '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
+Yx7x22E3omh6f/ArQmmoWsDAAA
+' | base64 -d | gunzip > cls.md
+# --------------------------------------------------------------------------------------------------
+# FILE: file-watch-do
 # --------------------------------------------------------------------------------------------------
 echo 'H4sIAAAAAAACA7VW33PiNhB+11+xFWYc0hGEm7mHJoE2cyF3mWl+DJDpAzCMsWWsBsuuLF8uc+R/v5VsbIfk2us01QtCu9
 pvd79vBa2fenmmeishe1x+hpWXRSTim3Sp+Rc9oOT67GpEAFcoNpw9eNqPWJAAgz/MFjx7DgeJgkAo7utEPXbAkwFwD81axByEBp
@@ -140,6 +193,54 @@ cRjw4bcttNqCVxj8P6RhWQWtkUl1kITcvzu7tG4UNi2mDcUO6VN7YcXwjbuhIFrdVrYQIU0kTtlmDBj4
 NX5sOtY7sgE40vVb4LZXiBYsRSxT8vrafRIkqyGqRmPR3ScHl+hTxEBnuGv1pYc5BYgPJstgtiHAsO924XnSpv2bHbcJ6CUz8FDW
 n+Y5J2qhNZ9Ge/sjrjXfcabWT/YdE6zl51SCqMc3ncEPKbYu6ivn0hFNOGD0mcbvBvD33z+MSy9A2KX52MGwoAAA==
 ' | base64 -d | gunzip > file-watch-do; chmod u+x file-watch-do
+# --------------------------------------------------------------------------------------------------
+# FILE: file-watch-do.md
+# --------------------------------------------------------------------------------------------------
+echo 'H4sIAAAAAAACA31Z23LbyBF911d0aDkSuQJ1v5CKXXFs7a6r1rLLkmsfHEcYAkMSJRCDnQFEcbOpylM+IJUv3C/J6Z4BQF
+nyPpHEZaYvp0+fHj6jaZbraKmqZB6lZmPj2TN6XVuri4pcpSq9EdFgcFWtcj0mk6eR46/DwYB+VI4UxXOdlzeVvq9iWmbVnC5fvb
+vY/XT16oeL3fcfrt++v7zafXNx9frjW/mx++rT9Y/vP9J2nhXa0UF0sNcnVaRhHb4a78ZLPblJtUv87/bh/ejgoL9Dk7qCSYWh2G
+nsyjdJVaTyfDDYIb5eOzXT2/2Y1PKWpnWRVJkp5FZiFhM8DzfmxlaRsjNyZZ5VVVbM5IFKL8ocblOprNOUG1PuiIGyY2JyU1vcy3
+WFZ5ZzVTmj77QdDIb0iXclDgVljlJtszud0mSFCN9pcnWSaOf4K5ZWC11pS/q+VIWDca51chQdHveH9CPCwcvMsXful1FkCh2Z6Z
+TiRLkuLid70clxn2B2ggcHaoqVB2RKdlrcgG9DSeOH2pbG6TGyV5o8x4qcfNo2ltLM6qQydtWnKX4uTJpNs0TJGuy+rfHJ4VvwL6
+2SOVXZQlNWUQIbZ9r5Ld7Lto63iKPpb1E0tfqXWhfJiv7idGKK1L2M4Ui+ou3GNyTPe3J4Gh0dIsNlXju8PsfrDIvO0/3o5AjBuU
+DEV9UcfpF4S9UcyWAIY7VSAYWIHF9r7K0MO+AtfGcALbZPfIejCED8/ZsX03iH4pRTH1l8FVgdjfp057rgrD2e8uPTDItHpc2Kah
+pToZfaVdGCA7MTXDrej44P++cIEgJfcBrjz58pmtKXLzHt+h+p/GijcHoSnR0P6QMyxB4yBNmfeDlngz/TPn0JEaEz2Pf7v//Hvl
+rNDwGj+h454SB4dy/4Z9L4HO+jTOcw5KmIFTrjhRpYFIa/dr6HLY/gzURhu5h34lwSJyncPmFnDS+zzFA/iLpjQHGNUF1UWU63WY
+6kD+nS+OfE4ICeN7rURQq0ZMFczkcTaDj9w+Un4CLEG0CJHaqY71cqy/nT5VqX8driVpeGXGKzEnvgMtIblyq5vVnoxUTbF71UT1
+WdV70mpAeHfV++KpXQFmK61VNEuOACUzOVAUpMlO+ymfUlUmBht4EKs9ppixrHSxPcWgwGcOwawZ6oosBCk9wktyQeYC286UvJZr
+MZ7gacj46j/T0uhKxI8jplFHC+UOipcnNymhkEOXFSmnwr/oj6fG3AXeAVz4kc0fhnTjG/zxkd0yZ/3BRgH4o4NwXfCkWCu+GbAL
+N9swXAmIbDYVuLp6c7dBbImy3Q1gIv8QV/jOl7BtA6rdBWt/cWhwuoqCWnHlWH/WEIVEgImSmQ7ikjPHR00G0nXevORd0GaeZKtp
+nXEdAz1pm9aJE55kDB+ZPYbbaui19qw3mJu1C0FB2MGIWSWxqbdr2DIZMblUYTrSz/5oIcg6j9Mi96m4MWYad7gjBFbBTC5CrrMw
+wGWNSuognqRkeydsNc9MZIB6pQFL1pdt/D41gDKEK76zXW9mLgcjBAW6RI14bKrEQwUXNz9auyKZqMtGixoqgZ/64vAP2po18Yff
+XTxcWHm+u37y5ebCKGnmJjN8+mCBn7nk2Z3NGo1+g9bjg3V3ABjbVeQEOgJHkJ3KqLCScc5Cnm1TGxZbXVfbSsIh3Iu66eOFmvav
+cLtEhHe55MxIN48xk8/IX2ENPCFL9qa0StoG38/p//kt9Cx0It6BeXWqciVjb/uT+O/hXTrEY4BEuq4AznWYJY99gX4IkfvVN5rX
+se1cMQIRSgb73U29zvIfjxuHVL3GyZ1RMOu819U0wGMzdBcawVdGeNYX4BCuqkqpnGOam8yhNapDPlLDoZMS+GmnrBJp2TD9rYby
+lhaTf1PBGiajW2Krhf+OA9ipprrV5AtbCwyQpXMSmiLi2TVsNKU5uBs9HPPQM0+To7bG09PgidUsIWVasSbzVtk7aeX/+Vnpd/L7
+boN2I+p6jAN2Z0ivbhy2DQ4niqKgWVJwD0LYEvA9d6OBtSqa2UOrMq27LDkW3bBVLl6rLEBjptuyZSZvKmEzJdIfmmCAxjAWTWSZ
+0jR0ja9jYIIgLc+n0Yh4fdCoFZOM4+M4tIiO+eXwbUt3vS9t+u3uwuVPL+yvM/UIYK11blFF/Gfd4UWWZ2QlYi1CcUZNISHmilmk
+M14pI4Bzuhgx/lbdiodyREVBaLNuffWypbNDzoZXTGZAPygNcS2tbT0X7opbTZsYHAPTAkm1UXqJKM/fWtkmtpUVYrDvu6C2uEEt
+NC3WK30KglfU+Br5MnXfWNRmu8PMZuK3l9rYUBo56CWDJVjIYCxj1YDUanwmZ+uyF4n3nUPxMIeWGQ+JRFrTW1kCySJDOEd7MVTp
+M6y1NP3N7sppyWpsYNh+KURLiK7XnCpaNT4DjMJzTT1Y3oHVCwq8CuOm277fH+DkFHCjoUID7DDCMVyiCIoSlUHp+D5u0iR7mia6
+Rq5VO87i9IF1asZBXLtTzRrM3CiswSD8GPVXOuNb4ysaqA7YA5ozyIIvRA/Eql61w3bIWOjbtShqVB8Nxaizk4jg5O0AOYskS32V
+Xsm7oMPrTNsxJmTADPT3GxH6REZfUFKalmjXPOyo4nHs9TD+jy6flv2BnBg+T4D0fOAh3j4aIMMQ6QkFv8jNqXx0zmAr3evIehBt
+f7EBms06QLDOnB2t3juOxQ/x5F2sLaiYFyxK6L4cOeTN/5Ia+VB6irmSzy7U7h4/JH866fu0NDGAzA71mqQa6c21UzPwJRQTbLPB
+VOBiTvvAT3y9uxqAEuItkeM6jHFY+Ac2TZGd+o2lMGnn9wh5HiaiYffg4o9EUotCP9Vyz0Ahz2L50XayLVWo/FV9mXK7Vtd97EHZ
+ByBn0dRlQvmiZ6ru4ynuO5miEfWcllkCowjIVpW7ZeaIFTkY1X6SM8PDgKgJFcOaaecdP0s2nNNoXnVqi/bSHkUE+4acEH3JjvMl
+ejCXA0MkCfZ2W2rJui+Plmo2Y24ZFOVGa/ZZOz0VdDohCrvwJ1oSVFTTc4p1uOcxwehVWsQ5MK1kdthCIfOBEyXhulfvL5qH09pF
+KYjlUY+lkJaIVewIcI4mKqk4y5oL+xPwTKOHcv94bHru1GWNstQTRmqVOgryG8o+j4BNItbllRNHO+VCsnvORrqCF+Fo5VVtVVK9
+QdnWFCGfGBEeNPYwCn3s9+T5lkoMeb3gf4yLwhEFclq7CUpI8Hbb6mfSbaD0UoI7VqGx8DiF9ni6yty0ZuiT4T83fjElPwTXeBbc
+fGmQM10VWN+c9xIwXmxhh7QtdvglSxvgWgMSLGL/98ECPpBxzOr04gECKMyBHjrAkl1BfC+L6gTn1IFXjhhPaB0XNeSZC+OuYQ+Q
+IqneTaHzA8MrNmFcu6mwu693xBzy97MlRhLy++sEXErUzM/I3uUZ5OlDomlUNx4JtyyayZvIYLOU/ZYRnRCFBM2fw1aPrA0JBqC6
+0KaehoiLBFBE5wZOOI9740FAQMoybkvzuvEgpqw3g4YjTCTzVJYiQIGV4flORqN5xy91zXOO5R7Kye6XvUl05uKf7H571o9OW7Tb
++EF9JIzXDjWGIEduRZy5+FSZhEgUtmwnQGAu6C5JvGXXs0KET/NQPHrcL3XNvSHisDD9+CzzIbRn3kwTcaz45fV7WMEfn1xdXhxg
+l79KpVbo2UagsZUumBYINXpkh0JxCZBtJUp908/siyGGz2p/Y449wXpmeA12Ef3l+nmJimWczYL8NpG0gYvbHm48zToZxIoezvUK
+YS7G8cHbUg4cOj7tAI5ZEOQZULtPXhxlmAXJIDl+hndZWaZYFXm1FEOll3rjdXcpzHyoxxa1Xp2yHUpVp5QsDz/pQLErSg15XNo9
+dNy3uoc1Evq3bqYLrLsKYfbh8FT7baknBdYYtSI4JyqLi3RW8vr+n64uM7lO9IoNmekyg/NYdAsb5ro8IHHm6uUu7gwortSyx9EO
+4tJy808p0BqC0uLrLCTxpeT09w41Z0P0POtutQdIfpLgypgd2QXQ69LMtnJJjDb5pthxv7e2z8p/a4R5zd/IqgW/tHp6GE/GOt9Z
+w4WUG63Vr79j3y+1zNnBxrXq7/VxEyHj86pfHQhm/QdiQSmLnqvDlIPhAbMASxetf3JagatVWZiN+NeNwydqHyiE8cWFeGI9W3Bb
+g3q9ZF4fohcevk2lFyc3zhUbw2R01WaOcMyPNGK6ESYTIfePMg0gwkyt2G/xyaboQcGJ7TH/Yr/89KLORfhMNeb8XjVgSFU99HDm
+7zHxNyuPlQdIZZppWc8/APyjpZ8i5PKVFZbq22nzoMZsE1/D9q1yaILxsAAA==
+' | base64 -d | gunzip > file-watch-do.md
 
 `;
 </script>
@@ -150,9 +251,9 @@ n+Y5J2qhNZ9Ge/sjrjXfcabWT/YdE6zl51SCqMc3ncEPKbYu6ivn0hFNOGD0mcbvBvD33z+MSy9A2KX5
 
 <p><button onCLick='copyToClipboard(packText)'>Copy To Clipboard</button></p>
 <div class="codehilite"><pre><span></span><code><span class="c1"># --------------------------------------------------------------------------------------------------</span>
-<span class="c1"># CONTENTS: calc, cls, file-watch-do</span>
+<span class="c1"># CONTENTS: calc, calc.md, cls, cls.md, file-watch-do, file-watch-do.md</span>
 <span class="c1"># --------------------------------------------------------------------------------------------------</span>
-<span class="c1"># FILE: calc </span>
+<span class="c1"># FILE: calc</span>
 <span class="c1"># --------------------------------------------------------------------------------------------------</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s1">'H4sIAAAAAAACA41UXVPiMBR9z6+4hjoIIwbYfRLrjLiO67h+jOCTukxaAs1aWiZJERf573vTQoEVtZnJ0Nyce+5H7qG0wx</span>
 <span class="s1">KtmCcjJqIJeFwHJBDhuGfE1LiUXJ9cnRHA5fPQhxqcxqMRj/oQykiktiTkJlaE3HdOzteQD/HYyDjST3C0ROHxmJCb2+7FzXUnRd</span>
@@ -166,7 +267,34 @@ n+Y5J2qhNZ9Ge/sjrjXfcabWT/YdE6zl51SCqMc3ncEPKbYu6ivn0hFNOGD0mcbvBvD33z+MSy9A2KX5
 <span class="s1">bV9a3FoPxZL3JXF5yMdZuAshsKxyu9F2uE0DxD6kAODOnHkSD/AJbOEwQqBwAA</span>
 <span class="s1">'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>gunzip<span class="w"> </span>&gt;<span class="w"> </span>calc<span class="p">;</span><span class="w"> </span>chmod<span class="w"> </span>u+x<span class="w"> </span>calc
 <span class="c1"># --------------------------------------------------------------------------------------------------</span>
-<span class="c1"># FILE: cls </span>
+<span class="c1"># FILE: calc.md</span>
+<span class="c1"># --------------------------------------------------------------------------------------------------</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'H4sIAAAAAAACA41WXXMbtxV916+4pTUZMuEuLerDY6rKjJ2obcaxpbGUp0xqgLvgEiV2sQGwpOg6nT71B3TyC/NLci6wlE</span>
+<span class="s1">g3D32xvARwce45956LZ1RIUxwdPXtG33TOqSaQDzKoo4zuwtaoGbXSBS0N/fbvX7HkuiJ0TpW0VKb9ENRDoOG7V2+vJz/cvfrr9e</span>
+<span class="s1">Tm9v67m3d3k2+v7755/138mLz64f5vN+/HZHSjPE2z6dmI5l0ga8rM8x0kgtuKiQh1i387LyslqFROr2XQtqG1dJ6G/fGX2enJ6J</span>
+<span class="s1">IaS8KrIGhhZOXjd2GN7RzwGhWCypHBbeda65FDYetaNmXGMWLCnZHBOlprSWJeUGbEJYkHQVdUdybo1mzHJBx/t06tte08OeWxhG</span>
+<span class="s1">2ZFwjYrJULnubbAFTB0pvXeX77mpe1ICO7plhiQTdBOVkEvVY0LxjTTcs5+Rk2Lj9lGdMoxnwKH3u7428ev3n9EXH+vJamU18Ljv</span>
+<span class="s1">DWlgrnd2kwQzV+oo3TjCXhZEhiAkYnvE8QsseKLAEp0FwWK5L+89x2HJ++zM6mY7q4GEXRW+W89iGWxlKy9rFCaK7CRqmGXNd4xn</span>
+<span class="s1">X9gNBFAndCQAVNpKt66ej0ArLNcZ6Ewk5Bw+cjWkAEpoDPf6ta1ZSqKTRHgCzMwV4KQ8ZPKdbLcUwXoNIPwJqTiDXJ3yijjZp/AJ</span>
+<span class="s1">QifZNkaKarG3r+WErn2RTHYu2/1ZVLVDYWJHLtgBPlIBt0nmOpnpHtQou6BeZaQvqhUMXS0jF/QwjUynHiUfSYzscUloq8fiDxmm</span>
+<span class="s1">YA9eb1TOS5uMWfvh3Oz7Lzl6MxqUfyDpNOVC+0UeOnlmO2uPopU52lVrdqIbURtJQfpSv97Igoo++TlqdjOjsDnT/+SIPjkwFdXd</span>
+<span class="s1">FgQD/9JGhCYrNEYNot/elxiWXvmrntUDXi+ETgA/3Y39kJ2uiw3MmL3lMKdSWO/3kyy36JcRHx+BllVQDbX3xBeZ4jav4IC/oBEV</span>
+<span class="s1">ffBzB2NTgeFtDnMevRICGAGgvtfOAKo2FzUNAj4iOcNgDso4PWTLr0XldNzUUr55Y7NUpRON2GnN52iFp1IIuGKq9QOgcAaPr1pF</span>
+<span class="s1">TrSdMZQ58+EVxP4UbUKgeJmDLG1ErQMEdZrvxecudMdzQJ6RV1XjE3U+Yw3oj+4eTiDvSgkYACHum3//x3j/Pp55zvXXDBF6RSY+</span>
+<span class="s1">4Oq/ATedwAxvG/6Gw7NmtpeA8Wd1truWJsaLRUfo1tPipn/08+h8GWcst28g9ms3VwLw+fIVW3Ydtbymifl5PZzmwPfJHBxfu51m</span>
+<span class="s1">FGdsHAW2dbWcneXRmCsbb9H2xyh5rPxCgb25mSVhrSPUlOQ+gA+batbioSP3dsQLrZHfL0/JKUc9axZXtdsluDny3bwYjb7R5ZGW</span>
+<span class="s1">7F5PyeraK1nHLqtj8aYQcjK+orNytKq8ORyOndzf01jLyfu43Nol32NqM97QJ9lcLTcHDvttH4KVtG76wt/FQ3yZKAaQCPDTuovS</span>
+<span class="s1">SDd7FROxaPPd+ukV+ZDxC2hxIlKPVigZkLehKAS4qUlarQMVtOOHki72FqgSm6WNL4FlM6iUTDs7PsBVL2S73gmgjpZ6PWyvTT4M</span>
+<span class="s1">XzfaROQRHHxRiPRGmwGfFtHJexlfI0W2NXLaQx3NLOdtUyDjfoEnTTKf9YK9EyYndOYlQw6jvVz7Te3RP0N0q1e9PjintP8ygK6J</span>
+<span class="s1">a9yTGGlzcVHDOmMFxS5VQL0H/fO9oPlPeK3xyYZ1EWz1jQOW1rdN//rN4BwaOjk3zPHQ8M6XPzeLLF6IAwfjjZYWfkdNdVlcK2J6</span>
+<span class="s1">P9zGf/yOZQlkfTHsf0Bbs03gofalXPlbsalBg06OreUUqex3icaTnn8dSwYpxTScp4tVmqWJsHxrvD5FRtuY7yo9P+sotTXJas7E</span>
+<span class="s1">tO9+fOhieq2K98GjseiOIzx2y5JjcWqXvwGiB/dUnxHFv1ikUtldFAjhoz2/zobHfXxWz3WoK3LPQDLtofunwpNDdRlwlsyagsDW</span>
+<span class="s1">Kn/erx4cPyYfr4Hc/1igtaZHPJHACC+NckLyQegiKNiuFcLSW/uBwVS9lUCsVy3mM6P+2nRmkBi6sFTz5d8qVxGsAOGrSw08Vlb9</span>
+<span class="s1">lsVzuzSKZnUOs05G5ItZBKIRn26In8Pg4wqGKVyvUv/IrmV8/eW49dUMETijBLT8dJz9nBo2z/SThKz7i9qjioH5H/DjS4etduDA</span>
+<span class="s1">AA</span>
+<span class="s1">'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>gunzip<span class="w"> </span>&gt;<span class="w"> </span>calc.md
+<span class="c1"># --------------------------------------------------------------------------------------------------</span>
+<span class="c1"># FILE: cls</span>
 <span class="c1"># --------------------------------------------------------------------------------------------------</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s1">'H4sIAAAAAAACA5WQvU7DMBRG9/sUF3fIAkkhE0OHqFRQJFrUnwmkyHZuiKnjRPY1oW9PEEidkMp6pO/o6JtcZDH4TBmXkf</span>
 <span class="s1">tAJUMDDdm+ZPrkmYBV8bQARG0DXuHckvTI5FvjpEXpKuwj8/GEVKxr8gD7bXH/uwO4W2znm+XzbrlejehcSQpQ7HcP6824ad9d9I</span>
@@ -174,7 +302,33 @@ n+Y5J2qhNZ9Ge/sjrjXfcabWT/YdE6zl51SCqMc3ncEPKbYu6ivn0hFNOGD0mcbvBvD33z+MSy9A2KX5
 <span class="s1">fokAejKYXeG8c1Jq/TPH/JHxPQ3yV/4S/D1RG9rAEAAA==</span>
 <span class="s1">'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>gunzip<span class="w"> </span>&gt;<span class="w"> </span>cls<span class="p">;</span><span class="w"> </span>chmod<span class="w"> </span>u+x<span class="w"> </span>cls
 <span class="c1"># --------------------------------------------------------------------------------------------------</span>
-<span class="c1"># FILE: file-watch-do </span>
+<span class="c1"># FILE: cls.md</span>
+<span class="c1"># --------------------------------------------------------------------------------------------------</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'H4sIAAAAAAACA41W224bNxB911cMnAdLqlaO7bRFZOTBSNzWBWwHtlKgaNEsd3ckMeIutyTXsoo+9CP6hf2SnuGu1pekSR</span>
+<span class="s1">8MWFxyOOfMmTN8Rrnxg8GzZ/S6cY6rQD6owINBQuPxTdgano3HVLFySeCyNvg2pRWb+n3gu0Ar5eny9OLs4N3N6fdnB2/Obl5fn7</span>
+<span class="s1">+dn19dHpy+m/9wdU2e86Bt5Wl4lPha5Uy6KnCPn5DRFXs6Sg5fjE7amLJysOHsfcE+j79IBcqtacqKntOwPXH4dXL4zWhKF9p7XS</span>
+<span class="s1">1n1Hi15OGIFk0VL5tQ6jlQwo2lWte8UNqkE4ljG0e1MhwCT0i5Jfna6BAQ5aBWzjMZa+tpBP+2cbX1EX5ugJ/CiimwK3WlDPncMV</span>
+<span class="s1">ekqiKuv23m859l0RqTqXxNWbNYsGsjXdWRgUikrcDfXK0Bo7KSQVMKGe3GCwvc/ba4dHanhYBuXShQXhbKUq5OY2bpqN37hmsWbn</span>
+<span class="s1">Pd7kaB2Emy3bb+2NCxr1EXT/Oz6wuQf3p5c07pr8+Pj385/jElkK9qpuEDPC0F//z1dwv1QEKX5Ju6ti6gFpeWLIhw5Li2QoSud6</span>
+<span class="s1">gubVCZ4VhuSSuFCtbvSy4zdq/2MuV17icFitSYsJe2RabDb0fxtoJVQbfKaQlxErmO59PuDkjzNt4KtoEctD4Mn6JA2w3SEjCqZF</span>
+<span class="s1">pAfCg2QbYLbTjZqJCvksJOy4IWVmoMvbWRQaq0xYVeOiX1Q1ECo1WgDNDH7pYJN2f4VgIVkM6RW2Eb5Fl0dHn+vZGkaKPDijT4lg</span>
+<span class="s1">pIk+2U/DI5Oh7NkLPTVVjQfleCfai1K9rkcx8jRbuYXm097RWWfbUfSJmN/N5YtwZUB9EgUSZnGwjAWwobnfN0j95YAUZ7FiItte</span>
+<span class="s1">c9CtAlSWOhZrXysYr/ozsnuzPxwzBdpbSEGFCQ3/rTr5D6qt3w8jlUc1oUXVu11tJjaYNn9hZtAMY/6mYYzx/KFX2zRCLQUDulQP</span>
+<span class="s1">u1qnxrPHyXsygF+0YT2SVRYgHiLweJxX9yC3FIqZXx055iuU4kMyxbu+m76IAs0o8dBJobU0jCLhAIhiI7BwLgrAmoPQoiF227rR</span>
+<span class="s1">HErfY6M1swXqjtCaS8NHqJlRb0/J6UCkoTMFRbSMG3ehPyds6nNuve/Wj42J+B7Cpa8s3OjCNbcmQFHAY6jLKHznNeNMZsJxQlJ2</span>
+<span class="s1">A/NKIclOid3BTrckK2bllC6gpJqOqjCyApOR1i6yn8CfkTQoeBVHSO8on20bYExX+4dZnhtiLxK7CaPDJrJNi7ddtcabL6M0kEeB</span>
+<span class="s1">pNOU3G+D2G5ykPgEO/0guUoSKxi21chf66mSc4qm3vxqQ9tGzaD3pZWYeOjpQt4HpU9o4A4P2ZtqwrHabTabSK2b2qHySbZlDBOv</span>
+<span class="s1">WE4+l4BJzoRcyZTncSz3exHJdKtyMm4z6PpkLBPIRudNFmgWxRBS5OYJa5LuA2K45WDAXD5qyFV65iRHYOFRju8tqHXfzUxoExwK</span>
+<span class="s1">u0XNDPpD3KjIX177L5gNqKkIWJKJjzGxhFxit1q2Wu5lDTEupoYI4xFVFsrPHrR4OXvqJQ1mK/B8GpeiZThN3CNLbxnQlLAVp7H0</span>
+<span class="s1">K9tgl1E7rxHauPRQERPbydE7rKTVNwf4fEQd947QMcGIr2a11TuZZj8VrR4pq5fpJva/rX3BpRy7CXLNDANeTXKUHCP8Y5GBxO4w</span>
+<span class="s1">x+MK++MOrgXf2wmz0dZCj6djfqcBn0CVrQUmy8PKFiT8ZZOwRMGHzZnhDLPaE46+LoLJVbI+wi2j6OpbkyedcijyYgHhH0nb6bie</span>
+<span class="s1">xguxFlpzW5KoKFJ4ATyA1eExonbOfrZImZUktqC1ayOh0cCRNfMqEd+u4FOJPZzB2xvam17hkeOWEVVW9QWS/zB4YCi0L/T6gzgA</span>
+<span class="s1">6IWFMRBXPfstPBseTWvU23MqSPnh++vK+ETOOmjh2BOZh3b+K4ESL9ZCYogC856BxafxGj7zroYxeJTj8ezzor6cP1CU6eNrGHWL</span>
+<span class="s1">etLXy6ix9aQWzYkejlgWMMdyj6Vu2eNt8ZtfTy0n/8ZHqomyFGIfxJHjxV+Lx+TvoJt0DcJS6OgXDm6UsresKVoNvgwXE/v70GIk</span>
+<span class="s1">Yx7x22E3omh6f/ArQmmoWsDAAA</span>
+<span class="s1">'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>gunzip<span class="w"> </span>&gt;<span class="w"> </span>cls.md
+<span class="c1"># --------------------------------------------------------------------------------------------------</span>
+<span class="c1"># FILE: file-watch-do</span>
 <span class="c1"># --------------------------------------------------------------------------------------------------</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s1">'H4sIAAAAAAACA7VW33PiNhB+11+xFWYc0hGEm7mHJoE2cyF3mWl+DJDpAzCMsWWsBsuuLF8uc+R/v5VsbIfk2us01QtCu9</span>
 <span class="s1">pvd79vBa2fenmmeishe1x+hpWXRSTim3Sp+Rc9oOT67GpEAFcoNpw9eNqPWJAAgz/MFjx7DgeJgkAo7utEPXbAkwFwD81axByEBp</span>
@@ -190,6 +344,54 @@ n+Y5J2qhNZ9Ge/sjrjXfcabWT/YdE6zl51SCqMc3ncEPKbYu6ivn0hFNOGD0mcbvBvD33z+MSy9A2KX5
 <span class="s1">NX5sOtY7sgE40vVb4LZXiBYsRSxT8vrafRIkqyGqRmPR3ScHl+hTxEBnuGv1pYc5BYgPJstgtiHAsO924XnSpv2bHbcJ6CUz8FDW</span>
 <span class="s1">n+Y5J2qhNZ9Ge/sjrjXfcabWT/YdE6zl51SCqMc3ncEPKbYu6ivn0hFNOGD0mcbvBvD33z+MSy9A2KX52MGwoAAA==</span>
 <span class="s1">'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>gunzip<span class="w"> </span>&gt;<span class="w"> </span>file-watch-do<span class="p">;</span><span class="w"> </span>chmod<span class="w"> </span>u+x<span class="w"> </span>file-watch-do
+<span class="c1"># --------------------------------------------------------------------------------------------------</span>
+<span class="c1"># FILE: file-watch-do.md</span>
+<span class="c1"># --------------------------------------------------------------------------------------------------</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'H4sIAAAAAAACA31Z23LbyBF911d0aDkSuQJ1v5CKXXFs7a6r1rLLkmsfHEcYAkMSJRCDnQFEcbOpylM+IJUv3C/J6Z4BQF</span>
+<span class="s1">nyPpHEZaYvp0+fHj6jaZbraKmqZB6lZmPj2TN6XVuri4pcpSq9EdFgcFWtcj0mk6eR46/DwYB+VI4UxXOdlzeVvq9iWmbVnC5fvb</span>
+<span class="s1">vY/XT16oeL3fcfrt++v7zafXNx9frjW/mx++rT9Y/vP9J2nhXa0UF0sNcnVaRhHb4a78ZLPblJtUv87/bh/ejgoL9Dk7qCSYWh2G</span>
+<span class="s1">nsyjdJVaTyfDDYIb5eOzXT2/2Y1PKWpnWRVJkp5FZiFhM8DzfmxlaRsjNyZZ5VVVbM5IFKL8ocblOprNOUG1PuiIGyY2JyU1vcy3</span>
+<span class="s1">WFZ5ZzVTmj77QdDIb0iXclDgVljlJtszud0mSFCN9pcnWSaOf4K5ZWC11pS/q+VIWDca51chQdHveH9CPCwcvMsXful1FkCh2Z6Z</span>
+<span class="s1">TiRLkuLid70clxn2B2ggcHaoqVB2RKdlrcgG9DSeOH2pbG6TGyV5o8x4qcfNo2ltLM6qQydtWnKX4uTJpNs0TJGuy+rfHJ4VvwL6</span>
+<span class="s1">2SOVXZQlNWUQIbZ9r5Ld7Lto63iKPpb1E0tfqXWhfJiv7idGKK1L2M4Ui+ou3GNyTPe3J4Gh0dIsNlXju8PsfrDIvO0/3o5AjBuU</span>
+<span class="s1">DEV9UcfpF4S9UcyWAIY7VSAYWIHF9r7K0MO+AtfGcALbZPfIejCED8/ZsX03iH4pRTH1l8FVgdjfp057rgrD2e8uPTDItHpc2Kah</span>
+<span class="s1">pToZfaVdGCA7MTXDrej44P++cIEgJfcBrjz58pmtKXLzHt+h+p/GijcHoSnR0P6QMyxB4yBNmfeDlngz/TPn0JEaEz2Pf7v//Hvl</span>
+<span class="s1">rNDwGj+h454SB4dy/4Z9L4HO+jTOcw5KmIFTrjhRpYFIa/dr6HLY/gzURhu5h34lwSJyncPmFnDS+zzFA/iLpjQHGNUF1UWU63WY</span>
+<span class="s1">6kD+nS+OfE4ICeN7rURQq0ZMFczkcTaDj9w+Un4CLEG0CJHaqY71cqy/nT5VqX8driVpeGXGKzEnvgMtIblyq5vVnoxUTbF71UT1</span>
+<span class="s1">WdV70mpAeHfV++KpXQFmK61VNEuOACUzOVAUpMlO+ymfUlUmBht4EKs9ppixrHSxPcWgwGcOwawZ6oosBCk9wktyQeYC286UvJZr</span>
+<span class="s1">MZ7gacj46j/T0uhKxI8jplFHC+UOipcnNymhkEOXFSmnwr/oj6fG3AXeAVz4kc0fhnTjG/zxkd0yZ/3BRgH4o4NwXfCkWCu+GbAL</span>
+<span class="s1">N9swXAmIbDYVuLp6c7dBbImy3Q1gIv8QV/jOl7BtA6rdBWt/cWhwuoqCWnHlWH/WEIVEgImSmQ7ikjPHR00G0nXevORd0GaeZKtp</span>
+<span class="s1">nXEdAz1pm9aJE55kDB+ZPYbbaui19qw3mJu1C0FB2MGIWSWxqbdr2DIZMblUYTrSz/5oIcg6j9Mi96m4MWYad7gjBFbBTC5CrrMw</span>
+<span class="s1">wGWNSuognqRkeydsNc9MZIB6pQFL1pdt/D41gDKEK76zXW9mLgcjBAW6RI14bKrEQwUXNz9auyKZqMtGixoqgZ/64vAP2po18Yff</span>
+<span class="s1">XTxcWHm+u37y5ebCKGnmJjN8+mCBn7nk2Z3NGo1+g9bjg3V3ABjbVeQEOgJHkJ3KqLCScc5Cnm1TGxZbXVfbSsIh3Iu66eOFmvav</span>
+<span class="s1">cLtEhHe55MxIN48xk8/IX2ENPCFL9qa0StoG38/p//kt9Cx0It6BeXWqciVjb/uT+O/hXTrEY4BEuq4AznWYJY99gX4IkfvVN5rX</span>
+<span class="s1">se1cMQIRSgb73U29zvIfjxuHVL3GyZ1RMOu819U0wGMzdBcawVdGeNYX4BCuqkqpnGOam8yhNapDPlLDoZMS+GmnrBJp2TD9rYby</span>
+<span class="s1">lhaTf1PBGiajW2Krhf+OA9ipprrV5AtbCwyQpXMSmiLi2TVsNKU5uBs9HPPQM0+To7bG09PgidUsIWVasSbzVtk7aeX/+Vnpd/L7</span>
+<span class="s1">boN2I+p6jAN2Z0ivbhy2DQ4niqKgWVJwD0LYEvA9d6OBtSqa2UOrMq27LDkW3bBVLl6rLEBjptuyZSZvKmEzJdIfmmCAxjAWTWSZ</span>
+<span class="s1">0jR0ja9jYIIgLc+n0Yh4fdCoFZOM4+M4tIiO+eXwbUt3vS9t+u3uwuVPL+yvM/UIYK11blFF/Gfd4UWWZ2QlYi1CcUZNISHmilmk</span>
+<span class="s1">M14pI4Bzuhgx/lbdiodyREVBaLNuffWypbNDzoZXTGZAPygNcS2tbT0X7opbTZsYHAPTAkm1UXqJKM/fWtkmtpUVYrDvu6C2uEEt</span>
+<span class="s1">NC3WK30KglfU+Br5MnXfWNRmu8PMZuK3l9rYUBo56CWDJVjIYCxj1YDUanwmZ+uyF4n3nUPxMIeWGQ+JRFrTW1kCySJDOEd7MVTp</span>
+<span class="s1">M6y1NP3N7sppyWpsYNh+KURLiK7XnCpaNT4DjMJzTT1Y3oHVCwq8CuOm277fH+DkFHCjoUID7DDCMVyiCIoSlUHp+D5u0iR7mia6</span>
+<span class="s1">Rq5VO87i9IF1asZBXLtTzRrM3CiswSD8GPVXOuNb4ysaqA7YA5ozyIIvRA/Eql61w3bIWOjbtShqVB8Nxaizk4jg5O0AOYskS32V</span>
+<span class="s1">Xsm7oMPrTNsxJmTADPT3GxH6REZfUFKalmjXPOyo4nHs9TD+jy6flv2BnBg+T4D0fOAh3j4aIMMQ6QkFv8jNqXx0zmAr3evIehBt</span>
+<span class="s1">f7EBms06QLDOnB2t3juOxQ/x5F2sLaiYFyxK6L4cOeTN/5Ia+VB6irmSzy7U7h4/JH866fu0NDGAzA71mqQa6c21UzPwJRQTbLPB</span>
+<span class="s1">VOBiTvvAT3y9uxqAEuItkeM6jHFY+Ac2TZGd+o2lMGnn9wh5HiaiYffg4o9EUotCP9Vyz0Ahz2L50XayLVWo/FV9mXK7Vtd97EHZ</span>
+<span class="s1">ByBn0dRlQvmiZ6ru4ynuO5miEfWcllkCowjIVpW7ZeaIFTkY1X6SM8PDgKgJFcOaaecdP0s2nNNoXnVqi/bSHkUE+4acEH3JjvMl</span>
+<span class="s1">ejCXA0MkCfZ2W2rJui+Plmo2Y24ZFOVGa/ZZOz0VdDohCrvwJ1oSVFTTc4p1uOcxwehVWsQ5MK1kdthCIfOBEyXhulfvL5qH09pF</span>
+<span class="s1">KYjlUY+lkJaIVewIcI4mKqk4y5oL+xPwTKOHcv94bHru1GWNstQTRmqVOgryG8o+j4BNItbllRNHO+VCsnvORrqCF+Fo5VVtVVK9</span>
+<span class="s1">QdnWFCGfGBEeNPYwCn3s9+T5lkoMeb3gf4yLwhEFclq7CUpI8Hbb6mfSbaD0UoI7VqGx8DiF9ni6yty0ZuiT4T83fjElPwTXeBbc</span>
+<span class="s1">fGmQM10VWN+c9xIwXmxhh7QtdvglSxvgWgMSLGL/98ECPpBxzOr04gECKMyBHjrAkl1BfC+L6gTn1IFXjhhPaB0XNeSZC+OuYQ+Q</span>
+<span class="s1">IqneTaHzA8MrNmFcu6mwu693xBzy97MlRhLy++sEXErUzM/I3uUZ5OlDomlUNx4JtyyayZvIYLOU/ZYRnRCFBM2fw1aPrA0JBqC6</span>
+<span class="s1">0KaehoiLBFBE5wZOOI9740FAQMoybkvzuvEgpqw3g4YjTCTzVJYiQIGV4flORqN5xy91zXOO5R7Kye6XvUl05uKf7H571o9OW7Tb</span>
+<span class="s1">+EF9JIzXDjWGIEduRZy5+FSZhEgUtmwnQGAu6C5JvGXXs0KET/NQPHrcL3XNvSHisDD9+CzzIbRn3kwTcaz45fV7WMEfn1xdXhxg</span>
+<span class="s1">l79KpVbo2UagsZUumBYINXpkh0JxCZBtJUp908/siyGGz2p/Y449wXpmeA12Ef3l+nmJimWczYL8NpG0gYvbHm48zToZxIoezvUK</span>
+<span class="s1">YS7G8cHbUg4cOj7tAI5ZEOQZULtPXhxlmAXJIDl+hndZWaZYFXm1FEOll3rjdXcpzHyoxxa1Xp2yHUpVp5QsDz/pQLErSg15XNo9</span>
+<span class="s1">dNy3uoc1Evq3bqYLrLsKYfbh8FT7baknBdYYtSI4JyqLi3RW8vr+n64uM7lO9IoNmekyg/NYdAsb5ro8IHHm6uUu7gwortSyx9EO</span>
+<span class="s1">4tJy808p0BqC0uLrLCTxpeT09w41Z0P0POtutQdIfpLgypgd2QXQ69LMtnJJjDb5pthxv7e2z8p/a4R5zd/IqgW/tHp6GE/GOt9Z</span>
+<span class="s1">w4WUG63Vr79j3y+1zNnBxrXq7/VxEyHj86pfHQhm/QdiQSmLnqvDlIPhAbMASxetf3JagatVWZiN+NeNwydqHyiE8cWFeGI9W3Bb</span>
+<span class="s1">g3q9ZF4fohcevk2lFyc3zhUbw2R01WaOcMyPNGK6ESYTIfePMg0gwkyt2G/xyaboQcGJ7TH/Yr/89KLORfhMNeb8XjVgSFU99HDm</span>
+<span class="s1">7zHxNyuPlQdIZZppWc8/APyjpZ8i5PKVFZbq22nzoMZsE1/D9q1yaILxsAAA==</span>
+<span class="s1">'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>gunzip<span class="w"> </span>&gt;<span class="w"> </span>file-watch-do.md
 </code></pre></div>
         </div>
       </article>
@@ -208,7 +410,7 @@ n+Y5J2qhNZ9Ge/sjrjXfcabWT/YdE6zl51SCqMc3ncEPKbYu6ivn0hFNOGD0mcbvBvD33z+MSy9A2KX5
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: December 02, 2026</p>
+      <p>Last updated: December 11, 2026</p>
     </footer>
 
     <div class="scroll-container">
