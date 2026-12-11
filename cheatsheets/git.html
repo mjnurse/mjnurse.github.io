@@ -95,21 +95,20 @@
       <article class="article">
         <div class="article-body">
           <h1><a class="link" href="#" data-clipboard="code ~/mjnurse/mjnurse-website/cheatsheets/git.md">Git CheatSheet</a></h1>
-<h1 id="git-cheat-sheet">Git Cheat Sheet</h1>
-<h3 id="set-user-details">Set user details:</h3>
+<h4 id="set-user-details">Set user details:</h4>
 <div class="codehilite"><pre><span></span><code><span class="o">&gt;</span><span class="w">  </span><span class="n">git</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="c1">--local user.name "Martin" </span>
 <span class="o">&gt;</span><span class="w">  </span><span class="n">git</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="c1">--local user.email "martin@test.com" </span>
 </code></pre></div>
 
-<h3 id="store-credentials-locally">Store Credentials Locally</h3>
+<h4 id="store-credentials-locally">Store Credentials Locally</h4>
 <div class="codehilite"><pre><span></span><code>&gt; git config --global credential.helper 'store --file ~/.my-credentials'
 </code></pre></div>
 
-<h3 id="remove-local-credentials">Remove Local Credentials</h3>
+<h4 id="remove-local-credentials">Remove Local Credentials</h4>
 <div class="codehilite"><pre><span></span><code>&gt; git config credential.helper store
 </code></pre></div>
 
-<h3 id="initialise-local-repo-add-a-file-and-commit">Initialise (local) repo, add a file and commit:</h3>
+<h4 id="initialise-local-repo-add-a-file-and-commit">Initialise (local) repo, add a file and commit:</h4>
 <div class="codehilite"><pre><span></span><code>&gt;  git init 
 &gt;  git add my-file 
 &gt;  git commit -m "Created the file" 
@@ -119,39 +118,39 @@
 <div class="codehilite"><pre><span></span><code>&gt;  git add -A
 </code></pre></div>
 
-<h3 id="connect-to-remote-github-and-push-the-local-git-repo-up-in-github">Connect to remote GitHub and push the local Git repo up in GitHub:</h3>
+<h4 id="connect-to-remote-github-and-push-the-local-git-repo-up-in-github">Connect to remote GitHub and push the local Git repo up in GitHub:</h4>
 <div class="codehilite"><pre><span></span><code>&gt;  git remote add origin https://github.com/mjnurse/git-test.git 
 &gt;  git push origin master 
 </code></pre></div>
 
-<h3 id="pull-remote-github-to-local-git">Pull remote GitHub to local Git:</h3>
+<h4 id="pull-remote-github-to-local-git">Pull remote GitHub to local Git:</h4>
 <div class="codehilite"><pre><span></span><code>&gt;  git pull origin master
 </code></pre></div>
 
-<h3 id="create-a-local-git-repo-as-a-clone-of-a-github-repo">Create a local Git repo as a clone of a GitHub repo:</h3>
+<h4 id="create-a-local-git-repo-as-a-clone-of-a-github-repo">Create a local Git repo as a clone of a GitHub repo:</h4>
 <div class="codehilite"><pre><span></span><code>&gt;  git clone https://github.com/mjnurse/git-test.git . 
 </code></pre></div>
 
-<h3 id="create-a-development-branch-and-switch-to-checkout-the-development-branch-code-to-current-directory">Create a development branch and switch to (checkout) the development branch code to current directory:</h3>
+<h4 id="create-a-development-branch-and-switch-to-checkout-the-development-branch-code-to-current-directory">Create a development branch and switch to (checkout) the development branch code to current directory:</h4>
 <div class="codehilite"><pre><span></span><code>&gt;  git branch feature-x 
 &gt;  git checkout feature-x 
 </code></pre></div>
 
-<h3 id="confirm-we-are-now-working-on-the-branch-feature-x">Confirm we are now working on the branch feature-x:</h3>
+<h4 id="confirm-we-are-now-working-on-the-branch-feature-x">Confirm we are now working on the branch feature-x:</h4>
 <div class="codehilite"><pre><span></span><code>&gt;  git branch 
 </code></pre></div>
 
-<h3 id="refresh-local-git-master-branch-from-github">Refresh local Git (master branch) from GitHub:</h3>
+<h4 id="refresh-local-git-master-branch-from-github">Refresh local Git (master branch) from GitHub:</h4>
 <div class="codehilite"><pre><span></span><code>&gt;  git checkout master 
 &gt;  git pull origin master 
 </code></pre></div>
 
-<h3 id="merge-master-into-development-branch">Merge Master into development branch:</h3>
+<h4 id="merge-master-into-development-branch">Merge Master into development branch:</h4>
 <div class="codehilite"><pre><span></span><code>&gt;  git checkout feature-x 
 &gt;  git merge master 
 </code></pre></div>
 
-<h3 id="push-development-branch-up-into-github-also-creating-branch-in-github">Push development branch up into GitHub (also creating branch in GitHub):</h3>
+<h4 id="push-development-branch-up-into-github-also-creating-branch-in-github">Push development branch up into GitHub (also creating branch in GitHub):</h4>
 <div class="codehilite"><pre><span></span><code>&gt;  git push --set-upstream origin feature-x 
 </code></pre></div>
 
@@ -173,7 +172,7 @@
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: October 27, 2026</p>
+      <p>Last updated: December 11, 2026</p>
     </footer>
 
     <div class="scroll-container">
