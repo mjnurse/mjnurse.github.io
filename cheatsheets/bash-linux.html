@@ -99,40 +99,12 @@
 <h2>Contents</h2>
 <ul>
 <li><a href="#bash">BASH</a></li>
-<li class="toc-h2"><a href="#variables">Variables</a></li>
-<li class="toc-h2"><a href="#arrays">Arrays</a></li>
-<li class="toc-h2"><a href="#files">Files</a></li>
-<li class="toc-h2"><a href="#if-then-else-case">IF THEN ELSE, CASE</a></li>
-<li class="toc-h2"><a href="#looping">Looping</a></li>
-<li class="toc-h2"><a href="#functions">Functions</a></li>
-<li class="toc-h2"><a href="#generate-a-random-string-password">Generate a Random String (Password)</a></li>
-<li class="toc-h2"><a href="#exit-traps">Exit Traps</a></li>
-<li class="toc-h2"><a href="#scripts">Scripts</a></li>
 <li><a href="#linux">LINUX</a></li>
-<li class="toc-h2"><a href="#system">System</a></li>
-<li class="toc-h2"><a href="#hardware">Hardware</a></li>
-<li class="toc-h2"><a href="#users">Users</a></li>
-<li class="toc-h2"><a href="#file-commands">File Commands</a></li>
-<li class="toc-h2"><a href="#diff">Diff</a></li>
-<li class="toc-h2"><a href="#process">Process</a></li>
-<li class="toc-h2"><a href="#file-permissions">File Permissions</a></li>
-<li class="toc-h2"><a href="#network">Network</a></li>
-<li class="toc-h2"><a href="#compression--archives">Compression / Archives</a></li>
-<li class="toc-h2"><a href="#install-package">Install Package</a></li>
-<li class="toc-h2"><a href="#search">Search</a></li>
-<li class="toc-h2"><a href="#login-ssh-and-telnet">Login (SSH And TELNET)</a></li>
-<li class="toc-h2"><a href="#file-transfer">File Transfer</a></li>
-<li class="toc-h2"><a href="#disk-usage">Disk Usage</a></li>
-<li class="toc-h2"><a href="#security">Security</a></li>
 <li><a href="#useful--other">Useful / Other</a></li>
-<li class="toc-h2"><a href="#tarballs">tarballs</a></li>
-<li class="toc-h2"><a href="#date">date</a></li>
-<li class="toc-h2"><a href="#stderr-redirect">stderr Redirect</a></li>
-<li class="toc-h2"><a href="#counting-values-in-a-list">Counting Values In A List</a></li>
 </ul>
 </div>
 <h1 id="bash">BASH</h1>
-<h2 id="variables">Variables</h2>
+<h3 id="variables">Variables</h3>
 <div class="codehilite"><pre><span></span><code><span class="si">${#</span><span class="nv">var</span><span class="si">}</span><span class="w">                </span><span class="c1"># var length.</span>
 <span class="si">${</span><span class="nv">var</span><span class="k">:-</span><span class="nv">default</span><span class="si">}</span><span class="w">        </span><span class="c1"># If missing use default.</span>
 <span class="si">${</span><span class="nv">var</span><span class="p">:</span><span class="nv">0</span><span class="p">:</span><span class="nv">4</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">var</span><span class="p">:(-3)</span><span class="si">}</span><span class="w"> </span><span class="c1"># Substr if -n then take from end (need brackets as :- sets default)</span>
@@ -149,16 +121,16 @@
 <span class="si">${</span><span class="nv">var</span><span class="p">//[</span><span class="s1">$'\n\r'</span><span class="p">]</span><span class="si">}</span><span class="w">      </span><span class="c1"># Strip newlines from var.</span>
 </code></pre></div>
 
-<h3 id="indirect-variable-references">Indirect variable references</h3>
+<h4 id="indirect-variable-references">Indirect variable references</h4>
 <div class="codehilite"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">varname</span><span class="o">=</span>size<span class="p">;</span><span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">size</span><span class="o">=</span><span class="m">100</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">varname</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="p">!varname</span><span class="si">}</span><span class="w"> </span><span class="c1"># Yields: size 100</span>
 </code></pre></div>
 
-<h3 id="setting-session-path-to-include-current-directory">Setting session path to include current directory</h3>
+<h4 id="setting-session-path-to-include-current-directory">Setting session path to include current directory</h4>
 <div class="codehilite"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:.
 </code></pre></div>
 
 <hr />
-<h2 id="arrays">Arrays</h2>
+<h3 id="arrays">Arrays</h3>
 <div class="codehilite"><pre><span></span><code><span class="nb">declare</span><span class="w"> </span>-a<span class="w"> </span><span class="nv">arr</span><span class="o">=(</span><span class="s2">"Martin"</span><span class="w"> </span><span class="s2">"is"</span><span class="w"> </span><span class="s2">"cool"</span><span class="o">)</span>
 
 <span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">arr</span><span class="p">[@]</span><span class="si">}</span><span class="w">  </span><span class="c1"># Yields: Martin, is, cool</span>
@@ -172,7 +144,7 @@ arr<span class="o">[</span><span class="m">10</span><span class="o">]=</span><sp
 </code></pre></div>
 
 <hr />
-<h2 id="files">Files</h2>
+<h3 id="files">Files</h3>
 <div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-f<span class="w"> </span><span class="nv">$filename</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="s2">"echo </span><span class="nv">$filename</span><span class="s2"> exists"</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
 
 Check<span class="w"> </span><span class="k">for</span><span class="w"> </span>files:<span class="w"> </span><span class="o">[</span><span class="w"> </span>-&lt;see<span class="w"> </span>below&gt;<span class="w"> </span><span class="s2">"&lt;filename&gt;"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="c1"># Check for files.</span>
@@ -187,7 +159,7 @@ Check<span class="w"> </span><span class="k">for</span><span class="w"> </span>f
 </code></pre></div>
 
 <hr />
-<h2 id="if-then-else-case">IF THEN ELSE, CASE</h2>
+<h3 id="if-then-else-case">IF THEN ELSE, CASE</h3>
 <div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"-a"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">   </span><span class="nb">echo</span><span class="w"> </span>great!
 <span class="k">fi</span>
@@ -209,14 +181,14 @@ Check<span class="w"> </span><span class="k">for</span><span class="w"> </span>f
 </code></pre></div>
 
 <hr />
-<h2 id="looping">Looping</h2>
-<h3 id="infinite-loop">Infinite loop</h3>
+<h3 id="looping">Looping</h3>
+<h4 id="infinite-loop">Infinite loop</h4>
 <div class="codehilite"><pre><span></span><code><span class="k">while</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'infinite loop'</span><span class="p">;</span>
 <span class="k">done</span>
 </code></pre></div>
 
-<h3 id="numeric-loop">Numeric Loop</h3>
+<h4 id="numeric-loop">Numeric Loop</h4>
 <div class="codehilite"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="o">((</span><span class="nv">i</span><span class="o">=</span><span class="m">0</span><span class="p">;</span><span class="w"> </span>i&lt;<span class="w"> </span><span class="m">10</span><span class="p">;</span><span class="w"> </span>i++<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$1</span>
 <span class="k">done</span>
@@ -227,12 +199,12 @@ Check<span class="w"> </span><span class="k">for</span><span class="w"> </span>f
 <span class="k">done</span>
 </code></pre></div>
 
-<h3 id="loop-through-files">Loop Through Files</h3>
+<h4 id="loop-through-files">Loop Through Files</h4>
 <div class="codehilite"><pre><span></span><code><span class="k">for</span><span class="w"> </span>file<span class="w"> </span><span class="k">in</span><span class="w"> </span>*.txt<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$f</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
 <span class="k">for</span><span class="w"> </span>file<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>find<span class="w"> </span>.<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>vi<span class="w"> </span>file:<span class="w"> </span><span class="nv">$f</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
 </code></pre></div>
 
-<h3 id="loop-through-dates">Loop Through Dates</h3>
+<h4 id="loop-through-dates">Loop Through Dates</h4>
 <div class="codehilite"><pre><span></span><code><span class="nv">start_date</span><span class="o">=</span><span class="s2">"2015-01-27"</span><span class="p">;</span><span class="w"> </span><span class="nv">end_date</span><span class="o">=</span><span class="s2">"2015-02-02"</span>
 <span class="nv">d</span><span class="o">=</span><span class="nv">$start_date</span>
 <span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">"</span><span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$end_date</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$end_date</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
@@ -241,13 +213,13 @@ Check<span class="w"> </span><span class="k">for</span><span class="w"> </span>f
 <span class="k">done</span>
 </code></pre></div>
 
-<h3 id="process-file-line-by-line">Process File Line By Line</h3>
+<h4 id="process-file-line-by-line">Process File Line By Line</h4>
 <div class="codehilite"><pre><span></span><code><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>line<span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="k">done</span><span class="w"> </span>&lt;<span class="w"> </span>filename
 </code></pre></div>
 
 <hr />
-<h2 id="functions">Functions</h2>
+<h3 id="functions">Functions</h3>
 <div class="codehilite"><pre><span></span><code><span class="k">function</span><span class="w"> </span>check_params<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="w">   </span><span class="c1"># param 1 - actual number of parameters</span>
 <span class="w">   </span><span class="c1"># param 2 - required number of parameters</span>
@@ -269,14 +241,14 @@ check_params<span class="w"> </span><span class="c1">#$ 2 "Usage: this_script &l
 </code></pre></div>
 
 <hr />
-<h2 id="generate-a-random-string-password">Generate a Random String (Password)</h2>
+<h3 id="generate-a-random-string-password">Generate a Random String (Password)</h3>
 <div class="codehilite"><pre><span></span><code><span class="c1"># openssl generate strings in lengths of multiple of 4 (starting position 0) so need to trim</span>
 <span class="c1"># 10 character string.</span>
 openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c<span class="w"> </span>-10
 </code></pre></div>
 
 <hr />
-<h2 id="exit-traps">Exit Traps</h2>
+<h3 id="exit-traps">Exit Traps</h3>
 <p>Run a command when a script exists for any reason.</p>
 <p>Example script <code>example.sh</code>:</p>
 <div class="codehilite"><pre><span></span><code><span class="ch">#!/bin/bash</span>
@@ -293,7 +265,7 @@ tmp-dir<span class="o">=</span><span class="k">$(</span>mkdir<span class="w"> </
 </code></pre></div>
 
 <hr />
-<h2 id="scripts">Scripts</h2>
+<h3 id="scripts">Scripts</h3>
 <div class="codehilite"><pre><span></span><code><span class="c1"># Process command line parameters</span>
 
 <span class="k">while</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
@@ -309,7 +281,7 @@ tmp-dir<span class="o">=</span><span class="k">$(</span>mkdir<span class="w"> </
 
 <hr />
 <h1 id="linux">LINUX</h1>
-<h2 id="system">System</h2>
+<h3 id="system">System</h3>
 <div class="codehilite"><pre><span></span><code>uname<span class="w"> </span>-a<span class="w">     </span><span class="c1"># Display linux system information </span>
 uname<span class="w"> </span>-r<span class="w">     </span><span class="c1"># Display kernel release information </span>
 uptime<span class="w">       </span><span class="c1"># Show how long the system has been running + load </span>
@@ -323,7 +295,7 @@ finger<span class="w"> </span>user<span class="w">  </span><span class="c1"># Di
 </code></pre></div>
 
 <hr />
-<h2 id="hardware">Hardware</h2>
+<h3 id="hardware">Hardware</h3>
 <div class="codehilite"><pre><span></span><code>dmesg<span class="w">                  </span><span class="c1"># Detected hardware and boot messages</span>
 cat<span class="w"> </span>/proc/cpuinfo<span class="w">      </span><span class="c1"># CPU model</span>
 cat<span class="w"> </span>/proc/meminfo<span class="w">      </span><span class="c1"># Hardware memory</span>
@@ -340,7 +312,7 @@ badblocks<span class="w"> </span>-s<span class="w"> </span>/dev/sda<span class="
 </code></pre></div>
 
 <hr />
-<h2 id="users">Users</h2>
+<h3 id="users">Users</h3>
 <div class="codehilite"><pre><span></span><code>id<span class="w">                                     </span><span class="c1"># Show the active user id with login and group</span>
 last<span class="w">                                   </span><span class="c1"># Show last logins on the system</span>
 who<span class="w">                                    </span><span class="c1"># Show who is logged on the system</span>
@@ -352,7 +324,7 @@ usermod<span class="w">                                </span><span class="c1">#
 </code></pre></div>
 
 <hr />
-<h2 id="file-commands">File Commands</h2>
+<h3 id="file-commands">File Commands</h3>
 <div class="codehilite"><pre><span></span><code>cat<span class="w"> </span>&gt;<span class="w"> </span>file<span class="w">                          </span><span class="c1"># Place standard input into file</span>
 
 cp<span class="w"> </span>-r<span class="w"> </span>dir1<span class="w"> </span>dir2<span class="w">                     </span><span class="c1"># Copy dir1 to dir2, create dir2 if it doesn't exist</span>
@@ -390,7 +362,7 @@ xargs<span class="w">                               </span><span class="c1"># Ex
 </code></pre></div>
 
 <hr />
-<h2 id="diff">Diff</h2>
+<h3 id="diff">Diff</h3>
 <div class="codehilite"><pre><span></span><code>&gt;<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"aaa\\nbbb"</span><span class="w"> </span>&gt;<span class="w"> </span>a<span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"bbb\\nccc"</span><span class="w"> </span>&gt;<span class="w"> </span>b<span class="p">;</span><span class="w"> </span>diff<span class="w"> </span>a<span class="w"> </span>b
 1d0
 &lt;<span class="w"> </span>aaa
@@ -400,7 +372,7 @@ xargs<span class="w">                               </span><span class="c1"># Ex
 </code></pre></div>
 
 <hr />
-<h2 id="process">Process</h2>
+<h3 id="process">Process</h3>
 <div class="codehilite"><pre><span></span><code>ps<span class="w">                      </span><span class="c1"># Display your currently active processes</span>
 ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'telnet'</span><span class="w">  </span><span class="c1"># Find all process id related to telnet process</span>
 pmap<span class="w">                    </span><span class="c1"># Memory map of process</span>
@@ -414,7 +386,7 @@ foreground<span class="w"> </span><span class="nb">fg</span><span class="w">    
 </code></pre></div>
 
 <hr />
-<h2 id="file-permissions">File Permissions</h2>
+<h3 id="file-permissions">File Permissions</h3>
 <div class="codehilite"><pre><span></span><code>chmod<span class="w"> </span>octal<span class="w"> </span>file-name<span class="w">                 </span><span class="c1"># Change the permissions of file to octal</span>
 chmod<span class="w"> </span><span class="m">777</span><span class="w"> </span>/data/test.c<span class="w">                </span><span class="c1"># Set rwx permission for owner,group,world</span>
 chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span>/data/test.c<span class="w">                </span><span class="c1"># Set rwx permission for owner,rx for group and world</span>
@@ -423,7 +395,7 @@ chown<span class="w"> </span>owner-user:owner-group<span class="w"> </span>filen
 </code></pre></div>
 
 <hr />
-<h2 id="network">Network</h2>
+<h3 id="network">Network</h3>
 <div class="codehilite"><pre><span></span><code>ip<span class="w"> </span>addr<span class="w"> </span>show<span class="w">                         </span><span class="c1"># Display all network interfaces and ip address</span>
 ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.168.0.1<span class="w"> </span>dev<span class="w"> </span>eth0<span class="w">  </span><span class="c1"># Set ip address</span>
 ethtool<span class="w"> </span>eth0<span class="w">                         </span><span class="c1"># Linux tool to show ethernet status</span>
@@ -439,7 +411,7 @@ netstat<span class="w"> </span>-tupl<span class="w">                        </sp
 </code></pre></div>
 
 <hr />
-<h2 id="compression-archives">Compression / Archives</h2>
+<h3 id="compression-archives">Compression / Archives</h3>
 <div class="codehilite"><pre><span></span><code>tar<span class="w"> </span>cf<span class="w"> </span>home.tar<span class="w"> </span>home<span class="w">       </span><span class="c1"># Create tar named home.tar containing home</span>
 tar<span class="w"> </span>xf<span class="w"> </span>file.tar<span class="w">            </span><span class="c1"># Extract the files from file.tar</span>
 tar<span class="w"> </span>czf<span class="w"> </span>file.tar.gz<span class="w"> </span>files<span class="w">  </span><span class="c1"># Create a tar with gzip compression</span>
@@ -447,13 +419,13 @@ gzip<span class="w"> </span>file<span class="w">                  </span><span c
 </code></pre></div>
 
 <hr />
-<h2 id="install-package">Install Package</h2>
+<h3 id="install-package">Install Package</h3>
 <div class="codehilite"><pre><span></span><code>rpm<span class="w"> </span>-i<span class="w"> </span>pkgname.rpm<span class="w">  </span><span class="c1"># Install rpm based package</span>
 rpm<span class="w"> </span>-e<span class="w"> </span>pkgname<span class="w">      </span><span class="c1"># Remove package</span>
 </code></pre></div>
 
 <hr />
-<h2 id="search">Search</h2>
+<h3 id="search">Search</h3>
 <div class="codehilite"><pre><span></span><code>grep<span class="w"> </span>pattern<span class="w"> </span>files<span class="w">            </span><span class="c1"># Search for pattern in files</span>
 grep<span class="w"> </span>-r<span class="w"> </span>pattern<span class="w"> </span>dir<span class="w">           </span><span class="c1"># Search recursively for pattern in dir</span>
 locate<span class="w"> </span>file<span class="w">                   </span><span class="c1"># Find all instances of file</span>
@@ -462,20 +434,20 @@ find<span class="w"> </span>/home<span class="w"> </span>-size<span class="w"> <
 </code></pre></div>
 
 <hr />
-<h2 id="login-ssh-and-telnet">Login (SSH And TELNET)</h2>
+<h3 id="login-ssh-and-telnet">Login (SSH And TELNET)</h3>
 <div class="codehilite"><pre><span></span><code>ssh<span class="w"> </span>user@host<span class="w">          </span><span class="c1"># Connect to host as user</span>
 ssh<span class="w"> </span>-p<span class="w"> </span>port<span class="w"> </span>user@host<span class="w">  </span><span class="c1"># Connect to host using specific port</span>
 telnet<span class="w"> </span>host<span class="w">            </span><span class="c1"># Connect to the system using telnet port</span>
 </code></pre></div>
 
 <hr />
-<h2 id="file-transfer">File Transfer</h2>
+<h3 id="file-transfer">File Transfer</h3>
 <div class="codehilite"><pre><span></span><code>scp<span class="w"> </span>file.txt<span class="w"> </span>server2:/tmp<span class="w">      </span><span class="c1"># Secure copy file.txt to remote host /tmp folder</span>
 rsync<span class="w"> </span>-a<span class="w"> </span>/home/apps<span class="w"> </span>/backup/<span class="w">   </span><span class="c1"># Synchronize source to destination</span>
 </code></pre></div>
 
 <hr />
-<h2 id="disk-usage">Disk Usage</h2>
+<h3 id="disk-usage">Disk Usage</h3>
 <div class="codehilite"><pre><span></span><code>df<span class="w"> </span>-h<span class="w">                          </span><span class="c1"># Show free space on mounted filesystems</span>
 df<span class="w"> </span>-i<span class="w">                          </span><span class="c1"># Show free inodes on mounted filesystems</span>
 fdisk<span class="w"> </span>-l<span class="w">                       </span><span class="c1"># Show disks partitions sizes and types</span>
@@ -486,26 +458,26 @@ mount<span class="w"> </span>device-path<span class="w"> </span>mount-point<span
 </code></pre></div>
 
 <hr />
-<h2 id="security">Security</h2>
+<h3 id="security">Security</h3>
 <div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>/usr/sbin/visudo<span class="w">  </span><span class="c1"># Alter sudo</span>
 </code></pre></div>
 
 <h1 id="useful-other">Useful / Other</h1>
-<h2 id="tarballs">tarballs</h2>
+<h3 id="tarballs">tarballs</h3>
 <div class="codehilite"><pre><span></span><code>&gt;<span class="w"> </span>tar<span class="w"> </span>-cvzf<span class="w"> </span>filename<span class="w"> </span>sourcedir<span class="w"> </span><span class="c1"># Create tarball</span>
 &gt;<span class="w"> </span>tar<span class="w"> </span>-xvzf<span class="w"> </span>filename<span class="w">           </span><span class="c1"># Extract tarball</span>
 </code></pre></div>
 
-<h2 id="date">date</h2>
+<h3 id="date">date</h3>
 <div class="codehilite"><pre><span></span><code>&gt;<span class="w"> </span>date<span class="w"> </span>+<span class="s1">'%y%m%d-%H%M'</span><span class="w">          </span><span class="c1"># yields 20180101-2301 etc.</span>
 </code></pre></div>
 
-<h2 id="stderr-redirect">stderr Redirect</h2>
+<h3 id="stderr-redirect">stderr Redirect</h3>
 <div class="codehilite"><pre><span></span><code><span class="c1"># Redirect stderr :: 2&gt;&amp;1 - redirect errors, error, linux</span>
 &gt;<span class="w"> </span>myprogram<span class="w"> </span>&gt;<span class="w"> </span>log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
 </code></pre></div>
 
-<h2 id="counting-values-in-a-list">Counting Values In A List</h2>
+<h3 id="counting-values-in-a-list">Counting Values In A List</h3>
 <div class="codehilite"><pre><span></span><code>&gt;<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"aaa</span>
 <span class="s2">aaa</span>
 <span class="s2">bbb</span>
@@ -534,7 +506,7 @@ mount<span class="w"> </span>device-path<span class="w"> </span>mount-point<span
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: October 27, 2026</p>
+      <p>Last updated: December 11, 2026</p>
     </footer>
 
     <div class="scroll-container">
