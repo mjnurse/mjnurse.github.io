@@ -131,6 +131,7 @@
 <span class="s2">AUTHOR</span>
 <span class="s2">  mjnurse.github.io - 2026</span>
 <span class="s2">"</span>
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
 <span class="nv">help_line</span><span class="o">=</span><span class="s2">"Generates bookmark web pages from bookmarks JSON files"</span>
 <span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"Generates bookmark web pages from bookmarks JSON files"</span>
 
@@ -147,7 +148,28 @@
 <span class="nv">add_title</span><span class="o">=</span><span class="s2">""</span>
 <span class="nv">add_url</span><span class="o">=</span><span class="s2">""</span>
 
-<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="c1"># Terminal Colours</span>
+<span class="nv">cdef</span><span class="o">=</span><span class="s2">"\x1b[39m"</span><span class="w"> </span><span class="c1"># default colour</span>
+<span class="nv">cbla</span><span class="o">=</span><span class="s2">"\x1b[30m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cgra</span><span class="o">=</span><span class="s2">"\x1b[90m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clgra</span><span class="o">=</span><span class="s2">"\x1b[37m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cwhi</span><span class="o">=</span><span class="s2">"\x1b[97m"</span>
+<span class="nv">cred</span><span class="o">=</span><span class="s2">"\x1b[31m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cgre</span><span class="o">=</span><span class="s2">"\x1b[32m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cyel</span><span class="o">=</span><span class="s2">"\x1b[33m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cblu</span><span class="o">=</span><span class="s2">"\x1b[34m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cmag</span><span class="o">=</span><span class="s2">"\x1b[35m"</span><span class="p">;</span><span class="w"> </span><span class="nv">ccya</span><span class="o">=</span><span class="s2">"\x1b[36m"</span><span class="p">;</span>
+<span class="nv">clred</span><span class="o">=</span><span class="s2">"\x1b[91m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clgre</span><span class="o">=</span><span class="s2">"\x1b[92m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clyel</span><span class="o">=</span><span class="s2">"\x1b[93m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clblu</span><span class="o">=</span><span class="s2">"\x1b[94m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clmag</span><span class="o">=</span><span class="s2">"\x1b[95m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clcya</span><span class="o">=</span><span class="s2">"\x1b[96m"</span>
+
+<span class="c1"># Display usage derived from the help_text</span>
+usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>awk<span class="w"> </span><span class="s1">'</span>
+<span class="s1">    /^USAGE$/ { u=1; next }</span>
+<span class="s1">    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }</span>
+<span class="s1">    u &amp;&amp; NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }</span>
+<span class="s1">    os &amp;&amp; /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }</span>
+<span class="s1">    os &amp;&amp; o &amp;&amp; NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;</span>
+<span class="s1">                    dsc[n]=d; l=length(o); if (l&gt;mw) mw=l; o="" }</span>
+<span class="s1">    END { for (i=1; i&lt;=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
+<span class="o">}</span>
+
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
+<span class="c1">#set -x # for debug, or run bash -x &lt;script&gt;</span>
+
+<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="k">in</span>
 <span class="w">    </span>-h<span class="p">|</span>--help<span class="o">)</span>
 <span class="w">      </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
@@ -187,11 +209,11 @@
 <span class="w">      </span><span class="k">fi</span>
 <span class="w">      </span><span class="p">;;</span>
 <span class="w">  </span><span class="k">esac</span>
-<span class="w">  </span><span class="nb">shift</span>
+<span class="w">  </span><span class="nb">shift</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="k">done</span>
 
 <span class="nv">script_dir</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASH_SOURCE</span><span class="p">[0]</span><span class="si">}</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="k">)</span><span class="s2">"</span>
-<span class="nv">winroot</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="nv">$MJNWINROOT</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/\//\\/g; s/\\c/C:/'</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">winroot</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">MJNWINROOT</span><span class="k">:-</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/\//\\/g; s/\\c/C:/'</span><span class="k">)</span><span class="s2">"</span>
 
 tidy<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">bm_file</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
@@ -483,7 +505,7 @@ process_bookmark_file<span class="o">()</span><span class="w"> </span><span clas
 <span class="w">  </span><span class="k">done</span>
 
 <span class="w">  </span><span class="c1"># Prompt for page</span>
-<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Select page (number or name): "</span><span class="w"> </span>page_input
+<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Select page (number or name): "</span><span class="w"> </span>page_input<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">page_input</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">page_input</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
 
 <span class="w">  </span><span class="c1"># Check if input is a number</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$page_input</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span>^<span class="o">[</span><span class="m">0</span>-9<span class="o">]</span>+$<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
@@ -517,7 +539,7 @@ process_bookmark_file<span class="o">()</span><span class="w"> </span><span clas
 <span class="w">  </span><span class="k">done</span><span class="w"> </span>&lt;<span class="w"> </span>&lt;<span class="o">(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.sections[] | .heading'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="o">)</span>
 
 <span class="w">  </span><span class="c1"># Prompt for section</span>
-<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Select section (number or name): "</span><span class="w"> </span>section_input
+<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Select section (number or name): "</span><span class="w"> </span>section_input<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">section_input</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">section_input</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
 
 <span class="w">  </span><span class="c1"># Check if input is a number</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$section_input</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span>^<span class="o">[</span><span class="m">0</span>-9<span class="o">]</span>+$<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
@@ -542,7 +564,7 @@ process_bookmark_file<span class="o">()</span><span class="w"> </span><span clas
 
 <span class="w">  </span><span class="c1"># Prompt for title</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
-<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Enter bookmark title (blank to exit): "</span><span class="w"> </span>add_title
+<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Enter bookmark title (blank to exit): "</span><span class="w"> </span>add_title<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">add_title</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">add_title</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
 
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$add_title</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Exiting..."</span>
@@ -550,7 +572,7 @@ process_bookmark_file<span class="o">()</span><span class="w"> </span><span clas
 <span class="w">  </span><span class="k">fi</span>
 
 <span class="w">  </span><span class="c1"># Prompt for URL</span>
-<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Enter bookmark URL (blank to exit): "</span><span class="w"> </span>add_url
+<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Enter bookmark URL (blank to exit): "</span><span class="w"> </span>add_url<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">add_url</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">add_url</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
 
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$add_url</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Exiting..."</span>
@@ -574,22 +596,22 @@ process_bookmark_file<span class="o">()</span><span class="w"> </span><span clas
 <span class="w">  </span><span class="k">fi</span>
 
 <span class="w">  </span><span class="c1"># Open in vi</span>
-<span class="w">  </span>vi<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span>
+<span class="w">  </span>vi<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 
 <span class="w">  </span><span class="c1"># Regenerate the HTML page</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Regenerating HTML page..."</span>
-<span class="w">  </span>process_bookmark_file<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span>
-<span class="w">  </span>tidy<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span>
+<span class="w">  </span>process_bookmark_file<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+<span class="w">  </span>tidy<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Done."</span>
 
 <span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$add_mode</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">  </span><span class="c1"># Add bookmark mode</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$add_page</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="nv">bm_file</span><span class="o">=</span><span class="s2">"</span><span class="nv">$script_dir</span><span class="s2">/bookmarks.json"</span>
-<span class="w">    </span><span class="nv">bm_page</span><span class="o">=</span><span class="s2">"</span><span class="nv">$MJNWINROOT</span><span class="s2">/MJN/bookmarks.html"</span>
+<span class="w">    </span><span class="nv">bm_page</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">MJNWINROOT</span><span class="k">:-</span><span class="si">}</span><span class="s2">/MJN/bookmarks.html"</span>
 <span class="w">  </span><span class="k">else</span>
 <span class="w">    </span><span class="nv">bm_file</span><span class="o">=</span><span class="s2">"</span><span class="nv">$script_dir</span><span class="s2">/bookmarks-</span><span class="si">${</span><span class="nv">add_page</span><span class="si">}</span><span class="s2">.json"</span>
-<span class="w">    </span><span class="nv">bm_page</span><span class="o">=</span><span class="s2">"</span><span class="nv">$MJNWINROOT</span><span class="s2">/MJN/bookmarks-</span><span class="si">${</span><span class="nv">add_page</span><span class="si">}</span><span class="s2">.html"</span>
+<span class="w">    </span><span class="nv">bm_page</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">MJNWINROOT</span><span class="k">:-</span><span class="si">}</span><span class="s2">/MJN/bookmarks-</span><span class="si">${</span><span class="nv">add_page</span><span class="si">}</span><span class="s2">.html"</span>
 <span class="w">  </span><span class="k">fi</span>
 
 <span class="w">  </span><span class="c1"># Create file if it doesn't exist</span>
@@ -618,7 +640,7 @@ process_bookmark_file<span class="o">()</span><span class="w"> </span><span clas
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Added bookmark '</span><span class="nv">$add_title</span><span class="s2">' to new section '</span><span class="nv">$add_section</span><span class="s2">' in </span><span class="nv">$bm_file</span><span class="s2">"</span>
 <span class="w">  </span><span class="k">else</span>
 <span class="w">    </span><span class="c1"># File exists, check if section exists</span>
-<span class="w">    </span><span class="nv">section_exists</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>--arg<span class="w"> </span>section<span class="w"> </span><span class="s2">"</span><span class="nv">$add_section</span><span class="s2">"</span><span class="w"> </span><span class="s1">'.sections[] | select(.heading == $section) | .heading'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">    </span><span class="nv">section_exists</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>--arg<span class="w"> </span>section<span class="w"> </span><span class="s2">"</span><span class="nv">$add_section</span><span class="s2">"</span><span class="w"> </span><span class="s1">'.sections[] | select(.heading == $section) | .heading'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span><span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">section_exists</span><span class="o">=</span><span class="s2">""</span>
 
 <span class="w">    </span><span class="nv">tmp_file</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="k">)</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$section_exists</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
@@ -643,7 +665,7 @@ process_bookmark_file<span class="o">()</span><span class="w"> </span><span clas
 <span class="w">  </span><span class="k">fi</span>
 
 <span class="w">  </span><span class="c1"># Regenerate the HTML page</span>
-<span class="w">  </span>process_bookmark_file<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span>
+<span class="w">  </span>process_bookmark_file<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 
 <span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$input_file</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">  </span><span class="c1"># Process single file</span>
@@ -655,22 +677,22 @@ process_bookmark_file<span class="o">()</span><span class="w"> </span><span clas
 <span class="w">      </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
 <span class="w">    </span><span class="k">fi</span>
 <span class="w">  </span><span class="k">fi</span>
-<span class="w">  </span>process_bookmark_file<span class="w"> </span><span class="s2">"</span><span class="nv">$input_file</span><span class="s2">"</span>
+<span class="w">  </span>process_bookmark_file<span class="w"> </span><span class="s2">"</span><span class="nv">$input_file</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="k">else</span>
 <span class="w">  </span><span class="c1"># Process bookmarks.json and all bookmarks-*.json files</span>
 <span class="w">  </span><span class="nv">found</span><span class="o">=</span><span class="m">0</span>
 
 <span class="w">  </span><span class="c1"># Check for bookmarks.json first</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$script_dir</span><span class="s2">/bookmarks.json"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span>process_bookmark_file<span class="w"> </span><span class="s2">"</span><span class="nv">$script_dir</span><span class="s2">/bookmarks.json"</span>
+<span class="w">    </span>process_bookmark_file<span class="w"> </span><span class="s2">"</span><span class="nv">$script_dir</span><span class="s2">/bookmarks.json"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">    </span><span class="nv">found</span><span class="o">=</span><span class="m">1</span>
 <span class="w">  </span><span class="k">fi</span>
 
 <span class="w">  </span><span class="c1"># Then process all bookmarks-*.json files</span>
 <span class="w">  </span><span class="k">for</span><span class="w"> </span>bm_file<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="nv">$script_dir</span><span class="s2">"</span>/bookmarks-*.json<span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">      </span>process_bookmark_file<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span>
-<span class="w">      </span>tidy<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span>
+<span class="w">      </span>process_bookmark_file<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+<span class="w">      </span>tidy<span class="w"> </span><span class="s2">"</span><span class="nv">$bm_file</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">      </span><span class="nv">found</span><span class="o">=</span><span class="m">1</span>
 <span class="w">    </span><span class="k">fi</span>
 <span class="w">  </span><span class="k">done</span>
@@ -698,7 +720,7 @@ process_bookmark_file<span class="o">()</span><span class="w"> </span><span clas
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: October 19, 2026</p>
+      <p>Last updated: December 12, 2026</p>
     </footer>
 
     <div class="scroll-container">

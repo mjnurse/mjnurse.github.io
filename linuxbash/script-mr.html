@@ -118,10 +118,9 @@
 <span class="s2">AUTHOR</span>
 <span class="s2">    mjnurse.github.io - 2026</span>
 <span class="s2">"</span>
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
 <span class="nv">help_line</span><span class="o">=</span><span class="s2">"Find most recent files matching a pattern"</span>
 <span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"Find most recent files matching a pattern"</span>
-
-<span class="c1"># set -x # for debugging</span>
 
 <span class="c1"># Terminal Colours</span>
 <span class="nv">cdef</span><span class="o">=</span><span class="s2">"\e[39m"</span><span class="w"> </span><span class="c1"># default colour</span>
@@ -140,13 +139,20 @@
 
 <span class="nv">debug</span><span class="o">=</span><span class="nb">false</span>
 
+<span class="c1"># Display usage derived from the help_text</span>
 usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage: </span><span class="si">${</span><span class="nv">0</span><span class="p">##*/</span><span class="si">}</span><span class="s2"> [options] &lt;pattern&gt;"</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Options:"</span>
-<span class="w">    </span>grep<span class="w"> </span><span class="s2">"# arg:"</span><span class="w"> </span><span class="nv">$0</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s2">"grep"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/^ *//; s/).*# *arg://'</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Try </span><span class="si">${</span><span class="nv">0</span><span class="p">##*/</span><span class="si">}</span><span class="s2"> -h for more information"</span>
-<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">    </span>awk<span class="w"> </span><span class="s1">'</span>
+<span class="s1">    /^USAGE$/ { u=1; next }</span>
+<span class="s1">    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }</span>
+<span class="s1">    u &amp;&amp; NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }</span>
+<span class="s1">    os &amp;&amp; /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }</span>
+<span class="s1">    os &amp;&amp; o &amp;&amp; NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;</span>
+<span class="s1">                    dsc[n]=d; l=length(o); if (l&gt;mw) mw=l; o="" }</span>
+<span class="s1">    END { for (i=1; i&lt;=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
 <span class="o">}</span>
+
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
+<span class="c1"># set -x # for debugging</span>
 
 <span class="nv">all_files</span><span class="o">=</span><span class="nb">true</span>
 <span class="k">for</span><span class="w"> </span>arg<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
@@ -159,7 +165,7 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 
 <span class="c1"># Split combined short arguments (eg -abc) into individual arguments (-a -b -c). Remove = symbols.</span>
 <span class="nv">new_args</span><span class="o">=()</span>
-<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>-*<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>--*<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="si">${#</span><span class="nv">1</span><span class="si">}</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="o">((</span><span class="nv">i</span><span class="o">=</span><span class="m">1</span><span class="p">;</span><span class="w"> </span>i&lt;<span class="si">${#</span><span class="nv">1</span><span class="si">}</span><span class="p">;</span><span class="w"> </span>i++<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">            </span><span class="nv">arg</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="p">:</span><span class="nv">i</span><span class="p">:</span><span class="nv">1</span><span class="si">}</span><span class="s2">"</span>
@@ -185,13 +191,15 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 
 <span class="c1"># Process the arguments</span>
 <span class="nb">set</span><span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">new_args</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span>
-<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="k">in</span>
 <span class="w">        </span>-n<span class="p">|</span>--number<span class="o">)</span><span class="w"> </span><span class="c1"># arg: &lt;number&gt; Number of results to show</span>
-<span class="w">            </span><span class="nv">COUNT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
+<span class="w">            </span><span class="nv">COUNT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">2</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$COUNT</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s2">"</span><span class="nv">$COUNT</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>-*<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">                </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Error: Missing value for </span><span class="nv">$1</span><span class="s2">"</span>
 <span class="w">                </span>usage
+<span class="w">                </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Try </span><span class="si">${</span><span class="nv">0</span><span class="p">##*/</span><span class="si">}</span><span class="s2"> -h for more information"</span>
+<span class="w">                </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
 <span class="w">            </span><span class="k">fi</span>
 <span class="w">            </span><span class="nb">shift</span>
 <span class="w">            </span><span class="p">;;</span>
@@ -205,6 +213,8 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>-*<span class="p">|</span>--*<span class="o">)</span>
 <span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Unknown option: </span><span class="nv">$1</span><span class="s2">"</span>
 <span class="w">            </span>usage
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Try </span><span class="si">${</span><span class="nv">0</span><span class="p">##*/</span><span class="si">}</span><span class="s2"> -h for more information"</span>
+<span class="w">            </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
 <span class="w">            </span><span class="p">;;</span>
 <span class="w">        </span>*<span class="o">)</span>
 <span class="w">            </span><span class="k">break</span>
@@ -217,13 +227,15 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-lt<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Error: missing pattern."</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
 <span class="w">  </span>usage
-<span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">2</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Try </span><span class="si">${</span><span class="nv">0</span><span class="p">##*/</span><span class="si">}</span><span class="s2"> -h for more information"</span>
+<span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
 <span class="k">fi</span>
 <span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Error: please pass in a single pattern."</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
 <span class="w">  </span><span class="nb">echo</span>
 <span class="w">  </span>usage
-<span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">2</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Try </span><span class="si">${</span><span class="nv">0</span><span class="p">##*/</span><span class="si">}</span><span class="s2"> -h for more information"</span>
+<span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
 <span class="k">fi</span>
 <span class="nv">PATTERN</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
 
@@ -250,7 +262,7 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="nv">msg</span><span class="o">=</span><span class="s2">"</span><span class="nv">$COUNT</span><span class="s2"> most recent files matching '</span><span class="nv">$PATTERN</span><span class="s2">':"</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$msg</span><span class="s2">"</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">msg</span><span class="p">//?/-</span><span class="si">}</span><span class="s2">"</span>
-sort<span class="w"> </span>-r<span class="w"> </span>-n<span class="w"> </span>-k1,1<span class="w"> </span><span class="s2">"</span><span class="nv">$tmpfile</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$COUNT</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-f2-
+sort<span class="w"> </span>-r<span class="w"> </span>-n<span class="w"> </span>-k1,1<span class="w"> </span><span class="s2">"</span><span class="nv">$tmpfile</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$COUNT</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-f2-<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 </code></pre></div>
         </div>
       </article>
@@ -269,7 +281,7 @@ sort<span class="w"> </span>-r<span class="w"> </span>-n<span class="w"> </span>
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: October 19, 2026</p>
+      <p>Last updated: December 11, 2026</p>
     </footer>
 
     <div class="scroll-container">

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="pn: A bash utility for adding notes to a client&#39;s notes file" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/syntax.css" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>pn: A bash utility for adding notes to a client&#39;s notes file</title>
+  </head>
+  <body class="light" id="top">
+    <header class="header center">
+      <h3>
+        <a href="/" class="link">MjN</a>
+      </h3>
+
+      <nav class="nav center">
+        <ul class="nav__list center">
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/blog/" data-shortcut="b"><strong>b</strong>log</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/cheatsheets/" data-shortcut="c"><strong>c</strong>heatsheets</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/elasticsearch/" data-shortcut="e"><strong>e</strong>lasticsearch</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/facts.html" data-shortcut="f"><strong>f</strong>acts</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/js/" data-shortcut="j"><strong>j</strong>s</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/linuxbash/" data-shortcut="l"><strong>l</strong>inuxbash</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/misc/" data-shortcut="m"><strong>m</strong>isc</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/notes/" data-shortcut="n"><strong>n</strong>otes</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/other/" data-shortcut="o"><strong>o</strong>ther</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/python/" data-shortcut="p"><strong>p</strong>ython</a>
+          </li>
+          
+        </ul>
+
+        <button type="button" aria-label="search" id="searchBtn" class="btn btn--icon">
+          <i aria-hidden="true" class="fas fa-search"></i>
+        </button>
+
+        <button type="button" aria-label="toggle theme" class="btn btn--icon">
+          <i aria-hidden="true" id="btn-theme" class="fas fa-moon"></i>
+        </button>
+
+        <button
+          type="button"
+          aria-label="toggle navigation"
+          class="btn btn--icon nav__hamburger"
+        >
+          <i aria-hidden="true" class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <article class="article">
+        <div class="article-body">
+          <h1><a class="link" href="#" data-clipboard="code ~/mjnurse/mjnurse-website/linuxbash/script-pn.md">pn: A bash utility for adding notes to a client's notes file</a></h1>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="nv">help_text</span><span class="o">=</span><span class="s2">"</span>
+<span class="s2">NAME</span>
+<span class="s2">  pn - Add a note to a client's notes file.</span>
+
+<span class="s2">USAGE</span>
+<span class="s2">  pn [options] [&lt;client&gt; [&lt;note&gt;]]</span>
+
+<span class="s2">OPTIONS</span>
+<span class="s2">  -e|--edit</span>
+<span class="s2">    Edit the client's notes file.</span>
+
+<span class="s2">  -h|--help</span>
+<span class="s2">    Show help message.</span>
+
+<span class="s2">  -l|--list</span>
+<span class="s2">    List the first 30 lines of the client's notes file.</span>
+
+<span class="s2">  -r|--recent [filter]</span>
+<span class="s2">    Show notes from the last month, optionally filtered by client name.</span>
+
+<span class="s2">DESCRIPTION</span>
+<span class="s2">  pn adds a note to a client's notes file under </span><span class="nv">$DOCS</span><span class="s2">. With no client</span>
+<span class="s2">  argument, it offers an interactive chooser. Example:</span>
+<span class="s2">  pn client_name 'This is a note.'</span>
+
+<span class="s2">AUTHOR</span>
+<span class="s2">  mjnurse.github.io - 2026</span>
+<span class="s2">"</span>
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
+<span class="nv">help_line</span><span class="o">=</span><span class="s2">"Adds a note to a client's clientname_notes.md file"</span>
+<span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"A bash utility for adding notes to a client's notes file"</span>
+
+<span class="c1"># for f in c_*/*_notes.md; do awk -v dt="$(date -d '1 month ago' +%y-%m-%d)" 'NR==1 || ($1 ~ /[0-9]{2}-[0-9]{2}-[0-9]{2}/ &amp;&amp; $1 &gt; dt) {print FNR, $0 "\n"}' $f; done</span>
+
+<span class="c1"># Display usage derived from the help_text</span>
+usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>awk<span class="w"> </span><span class="s1">'</span>
+<span class="s1">    /^USAGE$/ { u=1; next }</span>
+<span class="s1">    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }</span>
+<span class="s1">    u &amp;&amp; NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }</span>
+<span class="s1">    os &amp;&amp; /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }</span>
+<span class="s1">    os &amp;&amp; o &amp;&amp; NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;</span>
+<span class="s1">                    dsc[n]=d; l=length(o); if (l&gt;mw) mw=l; o="" }</span>
+<span class="s1">    END { for (i=1; i&lt;=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
+<span class="o">}</span>
+
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
+
+<span class="c1"># Terminal Colours</span>
+<span class="nv">cdef</span><span class="o">=</span><span class="s2">"\x1b[39m"</span><span class="w"> </span><span class="c1"># default colour</span>
+<span class="nv">cbla</span><span class="o">=</span><span class="s2">"\x1b[30m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cgra</span><span class="o">=</span><span class="s2">"\x1b[90m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clgra</span><span class="o">=</span><span class="s2">"\x1b[37m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cwhi</span><span class="o">=</span><span class="s2">"\x1b[97m"</span>
+<span class="nv">cred</span><span class="o">=</span><span class="s2">"\x1b[31m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cgre</span><span class="o">=</span><span class="s2">"\x1b[32m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cyel</span><span class="o">=</span><span class="s2">"\x1b[33m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cblu</span><span class="o">=</span><span class="s2">"\x1b[34m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cmag</span><span class="o">=</span><span class="s2">"\x1b[35m"</span><span class="p">;</span><span class="w"> </span><span class="nv">ccya</span><span class="o">=</span><span class="s2">"\x1b[36m"</span><span class="p">;</span>
+<span class="nv">clred</span><span class="o">=</span><span class="s2">"\x1b[91m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clgre</span><span class="o">=</span><span class="s2">"\x1b[92m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clyel</span><span class="o">=</span><span class="s2">"\x1b[93m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clblu</span><span class="o">=</span><span class="s2">"\x1b[94m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clmag</span><span class="o">=</span><span class="s2">"\x1b[95m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clcya</span><span class="o">=</span><span class="s2">"\x1b[96m"</span>
+
+<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">DOCS</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="nv">mode</span><span class="o">=</span>add
+<span class="nv">filter</span><span class="o">=</span><span class="s2">""</span>
+
+<span class="c1"># Split combined short arguments (eg -abc) into individual arguments (-a -b -c). Remove "=" symbols.</span>
+<span class="nv">new_args</span><span class="o">=()</span>
+<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>-*<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>--*<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="si">${#</span><span class="nv">1</span><span class="si">}</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="o">((</span><span class="nv">i</span><span class="o">=</span><span class="m">1</span><span class="p">;</span><span class="w"> </span>i&lt;<span class="si">${#</span><span class="nv">1</span><span class="si">}</span><span class="p">;</span><span class="w"> </span>i++<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">            </span><span class="nv">arg</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="p">:</span><span class="nv">i</span><span class="p">:</span><span class="nv">1</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$arg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"="</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">new_args</span><span class="o">+=(</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="p">:</span><span class="nv">i</span><span class="p">+1</span><span class="si">}</span><span class="s2">"</span><span class="o">)</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="w">            </span><span class="nv">new_args</span><span class="o">+=(</span><span class="s2">"-</span><span class="nv">$arg</span><span class="s2">"</span><span class="o">)</span>
+<span class="w">        </span><span class="k">done</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span><span class="nv">new_args</span><span class="o">+=(</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="p">/=/ </span><span class="si">}</span><span class="s2">"</span><span class="o">)</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">    </span><span class="nb">shift</span>
+<span class="k">done</span>
+<span class="nb">set</span><span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">new_args</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="c1"># Parse command line arguments</span>
+<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="k">in</span>
+<span class="w">        </span>-e<span class="p">|</span>--edit<span class="o">)</span>
+<span class="w">            </span><span class="nv">mode</span><span class="o">=</span>edit
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>-h<span class="p">|</span>--help<span class="o">)</span>
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
+<span class="w">            </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>-l<span class="p">|</span>--list<span class="o">)</span>
+<span class="w">            </span><span class="nv">mode</span><span class="o">=</span>list
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>-r<span class="p">|</span>--recent<span class="o">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">2</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nv">filter</span><span class="o">=</span><span class="s2">"*</span><span class="nv">$2</span><span class="s2">*"</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span>c<span class="w"> </span><span class="k">in</span><span class="w"> </span>c_*<span class="nv">$filter</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$c</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"c_archive"</span>*<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                    </span><span class="k">continue</span>
+<span class="w">                </span><span class="k">fi</span>
+<span class="w">                </span><span class="nv">f</span><span class="o">=</span><span class="s2">"</span><span class="nv">$c</span><span class="s2">/</span><span class="si">${</span><span class="nv">c</span><span class="p">#c_</span><span class="si">}</span><span class="s2">_notes.md"</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                    </span>awk<span class="w"> </span>-v<span class="w"> </span><span class="nv">dt</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span>-d<span class="w"> </span><span class="s1">'1 month ago'</span><span class="w"> </span>+%y-%m-%d<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">                        </span><span class="s1">'NR==1 {print "\n--------------------------------------------------\n" $0, "('</span><span class="nv">$c</span><span class="s1">')"} </span>
+<span class="s1">                        ($1 ~ /[0-9]{2}-[0-9]{2}-[0-9]{2}/ &amp;&amp; $1 &gt; dt) {print "\n" $0}'</span><span class="w"> </span><span class="nv">$f</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>mdc
+<span class="w">                </span><span class="k">fi</span>
+<span class="w">            </span><span class="k">done</span>
+<span class="w">            </span><span class="nb">exit</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>*<span class="o">)</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">    </span><span class="k">esac</span>
+<span class="w">    </span><span class="nb">shift</span>
+<span class="k">done</span>
+
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nv">client</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="p">,,</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="nv">match</span><span class="o">=</span><span class="nb">false</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span>c<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>ls<span class="w"> </span>-d<span class="w"> </span>c_*/<span class="w"> </span>q_portfolio/*notes.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/^c_//; s/\/$//; s/_notes.md//'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$c</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>*<span class="s2">"</span><span class="nv">$client</span><span class="s2">"</span>*<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nv">client</span><span class="o">=</span><span class="s2">"</span><span class="nv">$c</span><span class="s2">"</span>
+<span class="w">            </span><span class="nv">match</span><span class="o">=</span><span class="nb">true</span>
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">clmag</span><span class="si">}</span><span class="s2">Matched: </span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="nv">$client</span><span class="s2">\n"</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">done</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$match</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">false</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">No matching client found for client:</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2"> </span><span class="nv">$client</span><span class="s2">"</span>
+<span class="w">        </span><span class="nb">exit</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">    </span><span class="nb">shift</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="nv">COLUMNS</span><span class="o">=</span><span class="m">1</span>
+<span class="w">    </span><span class="nv">PS3</span><span class="o">=</span><span class="s2">"Choose client: "</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span>client<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>ls<span class="w"> </span>-d<span class="w"> </span>c_*/<span class="w"> </span>q_portfolio/*notes.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/^c_//; s/\/$//; s/_notes.md//'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$client</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="k">break</span>
+<span class="w">    </span><span class="k">done</span>
+<span class="k">fi</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$client</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span>^q_portfolio/<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nv">portfolio</span><span class="o">=</span><span class="nb">true</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="nv">portfolio</span><span class="o">=</span><span class="nb">false</span>
+<span class="k">fi</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$portfolio</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span>:
+<span class="k">else</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w">  </span><span class="s2">"c_</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">_notes.md"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"# </span><span class="si">${</span><span class="nv">client</span><span class="p">^^</span><span class="si">}</span><span class="s2">\n\n"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"c_</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">_notes.md"</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="k">fi</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$mode</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"list"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$portfolio</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">_notes.md"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>mdc
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span><span class="w"> </span><span class="s2">"c_</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">_notes.md"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>mdc
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">    </span><span class="nb">exit</span>
+<span class="k">fi</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$mode</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"edit"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$portfolio</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span>code<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">_notes.md"</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span>code<span class="w"> </span><span class="s2">"c_</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">_notes.md"</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">    </span><span class="nb">exit</span>
+<span class="k">fi</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-lt<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">clcya</span><span class="si">}</span><span class="s2">Notes: </span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="nb">read</span><span class="w"> </span>note<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">note</span><span class="o">=</span><span class="s2">""</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$note</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">exit</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="nv">note</span><span class="o">=</span><span class="s2">"</span><span class="nv">$*</span><span class="s2">"</span>
+<span class="k">fi</span>
+
+<span class="nv">note</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span>+%y-%m-%d<span class="k">)</span><span class="s2">: </span><span class="nv">$note</span><span class="s2">"</span>
+<span class="nb">echo</span>
+<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">clmag</span><span class="si">}</span><span class="s2">Add:</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2"> </span><span class="nv">$note</span><span class="s2">"</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$portfolio</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nv">target</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">_notes.md"</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="nv">target</span><span class="o">=</span><span class="s2">"c_</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">client</span><span class="si">}</span><span class="s2">_notes.md"</span>
+<span class="k">fi</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">clmag</span><span class="si">}</span><span class="s2">To:</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2"> </span><span class="nv">$target</span><span class="s2"> </span><span class="si">${</span><span class="nv">clcya</span><span class="si">}</span><span class="s2">(yN) </span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>
+<span class="nb">read</span><span class="w"> </span>confirm<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">confirm</span><span class="o">=</span><span class="s2">""</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">confirm</span><span class="p">^^</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"Y"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">"2a</span><span class="si">${</span><span class="nv">note</span><span class="si">}</span><span class="s2">\n"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$target</span><span class="s2">"</span>
+<span class="k">fi</span>
+</code></pre></div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <a href="/about_me.html" class="link">About Me</a> | 
+        <a href="/help.html" class="link">Help</a>
+      </p>
+      <p>
+        <a href="https://github.com/mjnurse" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="link footer__link">
+          <i aria-hidden="true" class="fab fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/martin-nurse" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="link footer__link">
+          <i aria-hidden="true" class="fab fa-linkedin"></i>
+        </a>
+      </p>
+      <p>Last updated: December 12, 2026</p>
+    </footer>
+
+    <div class="scroll-container">
+      <div class="scroll-top">
+        <a aria-label="Scroll up" href="#top">
+          <i aria-hidden="true" class="fas fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+
+    <script src="/static/page-nav.js"></script>
+    <script src="/static/script.js"></script>
+    <script src="/static/search.js"></script>
+  </body>
+</html>
