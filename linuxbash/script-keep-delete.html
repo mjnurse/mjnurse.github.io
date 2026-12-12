@@ -117,6 +117,7 @@
 <span class="s2">    mjnurse.github.io - 2025</span>
 <span class="s2">"</span>
 
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
 <span class="nv">help_line</span><span class="o">=</span><span class="s2">"Runs through a set if files prompting for keep (move, rename) or delete"</span>
 <span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"Runs through a set if files prompting for keep (move, rename) or delete"</span>
 
@@ -124,7 +125,22 @@
 <span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">help_text</span><span class="p">##*USAGE</span><span class="si">}</span><span class="s2">"</span>
 <span class="nv">usage</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage: </span><span class="si">${</span><span class="nv">tmp</span><span class="p">%%OPTIONS*</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s2">"\n"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s2">"s/  */ /g"</span><span class="k">)</span>
 
-<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="c1"># Display usage derived from the help_text</span>
+usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>awk<span class="w"> </span><span class="s1">'</span>
+<span class="s1">    /^USAGE$/ { u=1; next }</span>
+<span class="s1">    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }</span>
+<span class="s1">    u &amp;&amp; NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }</span>
+<span class="s1">    os &amp;&amp; /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }</span>
+<span class="s1">    os &amp;&amp; o &amp;&amp; NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;</span>
+<span class="s1">                    dsc[n]=d; l=length(o); if (l&gt;mw) mw=l; o="" }</span>
+<span class="s1">    END { for (i=1; i&lt;=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
+<span class="o">}</span>
+
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
+<span class="c1">#set -x # for debug, or run bash -x &lt;script&gt;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">usage</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">try</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
@@ -166,7 +182,7 @@ cecho<span class="w"> </span><span class="nv">lgre</span><span class="w"> </span
 <span class="w">    </span>cecho<span class="w"> </span>red<span class="w"> </span><span class="s2">"No files found matching '</span><span class="nv">$*</span><span class="s2">'"</span>
 <span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
 <span class="k">fi</span>
-ls<span class="w"> </span>-l<span class="w"> </span><span class="nv">$files</span>
+ls<span class="w"> </span>-l<span class="w"> </span><span class="nv">$files</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nv">$*</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span><span class="o">[</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">continue</span><span class="w">  </span><span class="c1"># skip if no match</span>
 <span class="w">    </span><span class="o">[</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="k">continue</span><span class="w">  </span><span class="c1"># skip if directory</span>
@@ -176,7 +192,7 @@ ls<span class="w"> </span>-l<span class="w"> </span><span class="nv">$files</spa
 <span class="w">    </span><span class="nv">opt</span><span class="o">=</span><span class="s2">""</span>
 <span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$opt</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">        </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">clblu</span><span class="si">}</span><span class="s2">(K)eep, (o)pen, d(elete), (m)ove, (r)ename, (v)iew, (q)uit. [Kodmrvq]?: </span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span>
-<span class="w">        </span><span class="nb">read</span><span class="w"> </span>opt
+<span class="w">        </span><span class="nb">read</span><span class="w"> </span>opt<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">        </span><span class="nv">opt</span><span class="o">=</span><span class="si">${</span><span class="nv">opt</span><span class="k">:-</span><span class="nv">K</span><span class="si">}</span>
 <span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="si">${</span><span class="nv">opt</span><span class="p">^^</span><span class="si">}</span><span class="w"> </span><span class="k">in</span>
 <span class="w">            </span>K<span class="o">)</span>
@@ -187,35 +203,35 @@ ls<span class="w"> </span>-l<span class="w"> </span><span class="nv">$files</spa
 <span class="w">                </span><span class="nv">opt</span><span class="o">=</span><span class="s2">""</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="se">\.</span>drawio$<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">                    </span>cecho<span class="w"> </span>yel<span class="w"> </span><span class="s2">"Opening drawio file </span><span class="nv">$f</span><span class="s2">"</span>
-<span class="w">                    </span>drawio<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+<span class="w">                    </span>drawio<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">                </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="se">\.</span>pdf$<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">                    </span>cecho<span class="w"> </span>yel<span class="w"> </span><span class="s2">"Opening PDF file </span><span class="nv">$f</span><span class="s2">"</span>
-<span class="w">                    </span>edge<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+<span class="w">                    </span>edge<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">                </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="se">\.</span>svg$<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="se">\.</span>png$<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="se">\.</span>jpg$<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="se">\</span>
 <span class="w">                     </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="se">\.</span>jpeg$<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">                    </span>cecho<span class="w"> </span>yel<span class="w"> </span><span class="s2">"Opening file </span><span class="nv">$f</span><span class="s2">"</span>
-<span class="w">                    </span>edge<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+<span class="w">                    </span>edge<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">                </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="se">\.</span>pptx?$<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">                    </span>cecho<span class="w"> </span>yel<span class="w"> </span><span class="s2">"Opening Powerpoint file </span><span class="nv">$f</span><span class="s2">"</span>
-<span class="w">                    </span>ms-office<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+<span class="w">                    </span>ms-office<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">                </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="se">\.</span>docx?$<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">                    </span>cecho<span class="w"> </span>yel<span class="w"> </span><span class="s2">"Opening Word file </span><span class="nv">$f</span><span class="s2">"</span>
-<span class="w">                    </span>ms-office<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+<span class="w">                    </span>ms-office<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">                </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="se">\.</span>xlsx?$<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">                    </span>cecho<span class="w"> </span>yel<span class="w"> </span><span class="s2">"Opening Excel file </span><span class="nv">$f</span><span class="s2">"</span>
-<span class="w">                    </span>ms-office<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+<span class="w">                    </span>ms-office<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">                </span><span class="k">else</span>
 <span class="w">                    </span>cecho<span class="w"> </span>yel<span class="w"> </span><span class="s2">"Opening file </span><span class="nv">$f</span><span class="s2"> in vi"</span>
-<span class="w">                    </span>vi<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+<span class="w">                    </span>vi<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">                </span><span class="k">fi</span>
 <span class="w">                </span><span class="p">;;</span>
 <span class="w">            </span>V<span class="o">)</span>
 <span class="w">                </span>cecho<span class="w"> </span>yel<span class="w"> </span><span class="s2">"Cat file </span><span class="nv">$f</span><span class="s2">"</span>
-<span class="w">                </span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+<span class="w">                </span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">                </span><span class="nv">opt</span><span class="o">=</span><span class="s2">""</span>
 <span class="w">                </span><span class="p">;;</span>
 <span class="w">            </span>R<span class="o">)</span>
-<span class="w">                </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"New name: "</span><span class="w"> </span>newname
+<span class="w">                </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"New name: "</span><span class="w"> </span>newname<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">newname</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">newname</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$newname</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$newname</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">                    </span>mv<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$newname</span><span class="s2">"</span>
 <span class="w">                    </span>cecho<span class="w"> </span>yel<span class="w"> </span><span class="s2">"Renamed </span><span class="nv">$f</span><span class="s2"> to </span><span class="nv">$newname</span><span class="s2">"</span>
@@ -230,8 +246,8 @@ ls<span class="w"> </span>-l<span class="w"> </span><span class="nv">$files</spa
 <span class="w">                </span><span class="c1"># Enable tab-completion for directory names</span>
 <span class="w">                </span><span class="nb">shopt</span><span class="w"> </span>-s<span class="w"> </span>direxpand
 
-<span class="w">                </span>ls<span class="w"> </span>-d<span class="w"> </span>*/
-<span class="w">                </span><span class="nb">read</span><span class="w"> </span>-e<span class="w"> </span>-p<span class="w"> </span><span class="s2">"Move to directory (leave blank to cancel): "</span><span class="w"> </span>dest
+<span class="w">                </span>ls<span class="w"> </span>-d<span class="w"> </span>*/<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+<span class="w">                </span><span class="nb">read</span><span class="w"> </span>-e<span class="w"> </span>-p<span class="w"> </span><span class="s2">"Move to directory (leave blank to cancel): "</span><span class="w"> </span>dest<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">dest</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">dest</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$dest</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">                    </span>cecho<span class="w"> </span>yel<span class="w"> </span><span class="s2">"No destination provided. Not moving."</span>
 <span class="w">                    </span><span class="nv">opt</span><span class="o">=</span><span class="s2">""</span>
@@ -245,7 +261,7 @@ ls<span class="w"> </span>-l<span class="w"> </span><span class="nv">$files</spa
 <span class="w">                    </span>cecho<span class="w"> </span>red<span class="w"> </span><span class="s2">"Destination '</span><span class="nv">$dest</span><span class="s2">' is not a directory. Not moving."</span>
 <span class="w">                    </span><span class="nv">opt</span><span class="o">=</span><span class="s2">""</span>
 <span class="w">                </span><span class="k">else</span>
-<span class="w">                    </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Directory '</span><span class="nv">$dest</span><span class="s2">' does not exist. Create [yN]?: "</span><span class="w"> </span>yn
+<span class="w">                    </span><span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Directory '</span><span class="nv">$dest</span><span class="s2">' does not exist. Create [yN]?: "</span><span class="w"> </span>yn<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">yn</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">yn</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">yn</span><span class="p">^^</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"Y"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">                        </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$dest</span><span class="s2">"</span>
 <span class="w">                        </span>mv<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$dest</span><span class="s2">"</span>
@@ -284,7 +300,7 @@ ls<span class="w"> </span>-l<span class="w"> </span><span class="nv">$files</spa
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: October 19, 2026</p>
+      <p>Last updated: December 12, 2026</p>
     </footer>
 
     <div class="scroll-container">

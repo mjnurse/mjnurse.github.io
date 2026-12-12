@@ -97,19 +97,46 @@
           <h1><a class="link" href="#" data-clipboard="code ~/mjnurse/mjnurse-website/linuxbash/script-sysinfo.md">sysinfo: Display Linux/macOS system information</a></h1>
 <div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
 <span class="nv">help_text</span><span class="o">=</span><span class="s2">"</span>
-<span class="s2">usage: sysinfo</span>
-<span class="s2">-h : Help text.</span>
-<span class="s2">-a : Show all information.</span>
-<span class="s2">-d : Show disk usage information.</span>
-<span class="s2">-n : Show network information.</span>
-<span class="s2">-p : Show processes information.</span>
-<span class="s2">-s : Show security information.</span>
+<span class="s2">NAME</span>
+<span class="s2">    sysinfo - Display Linux/macOS system information</span>
+
+<span class="s2">USAGE</span>
+<span class="s2">    sysinfo [options]</span>
+
+<span class="s2">OPTIONS</span>
+<span class="s2">    -h|--help</span>
+<span class="s2">        Show help text.</span>
+
+<span class="s2">    -a|--all</span>
+<span class="s2">        Show all information.</span>
+
+<span class="s2">    -d|--disk</span>
+<span class="s2">        Show disk usage information.</span>
+
+<span class="s2">    -n|--network</span>
+<span class="s2">        Show network information.</span>
+
+<span class="s2">    -p|--processes</span>
+<span class="s2">        Show processes information.</span>
+
+<span class="s2">    -s|--security</span>
+<span class="s2">        Show security information.</span>
+
+<span class="s2">DESCRIPTION</span>
+<span class="s2">    Display Linux/macOS system information. The summary section is always</span>
+<span class="s2">    shown; options select additional sections (disk, processes, network,</span>
+<span class="s2">    security).</span>
+
+<span class="s2">AUTHOR</span>
+<span class="s2">    mjnurse.github.io - 2026</span>
 <span class="s2">"</span>
 
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
 <span class="nv">help_line</span><span class="o">=</span><span class="s2">"Display Linux/macOS system information"</span>
 <span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"Display Linux/macOS system information"</span>
 
-<span class="nb">set</span><span class="w"> </span>-uo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error and fail on pipe errors</span>
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
+<span class="c1">#set -x # for debug, or run bash -x &lt;script&gt;</span>
 
 <span class="nv">os_type</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>uname<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
 <span class="nv">is_macos</span><span class="o">=</span><span class="nb">false</span>
@@ -134,11 +161,16 @@
 <span class="w">    </span>cecho<span class="w"> </span>lmag<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">txt</span><span class="p">//?/-</span><span class="si">}</span><span class="s2">"</span>
 <span class="o">}</span>
 
+<span class="c1"># Display usage derived from the help_text</span>
 usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage: </span><span class="nv">$0</span><span class="s2"> [options]"</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Options:"</span>
-<span class="w">    </span>grep<span class="w"> </span><span class="s2">"# arg:"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$0</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s2">"grep"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/^ *//; s/).*# *arg://'</span>
-<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">    </span>awk<span class="w"> </span><span class="s1">'</span>
+<span class="s1">    /^USAGE$/ { u=1; next }</span>
+<span class="s1">    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }</span>
+<span class="s1">    u &amp;&amp; NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }</span>
+<span class="s1">    os &amp;&amp; /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }</span>
+<span class="s1">    os &amp;&amp; o &amp;&amp; NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;</span>
+<span class="s1">                    dsc[n]=d; l=length(o); if (l&gt;mw) mw=l; o="" }</span>
+<span class="s1">    END { for (i=1; i&lt;=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
 <span class="o">}</span>
 
 <span class="nv">disk</span><span class="o">=</span><span class="nb">false</span>
@@ -176,7 +208,8 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="w">            </span><span class="nv">disk</span><span class="o">=</span><span class="nb">true</span>
 <span class="w">            </span><span class="p">;;</span>
 <span class="w">        </span>-h<span class="p">|</span>--help<span class="o">)</span><span class="w"> </span><span class="c1"># arg: Show help text.</span>
-<span class="w">            </span>usage
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
+<span class="w">            </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
 <span class="w">            </span><span class="p">;;</span>
 <span class="w">        </span>-n<span class="p">|</span>--network<span class="o">)</span><span class="w"> </span><span class="c1"># arg: Show network information.</span>
 <span class="w">            </span><span class="nv">network</span><span class="o">=</span><span class="nb">true</span>
@@ -190,6 +223,7 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>-*<span class="p">|</span>--*<span class="o">)</span>
 <span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Unknown option: </span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">            </span>usage
+<span class="w">            </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
 <span class="w">            </span><span class="p">;;</span>
 <span class="w">        </span>*<span class="o">)</span>
 <span class="w">            </span><span class="k">break</span>
@@ -282,7 +316,7 @@ cecho<span class="w"> </span>lcya<span class="w"> </span><span class="s2">"RAM  
 <span class="s1">                }</span>
 <span class="s1">                if (pct != "" &amp;&amp; mount != "") print mount "\t" pct</span>
 <span class="s1">            }</span>
-<span class="s1">        '</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort
+<span class="s1">        '</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">    </span><span class="k">else</span>
 <span class="w">        </span>df<span class="w"> </span>-h<span class="w"> </span>--output<span class="o">=</span>target,pcent<span class="w"> </span>-x<span class="w"> </span>tmpfs<span class="w"> </span>-x<span class="w"> </span>devtmpfs<span class="w"> </span>-x<span class="w"> </span>squashfs<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span>+2<span class="w"> </span><span class="p">|</span>
 <span class="w">        </span>awk<span class="w"> </span><span class="s1">'{ pct = $NF; $NF = ""; sub(/[[:space:]]+$/, ""); print $0 "\t" pct }'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort
@@ -302,22 +336,22 @@ cecho<span class="w"> </span>lcya<span class="w"> </span><span class="s2">"RAM  
 <span class="w">    </span>h1<span class="w"> </span><span class="s2">"Processes"</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nv">$is_macos</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">        </span>cecho<span class="w"> </span>lgre<span class="w"> </span><span class="s2">"Top 5 by CPU"</span>
-<span class="w">        </span>ps<span class="w"> </span>-Arco<span class="w"> </span>pid,user,%cpu,%mem,comm<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">6</span>
+<span class="w">        </span>ps<span class="w"> </span>-Arco<span class="w"> </span>pid,user,%cpu,%mem,comm<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">        </span><span class="nb">echo</span>
 
 <span class="w">        </span>cecho<span class="w"> </span>lgre<span class="w"> </span><span class="s2">"Top 5 by memory"</span>
-<span class="w">        </span>ps<span class="w"> </span>-Amco<span class="w"> </span>pid,user,%cpu,%mem,comm<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">6</span>
+<span class="w">        </span>ps<span class="w"> </span>-Amco<span class="w"> </span>pid,user,%cpu,%mem,comm<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">        </span><span class="nb">echo</span>
 
 <span class="w">        </span>cecho<span class="w"> </span>lcya<span class="w"> </span><span class="s2">"Processes running : </span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="k">$(</span>ps<span class="w"> </span>-A<span class="w"> </span>-o<span class="w"> </span><span class="nv">pid</span><span class="o">=</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="k">)</span><span class="s2">"</span>
 <span class="w">        </span>cecho<span class="w"> </span>lcya<span class="w"> </span><span class="s2">"Zombie processes  : </span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="k">$(</span>ps<span class="w"> </span>-Ao<span class="w"> </span><span class="nv">stat</span><span class="o">=</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'/^Z/ {c++} END {print c+0}'</span><span class="k">)</span><span class="s2">"</span>
 <span class="w">    </span><span class="k">else</span>
 <span class="w">        </span>cecho<span class="w"> </span>lgre<span class="w"> </span><span class="s2">"Top 5 by CPU"</span>
-<span class="w">        </span>ps<span class="w"> </span>-eo<span class="w"> </span>pid,user,%cpu,%mem,comm<span class="w"> </span>--sort<span class="o">=</span>-%cpu<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">6</span>
+<span class="w">        </span>ps<span class="w"> </span>-eo<span class="w"> </span>pid,user,%cpu,%mem,comm<span class="w"> </span>--sort<span class="o">=</span>-%cpu<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">        </span><span class="nb">echo</span>
 
 <span class="w">        </span>cecho<span class="w"> </span>lgre<span class="w"> </span><span class="s2">"Top 5 by memory"</span>
-<span class="w">        </span>ps<span class="w"> </span>-eo<span class="w"> </span>pid,user,%cpu,%mem,comm<span class="w"> </span>--sort<span class="o">=</span>-%mem<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">6</span>
+<span class="w">        </span>ps<span class="w"> </span>-eo<span class="w"> </span>pid,user,%cpu,%mem,comm<span class="w"> </span>--sort<span class="o">=</span>-%mem<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">        </span><span class="nb">echo</span>
 
 <span class="w">        </span>cecho<span class="w"> </span>lcya<span class="w"> </span><span class="s2">"Processes running : </span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="k">$(</span>ps<span class="w"> </span>-e<span class="w"> </span>--no-headers<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2">"</span>
@@ -407,7 +441,7 @@ cecho<span class="w"> </span>lcya<span class="w"> </span><span class="s2">"RAM  
 <span class="w">                    </span>lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP<span class="w"> </span>-sTCP:LISTEN<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'NR &gt; 1 {print tolower($8), $9}'</span>
 <span class="w">                    </span>lsof<span class="w"> </span>-nP<span class="w"> </span>-iUDP<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'NR &gt; 1 &amp;&amp; $9 != "*:*" &amp;&amp; $9 !~ /-&gt;/ {print tolower($8), $9}'</span>
 <span class="w">                </span><span class="o">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-u
-<span class="w">            </span><span class="k">)</span>
+<span class="w">            </span><span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
 <span class="w">        </span><span class="k">fi</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$ports_out</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">            </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ports_out</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>column<span class="w"> </span>-t<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s2">"</span>
@@ -543,7 +577,7 @@ cecho<span class="w"> </span>lcya<span class="w"> </span><span class="s2">"RAM  
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: December 09, 2026</p>
+      <p>Last updated: December 12, 2026</p>
     </footer>
 
     <div class="scroll-container">

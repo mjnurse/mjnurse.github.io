@@ -213,7 +213,7 @@
     "id": "30",
     "title": "Linux bash default Pack",
     "url": "/linuxbash/linux_bash_default_pack.html",
-    "content": "Packs contain bash scripts which have been compressed and converted to a base64 string. This is a convenient way to copy a set of bash scripts into a linux environment using only a command line terminal. let packText=`# -------------------------------------------------------------------------------------------------- # CONTENTS: calc, calc.md, cls, cls.md, file-watch-do, file-watch-do.md # -------------------------------------------------------------------------------------------------- # FILE: ",
+    "content": "Packs contain bash scripts which have been compressed and converted to a base64 string. This is a convenient way to copy a set of bash scripts into a linux environment using only a command line terminal. let packText=`# -------------------------------------------------------------------------------------------------- # CONTENTS: calc, calc.md, cls, cls.md, file-watch-do, file_watch_do.md # -------------------------------------------------------------------------------------------------- # FILE: ",
     "type": "page"
   },
   {
@@ -290,7 +290,7 @@
     "id": "41",
     "title": "bash-script-example: Example bash script",
     "url": "/linuxbash/script-bash-script-example.html",
-    "content": "Demo $ bash-script-example No arguments provided. Usage: bash-func [options] &lt;parameters&gt; Options: -h, --help Show help text and exit. $ $ bash-script-example -h NAME bash-func - A descriptive name for this script USAGE bash-func [options] &lt;parameters&gt; OPTIONS -h, --help Show help text and exit. DESCRIPTION This script demonstrates best practices for bash scripting including proper argument parsing, error handling, and structured documentation. AUTHOR mjnurse.github.io - 2026 $ Scrip",
+    "content": "#!/usr/bin/env bash help_text=\" NAME bash-func - A descriptive name for this script USAGE bash-func [options] &lt;parameters&gt; OPTIONS -h, --help Show help text and exit. DESCRIPTION This script demonstrates best practices for bash scripting including proper argument parsing, error handling, and structured documentation. AUTHOR mjnurse.github.io - 2026 \" # help_line: Used in \"h\" (help) bash script. web_desc_line: Used in website builder help_line=\"Example bash script\" web_desc_line=\"Example ba",
     "type": "page"
   },
   {
@@ -507,7 +507,7 @@
     "id": "72",
     "title": "keep-delete: Runs through a set if files prompting for keep (move, rename) or delete",
     "url": "/linuxbash/script-keep-delete.html",
-    "content": "#!/usr/bin/env bash help_text=\" NAME keep-delete - One line description. USAGE keep-delete [options] &lt;parameters&gt; OPTIONS -x Description... -h|--help Show help text. DESCRIPTION Runs through a set if files prompting for keep (move, rename) or delete. AUTHOR mjnurse.github.io - 2025 \" help_line=\"Runs through a set if files prompting for keep (move, rename) or delete\" web_desc_line=\"Runs through a set if files prompting for keep (move, rename) or delete\" try=\"Try ${0##*/} -h for more informa",
+    "content": "#!/usr/bin/env bash help_text=\" NAME keep-delete - One line description. USAGE keep-delete [options] &lt;parameters&gt; OPTIONS -x Description... -h|--help Show help text. DESCRIPTION Runs through a set if files prompting for keep (move, rename) or delete. AUTHOR mjnurse.github.io - 2025 \" # help_line: Used in \"h\" (help) bash script. web_desc_line: Used in website builder help_line=\"Runs through a set if files prompting for keep (move, rename) or delete\" web_desc_line=\"Runs through a set if file",
     "type": "page"
   },
   {
@@ -668,7 +668,7 @@
     "id": "95",
     "title": "sysinfo: Display Linux/macOS system information",
     "url": "/linuxbash/script-sysinfo.html",
-    "content": "#!/usr/bin/env bash help_text=\" usage: sysinfo -h : Help text. -a : Show all information. -d : Show disk usage information. -n : Show network information. -p : Show processes information. -s : Show security information. \" help_line=\"Display Linux/macOS system information\" web_desc_line=\"Display Linux/macOS system information\" set -uo pipefail # Treat unset variables as an error and fail on pipe errors os_type=\"$(uname -s)\" is_macos=false [[ \"$os_type\" == \"Darwin\" ]] &amp;&amp; is_macos=true # Te",
+    "content": "#!/usr/bin/env bash help_text=\" NAME sysinfo - Display Linux/macOS system information USAGE sysinfo [options] OPTIONS -h|--help Show help text. -a|--all Show all information. -d|--disk Show disk usage information. -n|--network Show network information. -p|--processes Show processes information. -s|--security Show security information. DESCRIPTION Display Linux/macOS system information. The summary section is always shown; options select additional sections (disk, processes, network, security). A",
     "type": "page"
   },
   {
@@ -682,7 +682,7 @@
     "id": "97",
     "title": "tidy: Tidies filenames and fixes issues such as permission issues with files in the specified directory",
     "url": "/linuxbash/script-tidy.html",
-    "content": "#!/usr/bin/env bash help_text=\" NAME tidy - Tidies filenames and fixes issues such as permission issues with files in the specified directory. USAGE tidy [&lt;folder&gt;] OPTIONS -n|--name Only tidy filenames - do not check permissions etc. -fn|-nf Force rename of filenames without prompting. Implies -n. -h|--help Show help text. DESCRIPTION Tidies filenames and fixes issues such as permission issues with files in the specified directory. AUTHORS mjnurse.github.io - 2020 \" # set -x help_line=\"Ti",
+    "content": "#!/usr/bin/env bash help_text=\" NAME tidy - Tidies filenames and fixes issues such as permission issues with files in the specified directory. USAGE tidy [&lt;folder&gt;] OPTIONS -n|--name Only tidy filenames - do not check permissions etc. -fn|-nf Force rename of filenames without prompting. Implies -n. -h|--help Show help text. DESCRIPTION Tidies filenames and fixes issues such as permission issues with files in the specified directory. AUTHORS mjnurse.github.io - 2020 \" # help_line: Used in \"",
     "type": "page"
   },
   {
