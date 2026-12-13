@@ -1577,7 +1577,7 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$desc</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="nv">$p1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$desc</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="nv">$p2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$desc</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span><span class="nv">$p3</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">continue</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$section</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">        </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"\n</span><span class="si">${</span><span class="nv">clcya</span><span class="si">}${</span><span class="nv">section</span><span class="si">}${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span>
-<span class="w">        </span><span class="nv">section</span><span class="o">=</span><span class="s2">""</span>
+<span class="w">        </span><span class="nv">section</span><span class="o">=</span><span class="s2">""</span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--force-recreate<span class="w"> </span>telegram-bot
 <span class="w">    </span><span class="k">fi</span>
 <span class="w">    </span><span class="c1"># Highlight the matched search terms in the description</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$p1m</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
@@ -1588,7 +1588,7 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="s2">        "</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$desc</span><span class="s2">"</span><span class="k">)</span>
 <span class="w">    </span><span class="k">fi</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$n</span><span class="s2">) </span><span class="nv">$code</span><span class="s2"> :</span><span class="nv">$desc</span><span class="s2">"</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">code</span><span class="k">:-</span><span class="nv">1</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$tmpfile</span><span class="s2">"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">code</span><span class="k">:-</span><span class="nv">1</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$tmpfile</span><span class="s2">"</span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--force-recreate<span class="w"> </span>telegram-bot
 <span class="w">    </span><span class="o">((</span>n++<span class="o">))</span>
 <span class="k">done</span>
 
@@ -1598,9 +1598,11 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">n</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="nb">exit</span>
 <span class="k">fi</span>
-<span class="nb">echo</span>
+echodocker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--force-recreate<span class="w"> </span>telegram-bot
 <span class="nv">char</span><span class="o">=</span><span class="k">$(</span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="k">$((</span><span class="nv">n</span><span class="k">))</span><span class="s2">p"</span><span class="w"> </span><span class="nv">$tmpfile</span><span class="k">)</span>
-<span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="nv">$char</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>iconv<span class="w"> </span>-f<span class="w"> </span>UTF-8<span class="w"> </span>-t<span class="w"> </span>UTF-16LE<span class="w"> </span><span class="p">|</span><span class="w"> </span>clip.exe
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OS</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"WSL"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="nv">$char</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>iconv<span class="w"> </span>-f<span class="w"> </span>UTF-8<span class="w"> </span>-t<span class="w"> </span>UTF-16LE<span class="w"> </span><span class="p">|</span><span class="w"> </span>clip.exe
+<span class="k">fi</span>
 
 <span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s1">'</span>
 <span class="s1">from PIL import Image, ImageDraw, ImageFont</span>
@@ -1608,16 +1610,16 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 
 <span class="s1">char = "'</span><span class="nv">$char</span><span class="s1">'"</span>
 <span class="s1">size = 100</span>
-<span class="s1">img = Image.new("1", (size, size), 0)</span>
-<span class="s1">draw = ImageDraw.Draw(img)</span>
-<span class="s1">import subprocess</span>
+<span class="s1">docker compose up -d --force-recreate telegram-botimg = Image.new("1", (size, size), 0)</span>
+<span class="s1">draw = Imdocker compose up -d --force-recreate telegram-botageDraw.Draw(img)</span>
+<span class="s1">import subprocessdocker compose up -d --force-recreatedocker compose up -d --force-recreate telegram-bot telegram-bot</span>
 <span class="s1">dejavu = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"</span>
 <span class="s1"># Use DejaVu if it has the glyph, otherwise fall back to any font that does.</span>
 <span class="s1">out = subprocess.run(["fc-list", ":charset=%x" % ord(char[0]), "file"], capture_output=True, text=True).stdout</span>
 <span class="s1">files = [l.split(":")[0].strip() for l in out.splitlines() if l.strip()]</span>
 <span class="s1">files = [f for f in files if f.endswith((".ttf", ".otf"))]</span>
 <span class="s1">if dejavu in files or not files:</span>
-<span class="s1">    path = dejavu</span>
+<span class="s1">    path = dejavudocker compose up -d --force-recreate telegram-botdocker compose up -d --force-recreate telegram-bot</span>
 <span class="s1">else:</span>
 <span class="s1">    path = next((f for f in files if "FreeSans" in f or "FreeSerif.ttf" in f), files[0])</span>
 <span class="s1">font = ImageFont.truetype(path, 40)</span>
