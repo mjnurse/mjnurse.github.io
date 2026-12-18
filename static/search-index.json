@@ -10,7 +10,7 @@
     "id": "1",
     "title": "Facts",
     "url": "/facts.html",
-    "content": "Facts A list of FACTS! Fact 7 - A neutron star is the incredibly dense remnant of a collapsed star. If the Sun could somehow collapse into one (it can't), it would shrink from around 1.4 million km across to just 20 km. A teaspoon of neutron-star material would weigh around a billion tonnes! It would also spin dramatically faster, potentially rotating hundreds of times per second. 2026-12-11 Fact 6 - Water doesn't freeze at 0C, it melts at 0C. Pure water can remain a liquid down -40C. 2026-12-09",
+    "content": "Facts A list of FACTS! Fact 9 - During the last ice age, 20,000\u201326,000 years ago, the UK was covered in ice roughly 0.9 miles deep. That means even Ben Nevis was hidden, it's only 0.84 miles tall. 2026-12-18 Fact 8 - The earth is slowing down. 400 million years ago a day was 21 hours long, a year was 400 days. 2026-12-18 Fact 7 - A neutron star is the incredibly dense remnant of a collapsed star. If the Sun could somehow collapse into one (it can't), it would shrink from around 1.4 million km ac",
     "type": "page"
   },
   {
@@ -463,149 +463,149 @@
   },
   {
     "id": "66",
+    "title": "gitdiff: Diffs the current file with its last version in git",
+    "url": "/linuxbash/script-gitdiff.html",
+    "content": "#!/usr/bin/env bash help_text=\" NAME gitdiff - Diffs the current file with its last version in git USAGE gitdiff [options] &lt;file&gt; [&lt;file&gt; ...] OPTIONS -h, --help Show help text and exit. -p, --prev Diff against the previous commit that modified the file (same as -n 1). -n, --back &lt;N&gt; Diff against N commits back in the file's history (0 = HEAD, 1 = previous). -r, --ref &lt;ref&gt; Diff against a specific git commit, branch, or tag. -s, --side-by-side Display a side-by-side diff.",
+    "type": "page"
+  },
+  {
+    "id": "67",
     "title": "goto: Quickly navigate to frequently used directories",
     "url": "/linuxbash/script-goto.html",
     "content": "#!/usr/bin/env bash help_text=' NAME goto - quickly navigate to frequently used directories USAGE goto [options] [&lt;directory-name-details&gt;] OPTIONS -a|--add &lt;directory-name-details&gt; Add directory(s) to the list of saved directories. All directories which have a name which starts with the provided details will be added. -e|--edit Edit the list of save directories. -r|--redirection Output the commands to change the current directory to the a directory selected in the previous run of go",
     "type": "page"
   },
   {
-    "id": "67",
+    "id": "68",
     "title": "gvim: Runs windows gvim and fixes file paths",
     "url": "/linuxbash/script-gvim.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME gvim - Runs windows gvim and fixes files paths USAGE gvim &lt;filename(s)&gt; DESCRIPTION Runs windows gvim and fixes files paths. AUTHOR mjnurse.github.io - 2020 \" # help_line: Used in \"h\" (help) bash script. web_desc_line: Used in website builder help_line=\"Runs windows gvim and fixes file paths\" web_desc_line=\"Runs windows gvim and fixes file paths\" set -euo pipefail # Treat unset variables as an error, fail on pipe errors files=\"$*\" fixed_files=\"$(echo $f",
     "type": "page"
   },
   {
-    "id": "68",
+    "id": "69",
     "title": "h: Extracts and displays the help_lines",
     "url": "/linuxbash/script-h.html",
     "content": "Demo $ h ba -------------------------- help_lines: (filter: *ba*) -------------------------- b - backup: Create a dated zip archive of files and directories bash-basic-script-ex: Example Basic Bash Script bash-opts-example: Example Bash script processing short and long command-line options, including grouped short options bash-script-example: Example Bash Script e - ebc: Edit the mjn-bashrc file (alias-only) g - gen-bash-func: Generates code and header of a bash function gen-bash: Generates a ba",
     "type": "page"
   },
   {
-    "id": "69",
+    "id": "70",
     "title": "help-text-opts-popu: Example Bash Script",
     "url": "/linuxbash/script-help-text-opts-popu.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME bash-func - One line description. USAGE bash-func [options] &lt;parameters&gt; OPTIONS -x Description... -h|--help Show help text. DESCRIPTION Description description description description. AUTHOR mjnurse.github.io - 2026 \" # help_line: Used in \"h\" (help) bash script. web_desc_line: Used in website builder help_line=\"Example Bash Script\" web_desc_line=\"Example Bash Script\" # Display usage derived from the help_text usage() { awk ' /^USAGE$/ { u=1; next } /^",
     "type": "page"
   },
   {
-    "id": "70",
+    "id": "71",
     "title": "imp: Improve text using Claude AI",
     "url": "/linuxbash/script-imp.html",
     "content": "#!/usr/bin/env bash # Unset expired Google Application Default Credentials to prevent RAPT errors unset GOOGLE_APPLICATION_CREDENTIALS help_text=\" NAME imp - Improve text using Claude AI. USAGE imp [options] [text string or filename] OPTIONS -h|--help Show help text. -c|--clipboard Read text from clipboard, improve it, put result on clipboard, and exit. -f|--file &lt;file&gt; Use the content of the specified file as input text. -s|--silent Suppress all output except the improved text. -u|--updat",
     "type": "page"
   },
   {
-    "id": "71",
+    "id": "72",
     "title": "jsonl-json: Convert between JSON and JSONL formats",
     "url": "/linuxbash/script-jsonl-json.html",
     "content": "#!/usr/bin/env python3 import argparse import json import sys import os web_desc_line=\"Convert between JSON and JSONL formats\" help_line=\"Convert between JSON and JSONL formats\" def jsonl_to_json(jsonl_path, json_path): with open(jsonl_path, \"r\", encoding=\"utf-8\") as f_in: data = [json.loads(line) for line in f_in] with open(json_path, \"w\", encoding=\"utf-8\") as f_out: json.dump(data, f_out, indent=2) def json_to_jsonl(json_path, jsonl_path): with open(json_path, \"r\", encoding=\"utf-8\") as f_in: d",
     "type": "page"
   },
   {
-    "id": "72",
+    "id": "73",
     "title": "keep-delete: Runs through a set if files prompting for keep (move, rename) or delete",
     "url": "/linuxbash/script-keep-delete.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME keep-delete - One line description. USAGE keep-delete [options] &lt;parameters&gt; OPTIONS -x Description... -h|--help Show help text. DESCRIPTION Runs through a set if files prompting for keep (move, rename) or delete. AUTHOR mjnurse.github.io - 2025 \" # help_line: Used in \"h\" (help) bash script. web_desc_line: Used in website builder help_line=\"Runs through a set if files prompting for keep (move, rename) or delete\" web_desc_line=\"Runs through a set if file",
     "type": "page"
   },
   {
-    "id": "73",
+    "id": "74",
     "title": "lf: A script to recursively list folders and show folder details",
     "url": "/linuxbash/script-lf.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME lf - A script to recursively list folders and show folder details. USAGE lf [options] &lt;directory (. for current directory)&gt; OPTIONS -m|maxdepth &lt;number&gt; Max directory depth. -t|--filetypecount Show a count of files by file type. -h|--help Show help text. DESCRIPTION A script to recursively list folders, show folder details (size and number of files) and optionally a count of files by file size. AUTHOR mjnurse.github.io - 2020 \" # help_line: Used i",
     "type": "page"
   },
   {
-    "id": "74",
+    "id": "75",
     "title": "lo: Locate files using bash locate",
     "url": "/linuxbash/script-lo.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME lo - Locate files using bash locate USAGE lo [options] &lt;filename-regex&gt; OPTIONS -h|--help This help text. -a|--all Search full pathname instead of just filenames. -m|--max &lt;num&gt; Maximum number of matches to display (default: 20). -u|--update Update the locate database. DESCRIPTION Locate files by regular expression using GNU locate, then list the matches and offer an interactive menu to copy the selected name to the clipboard, view it, or edit it ",
     "type": "page"
   },
   {
-    "id": "75",
+    "id": "76",
     "title": "mdc: Formats markdown text with terminal colours",
     "url": "/linuxbash/script-mdc.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME mdc - Colour markdown text for the terminal. USAGE mdc [file] cat file.md | mdc OPTIONS -h|--help Show help text. DESCRIPTION Formats markdown text with terminal colours. Reads from the file given as parameter 1, or from stdin if no parameter is given. AUTHOR mjnurse.github.io - 2026 \" # help_line: Used in \"h\" (help) bash script. web_desc_line: Used in website builder help_line=\"Formats markdown text with terminal colours\" web_desc_line=\"Formats markdown text",
     "type": "page"
   },
   {
-    "id": "76",
+    "id": "77",
     "title": "mr: Find most recent files matching a pattern",
     "url": "/linuxbash/script-mr.html",
-    "content": "#!/usr/bin/env bash help_text=\" NAME mr - Find most recent files matching a pattern. USAGE mr [options] &lt;pattern&gt; OPTIONS -n|--number &lt;number&gt; Number of results to show. -i|--ignore-case Case insensitive search. DESCRIPTION This script searches for files matching a shell pattern in the current directory and its subdirectories. It then sorts the results by modification time and displays the most recent ones. AUTHOR mjnurse.github.io - 2026 \" # help_line: Used in \"h\" (help) bash script",
+    "content": "#!/usr/bin/env bash help_text=\" NAME mr - Find most recent files matching a pattern. USAGE mr [options] &lt;pattern&gt; OPTIONS -n|--number &lt;number&gt; Number of results to show. -i|--ignore-case Case insensitive search. DESCRIPTION This script searches for files matching a shell pattern in the current directory and its subdirectories. It then sorts the results by modification time and displays the most recent ones. AUTHOR mjnurse.github.io - 2026 \" help_line=\"Find most recent files matching ",
     "type": "page"
   },
   {
-    "id": "77",
+    "id": "78",
     "title": "ms-office: Launches the Microsoft Office application associated with the given file",
     "url": "/linuxbash/script-ms-office.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME ms-office - Launches the Microsoft Office application associated with the given file. USAGE ms-office &lt;path/url&gt; OPTIONS -h, --help Show help text. DESCRIPTION Launches the Microsoft Office application with the specified file. Automatically converts WSL paths to Windows paths when needed. EXAMPLES ms-office /mnt/c/Users/Documents/file.docx ms-office ./file.xlsx ms-office /mnt/c/Users/Documents/presentation.pptx AUTHOR mjnurse.github.io - 2025 \" # help_l",
     "type": "page"
   },
   {
-    "id": "78",
+    "id": "79",
     "title": "n: Record and query notes",
     "url": "/linuxbash/script-n.html",
     "content": "Demo $ n vim _ _ _ | \\| |___| |_ ___ ___ | .` / _ \\ _/ -_|_-&lt; |_|\\_\\___/\\__\\___/__/ vim: /lala\\C # Make search case sensitive (..\\c - insensitive) [sed, regex] vim: :%!sort -R # Random order - calling external app to order [sed, regex] vim: \\a (\\A) # alphabetic character [A-Za-z]. Uppercase: non ... [sed, regex] vim: \\d \\x (\\D \\X) # digit [0-9], hex digit [0-9A-Fa-f]. Uppercase: non... [sed, regex] vim: \\l \\u # lowercase letter [a-z], uppercase letter [sed, regex] vim: \\w \\s (\\W \\S) # word ch",
     "type": "page"
   },
   {
-    "id": "79",
+    "id": "80",
     "title": "optional-step-run: A script which prompts a user to decide if a step should be run",
     "url": "/linuxbash/script-optional-step-run.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME optional-step-run - A template script which prompts a user to decide if steps should be run. USAGE optional-step-run [options] [&lt;start step number&gt;] OPTIONS -l|--list List the steps only. -h|--help Show help text. DESCRIPTION A template script which prompts a user to decide if steps should be run. An optional start step number can be passed in and all steps before this are automatically skipped. AUTHOR mjnurse.github.io - 2023 \" # help_line: Used in \"h\"",
     "type": "page"
   },
   {
-    "id": "80",
+    "id": "81",
     "title": "or: Connect to oracle using sqlplus",
     "url": "/linuxbash/script-or.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME or - Connect to oracle using sqlplus. USAGE or DESCRIPTION Connect to oracle using sqlplus. AUTHOR mjnurse.github.io - 2020 \" # help_line: Used in \"h\" (help) bash script. web_desc_line: Used in website builder help_line=\"Connect to oracle using sqlplus\" web_desc_line=\"Connect to oracle using sqlplus\" set -euo pipefail # Treat unset variables as an error, fail on pipe errors export ORACLE_PATH=.:$HOME/code/oracle:$HOME/code/private/oracle rlwrap $HOME/oracle_c",
     "type": "page"
   },
   {
-    "id": "81",
+    "id": "82",
     "title": "pack: Compresses and converts files base64 to copy and paste into a command line session",
     "url": "/linuxbash/script-pack.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME pack - Compresses and converts files base64 to copy / paste into a command line session. USAGE pack [options] &lt;filename(s)&gt; OPTIONS -f|--force Overwrite existing pack if one already exists. -h|--help Show help text and exit. -n|--name &lt;name&gt; Specify a name for the pack file. -s|--silent Suppress terminal output. DESCRIPTION Compresses one or more files and converts these to base64 to copy and paste into a command line session with commands to conv",
     "type": "page"
   },
   {
-    "id": "82",
+    "id": "83",
     "title": "parameters-function: Contains a function to parse and print details about script parameters",
     "url": "/linuxbash/script-parameters-function.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME parameters-function USAGE print_parameters DESCRIPTION A function to parse and print details about script parameters. AUTHOR mjnurse.github.io - 2022 \" help_line=\"Contains a function to parse and print details about script parameters\" web_desc_line=\"Contains a function to parse and print details about script parameters\" # Parses and prints script parameter details between two comments: # \"# Start Parse Script Parameters\" and \"# End Parse Script Parameters\". #",
     "type": "page"
   },
   {
-    "id": "83",
+    "id": "84",
     "title": "parq-to-json: Example Bash Script",
     "url": "/linuxbash/script-parq-to-json.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME bash-func - One line description. USAGE bash-func [options] &lt;parameters&gt; OPTIONS -x Description... -h|--help Show help text. DESCRIPTION Description description description description. AUTHOR mjnurse.github.io - 2020 \" # help_line: Used in \"h\" (help) bash script. web_desc_line: Used in website builder help_line=\"tbc\" web_desc_line=\"Example Bash Script\" # Display usage derived from the help_text usage() { awk ' /^USAGE$/ { u=1; next } /^OPTIONS$/ { u=0;",
     "type": "page"
   },
   {
-    "id": "84",
+    "id": "85",
     "title": "parq: A bash utility for viewing Apache Parquet files in JSON, CSV, or schema format",
     "url": "/linuxbash/script-parq.html",
     "content": "#!/usr/bin/env bash help_text=\" NAME parq - Read and display parquet files in various formats. USAGE parq [options] &lt;parquet-file&gt; OPTIONS -a|--all Display all records (default shows 10 records). -c|--csv Output data in CSV format (default is JSON). -h|--help Show help text. -n|--num &lt;number&gt; Specify number of records to display. -s|--schema Display the parquet file schema only. DESCRIPTION parq is a utility for reading Apache Parquet files and displaying their contents in different ",
     "type": "page"
   },
   {
-    "id": "85",
+    "id": "86",
     "title": "pk: Search for processes matching provided name with option to kill",
     "url": "/linuxbash/script-pk.html",
     "content": "Demo $ pk No arguments provided. Usage: pk [options] &lt;process_name&gt; Options: -d, --detail Show all process columns with headings (default: user, PID, command only). -h, --help Show help text and exit. $ $ sleep 100 &amp; [1] 2521365 $ sleep 200&amp; &amp; [2] 2521396 $ $ pk sleep Matching processes: No. USER PID COMMAND 1. martin 2521365 sleep 100 2. martin 2521396 sleep 200 Enter number to kill (or press Enter to cancel): Cancelled. $ $ pk sleep-sleepdsleep sleep Matching processes: No. U",
-    "type": "page"
-  },
-  {
-    "id": "86",
-    "title": "pn: A bash utility for adding notes to a client's notes file",
-    "url": "/linuxbash/script-pn.html",
-    "content": "#!/usr/bin/env bash help_text=\" NAME pn - Add a note to a client's notes file. USAGE pn [options] [&lt;client&gt; [&lt;note&gt;]] OPTIONS -e|--edit Edit the client's notes file. -h|--help Show help message. -l|--list List the first 30 lines of the client's notes file. -r|--recent [filter] Show notes from the last month, optionally filtered by client name. DESCRIPTION pn adds a note to a client's notes file under $DOCS. With no client argument, it offers an interactive chooser. Example: pn client",
     "type": "page"
   },
   {

@@ -144,7 +144,7 @@ $
 <span class="s2">    Wildcards are allowed in the search strings.</span>
 
 <span class="s2">AUTHOR</span>
-<span class="s2">    mjnurse.github.io - 2020</span>
+<span class="s2">    mjnurse.github.io - 2026</span>
 <span class="s2">"</span>
 
 <span class="c1"># set -o errexit</span>
@@ -160,9 +160,12 @@ $
 <span class="nv">cred</span><span class="o">=</span><span class="s2">"\x1b[31m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cgre</span><span class="o">=</span><span class="s2">"\x1b[32m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cyel</span><span class="o">=</span><span class="s2">"\x1b[33m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cblu</span><span class="o">=</span><span class="s2">"\x1b[34m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cmag</span><span class="o">=</span><span class="s2">"\x1b[35m"</span><span class="p">;</span><span class="w"> </span><span class="nv">ccya</span><span class="o">=</span><span class="s2">"\x1b[36m"</span><span class="p">;</span>
 <span class="nv">clred</span><span class="o">=</span><span class="s2">"\x1b[91m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clgre</span><span class="o">=</span><span class="s2">"\x1b[92m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clyel</span><span class="o">=</span><span class="s2">"\x1b[93m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clblu</span><span class="o">=</span><span class="s2">"\x1b[94m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clmag</span><span class="o">=</span><span class="s2">"\x1b[95m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clcya</span><span class="o">=</span><span class="s2">"\x1b[96m"</span>
 
-<span class="k">function</span><span class="w"> </span>cecho<span class="w"> </span><span class="o">{</span>
-<span class="w">    </span><span class="nv">color</span><span class="o">=</span>c<span class="nv">$1</span><span class="p">;</span><span class="w"> </span><span class="nb">shift</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="p">!color</span><span class="si">}</span><span class="nv">$*</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">function</span><span class="w"> </span>hdr<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nv">str</span><span class="o">=</span><span class="s2">"</span><span class="nv">$*</span><span class="s2">"</span>
+<span class="w">    </span><span class="nv">line</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$str</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">$'s/\\x1b\\[[0-?]*[ -/]*[@-~]//g; s/  *$//;s/./-/g'</span><span class="k">)</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">clmag</span><span class="si">}${</span><span class="nv">line</span><span class="si">}${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">clmag</span><span class="si">}</span><span class="nv">$*</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">clmag</span><span class="si">}${</span><span class="nv">line</span><span class="si">}${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span>
 <span class="o">}</span>
 
 <span class="nv">help_line</span><span class="o">=</span><span class="s2">"Extracts and displays the help_lines"</span>
@@ -224,9 +227,7 @@ find<span class="w"> </span>.<span class="w"> </span>-maxdepth<span class="w"> <
 
 <span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$noissues_yn</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>n<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="k">$(</span>cat<span class="w"> </span>/tmp/h.tmp<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">        </span>cecho<span class="w"> </span>lmag<span class="w"> </span>-------------
-<span class="w">        </span>cecho<span class="w"> </span>lmag<span class="w"> </span>No<span class="w"> </span>help_line:
-<span class="w">        </span>cecho<span class="w"> </span>lmag<span class="w"> </span>-------------
+<span class="w">        </span>hdr<span class="w"> </span>No<span class="w"> </span>help_line:
 <span class="w">        </span>cat<span class="w"> </span>/tmp/h.tmp<span class="w"> </span><span class="se">\</span>
 <span class="w">           </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span>--ignore-case<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">filter</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">           </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s2">"/\.dat</span>$<span class="s2">/d; /^vimspell/d;</span>
@@ -246,9 +247,7 @@ find<span class="w"> </span>.<span class="w"> </span>-maxdepth<span class="w"> <
 
 <span class="w">    </span><span class="c1"># if [[ $(cat /tmp/h.tmp | wc -l) != 0 &amp;&amp; "$filter" == ".*" ]]; then</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="k">$(</span>cat<span class="w"> </span>/tmp/h.tmp<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">        </span>cecho<span class="w"> </span>lmag<span class="w"> </span>--------------
-<span class="w">        </span>cecho<span class="w"> </span>lmag<span class="w"> </span>help_line:<span class="w"> </span>tbc
-<span class="w">        </span>cecho<span class="w"> </span>lmag<span class="w"> </span>--------------
+<span class="w">        </span>hdr<span class="w"> </span>help_line:<span class="w"> </span>tbc
 <span class="w">        </span>cat<span class="w"> </span>/tmp/h.tmp<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s2">"/tidy/d"</span>
 <span class="w">    </span><span class="k">fi</span>
 <span class="k">fi</span>
@@ -260,9 +259,7 @@ find<span class="w"> </span>.<span class="w"> </span>-maxdepth<span class="w"> <
 <span class="w">        </span><span class="nv">fil</span><span class="o">=</span><span class="s2">"(filter: *</span><span class="nv">$filter</span><span class="s2">*)"</span>
 <span class="w">        </span><span class="nv">lin</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="nv">$fil</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/./-/g; s/$/-/'</span><span class="k">)</span>
 <span class="w">    </span><span class="k">fi</span>
-<span class="w">    </span>cecho<span class="w"> </span>lmag<span class="w"> </span>-----------<span class="nv">$lin</span>
-<span class="w">    </span>cecho<span class="w"> </span>lmag<span class="w"> </span>help_lines:<span class="w"> </span><span class="nv">$cmag$fil</span>
-<span class="w">    </span>cecho<span class="w"> </span>lmag<span class="w"> </span>-----------<span class="nv">$lin</span>
+<span class="w">    </span>hdr<span class="w"> </span>help_lines:<span class="w"> </span><span class="nv">$cmag$fil</span>
 <span class="k">fi</span>
 
 <span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$issues_only_yn</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>y<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
@@ -275,7 +272,7 @@ find<span class="w"> </span>.<span class="w"> </span>-maxdepth<span class="w"> <
 <span class="w">    </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>grep<span class="w"> </span>--ignore-case<span class="w"> </span>-H<span class="w"> </span>-s<span class="w"> </span>-i<span class="w"> </span>-e<span class="w"> </span><span class="s2">"^help_line="</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"^-- help_line:"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>egrep<span class="w"> </span>--ignore-case<span class="w"> </span><span class="s2">"</span><span class="nv">$filter</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>/tmp/h.tmp
 
 <span class="c1"># Append any alias descriptions to the help lines</span>
-<span class="nv">aliases</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>grep<span class="w"> </span>-E<span class="w"> </span>--ignore-case<span class="w"> </span><span class="s2">"^alias "</span><span class="w"> </span>~/mjnurse/bash/mjn-bashrc<span class="k">)</span><span class="s2">"</span>
+<span class="nv">aliases</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>grep<span class="w"> </span>-E<span class="w"> </span>--ignore-case<span class="w"> </span><span class="s2">"^ *alias "</span><span class="w"> </span><span class="nv">$HOME</span>/mjnurse/bash/mjn-bashrc<span class="k">)</span><span class="s2">"</span>
 <span class="k">while</span><span class="w"> </span><span class="nv">IFS</span><span class="o">=</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>line<span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span><span class="c1"># Extract the script name (text before the first colon)</span>
 <span class="w">    </span><span class="nv">script_name</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$line</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d:<span class="w"> </span>-f1<span class="k">)</span>
@@ -283,7 +280,7 @@ find<span class="w"> </span>.<span class="w"> </span>-maxdepth<span class="w"> <
 
 <span class="w">    </span><span class="c1"># Check if an alias exists for this script name</span>
 <span class="w">    </span><span class="nv">alias_desc</span><span class="o">=</span><span class="k">$(</span><span class="nb">alias</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>--ignore-case<span class="w"> </span><span class="s2">"</span><span class="nv">$script_name</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s2">"s/^alias </span><span class="nv">$script_name</span><span class="s2">='\(.*\)'</span>$<span class="s2">/\1/"</span><span class="k">)</span>
-<span class="w">    </span><span class="nv">alias_desc</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>egrep<span class="w"> </span>--ignore-case<span class="w"> </span><span class="s2">"alias.*'</span><span class="nv">$script_name</span><span class="s2">'"</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$aliases</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/^alias  *\([^=]*\)=.*/\1/'</span><span class="k">)</span><span class="s2">"</span>
+<span class="w">    </span><span class="nv">alias_desc</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>egrep<span class="w"> </span>--ignore-case<span class="w"> </span><span class="s2">"alias.*'</span><span class="nv">$script_name</span><span class="s2">'"</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$aliases</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/^ *alias  *\([^=]*\)=.*/\1/'</span><span class="k">)</span><span class="s2">"</span>
 <span class="w">    </span><span class="c1"># echo ALIAS: $alias_desc</span>
 
 <span class="w">    </span><span class="c1"># If an alias exists and is different from the script name itself</span>
@@ -303,9 +300,9 @@ cp<span class="w"> </span>/tmp/h.tmp2<span class="w"> </span>/tmp/h.tmp
 <span class="w">        </span>egrep<span class="w"> </span>--ignore-case<span class="w"> </span><span class="s2">"</span><span class="nv">$filter</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
 <span class="w">        </span>sed<span class="w"> </span><span class="s1">'s/ *# *func: *\([^ :]\+\): *\(.*\)$/\1:help_line="\2 #CGRA(bash-function)#CDEF"/'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>/tmp/h.tmp
 
-<span class="w">    </span>grep<span class="w"> </span>-E<span class="w"> </span>--ignore-case<span class="w"> </span><span class="s2">"^alias.*#"</span><span class="w"> </span>~/mjnurse/bash/mjn-bashrc<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>grep<span class="w"> </span>-E<span class="w"> </span>--ignore-case<span class="w"> </span><span class="s2">"^ *alias.*#"</span><span class="w"> </span>~/mjnurse/bash/mjn-bashrc<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
 <span class="w">        </span>egrep<span class="w"> </span>--ignore-case<span class="w"> </span><span class="s2">"</span><span class="nv">$filter</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
-<span class="w">        </span>sed<span class="w"> </span><span class="s1">'s/alias *\([^=]*\)=\(.*\)# help_line:*=* *\(.*\) *$/\1:help_line="\3 #CGRA(alias-only)#CDEF"/'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>/tmp/h.tmp
+<span class="w">        </span>sed<span class="w"> </span><span class="s1">'s/ *alias *\([^=]*\)=\(.*\)# help_line:*=* *\(.*\) *$/\1:help_line="\3 #CGRA(alias-only)#CDEF"/'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>/tmp/h.tmp
 <span class="k">fi</span>
 
 <span class="k">function</span><span class="w"> </span>list<span class="o">()</span><span class="w"> </span><span class="o">{</span>
@@ -347,9 +344,7 @@ list<span class="w"> </span>/tmp/h.tmp
 <span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$running_elsewhere_yn</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"y"</span><span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>-e<span class="w"> </span>/tmp/h.l.tmp<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>/tmp/h.l.tmp<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2">"</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">        </span><span class="nb">echo</span>
-<span class="w">        </span>cecho<span class="w"> </span>lmag<span class="w"> </span>-------------
-<span class="w">        </span>cecho<span class="w"> </span>lmag<span class="w"> </span>Local<span class="w"> </span>Scripts
-<span class="w">        </span>cecho<span class="w"> </span>lmag<span class="w"> </span>-------------
+<span class="w">        </span>hdr<span class="w"> </span>Local<span class="w"> </span>Scripts
 <span class="w">        </span>list<span class="w"> </span>/tmp/h.l.tmp
 <span class="w">    </span><span class="k">fi</span>
 <span class="k">fi</span>
@@ -373,7 +368,7 @@ rm<span class="w"> </span>-f<span class="w"> </span>/tmp/h.tmp<span class="w"> <
           <i aria-hidden="true" class="fab fa-linkedin"></i>
         </a>
       </p>
-      <p>Last updated: November 25, 2026</p>
+      <p>Last updated: December 18, 2026</p>
     </footer>
 
     <div class="scroll-container">

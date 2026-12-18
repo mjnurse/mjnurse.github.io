@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="gitdiff: Diffs the current file with its last version in git" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/syntax.css" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>gitdiff: Diffs the current file with its last version in git</title>
+  </head>
+  <body class="light" id="top">
+    <header class="header center">
+      <h3>
+        <a href="/" class="link">MjN</a>
+      </h3>
+
+      <nav class="nav center">
+        <ul class="nav__list center">
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/blog/" data-shortcut="b"><strong>b</strong>log</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/cheatsheets/" data-shortcut="c"><strong>c</strong>heatsheets</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/elasticsearch/" data-shortcut="e"><strong>e</strong>lasticsearch</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/facts.html" data-shortcut="f"><strong>f</strong>acts</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/js/" data-shortcut="j"><strong>j</strong>s</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/linuxbash/" data-shortcut="l"><strong>l</strong>inuxbash</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/misc/" data-shortcut="m"><strong>m</strong>isc</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/notes/" data-shortcut="n"><strong>n</strong>otes</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/other/" data-shortcut="o"><strong>o</strong>ther</a>
+          </li>
+          
+          <li class="nav__list-item">
+            <a class="link link--nav" href="/python/" data-shortcut="p"><strong>p</strong>ython</a>
+          </li>
+          
+        </ul>
+
+        <button type="button" aria-label="search" id="searchBtn" class="btn btn--icon">
+          <i aria-hidden="true" class="fas fa-search"></i>
+        </button>
+
+        <button type="button" aria-label="toggle theme" class="btn btn--icon">
+          <i aria-hidden="true" id="btn-theme" class="fas fa-moon"></i>
+        </button>
+
+        <button
+          type="button"
+          aria-label="toggle navigation"
+          class="btn btn--icon nav__hamburger"
+        >
+          <i aria-hidden="true" class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <article class="article">
+        <div class="article-body">
+          <h1><a class="link" href="#" data-clipboard="code ~/mjnurse/mjnurse-website/linuxbash/script-gitdiff.md">gitdiff: Diffs the current file with its last version in git</a></h1>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="nv">help_text</span><span class="o">=</span><span class="s2">"</span>
+<span class="s2">NAME</span>
+<span class="s2">    gitdiff - Diffs the current file with its last version in git</span>
+
+<span class="s2">USAGE</span>
+<span class="s2">    gitdiff [options] &lt;file&gt; [&lt;file&gt; ...]</span>
+
+<span class="s2">OPTIONS</span>
+<span class="s2">    -h, --help</span>
+<span class="s2">        Show help text and exit.</span>
+
+<span class="s2">    -p, --prev</span>
+<span class="s2">        Diff against the previous commit that modified the file (same as -n 1).</span>
+
+<span class="s2">    -n, --back &lt;N&gt;</span>
+<span class="s2">        Diff against N commits back in the file's history (0 = HEAD, 1 = previous).</span>
+
+<span class="s2">    -r, --ref &lt;ref&gt;</span>
+<span class="s2">        Diff against a specific git commit, branch, or tag.</span>
+
+<span class="s2">    -s, --side-by-side</span>
+<span class="s2">        Display a side-by-side diff.</span>
+
+<span class="s2">    -v, --vimdiff</span>
+<span class="s2">        Open the diff in vimdiff (historical version is read-only).</span>
+
+<span class="s2">    -w, --ignore-whitespace</span>
+<span class="s2">        Ignore whitespace changes.</span>
+
+<span class="s2">    --stat</span>
+<span class="s2">        Show diffstat summary only.</span>
+
+<span class="s2">DESCRIPTION</span>
+<span class="s2">    Compares one or more working-tree files against their last committed version</span>
+<span class="s2">    in git (HEAD by default), including both staged and unstaged changes.</span>
+
+<span class="s2">    Works from any directory as long as the target file is inside a git</span>
+<span class="s2">    repository. Follows file renames when traversing history with -p or -n.</span>
+
+<span class="s2">AUTHOR</span>
+<span class="s2">    mjnurse.github.io - 2026</span>
+<span class="s2">"</span>
+
+<span class="c1"># help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder</span>
+<span class="nv">help_line</span><span class="o">=</span><span class="s2">"Diffs the current file with its last version in git"</span>
+<span class="nv">web_desc_line</span><span class="o">=</span><span class="s2">"Diffs the current file with its last version in git"</span>
+
+<span class="c1"># Display usage derived from the help_text</span>
+usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>awk<span class="w"> </span><span class="s1">'</span>
+<span class="s1">    /^USAGE$/ { u=1; next }</span>
+<span class="s1">    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }</span>
+<span class="s1">    u &amp;&amp; NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }</span>
+<span class="s1">    os &amp;&amp; /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }</span>
+<span class="s1">    os &amp;&amp; o &amp;&amp; NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;</span>
+<span class="s1">                    dsc[n]=d; l=length(o); if (l&gt;mw) mw=l; o="" }</span>
+<span class="s1">    END { for (i=1; i&lt;=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
+<span class="o">}</span>
+
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail<span class="w"> </span><span class="c1"># Treat unset variables as an error, fail on pipe errors</span>
+<span class="c1">#set -x # for debug, or run bash -x &lt;script&gt;</span>
+
+<span class="c1"># Terminal Colours</span>
+<span class="nv">cdef</span><span class="o">=</span><span class="s2">"\x1b[39m"</span><span class="w"> </span><span class="c1"># default colour</span>
+<span class="nv">cbla</span><span class="o">=</span><span class="s2">"\x1b[30m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cgra</span><span class="o">=</span><span class="s2">"\x1b[90m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clgra</span><span class="o">=</span><span class="s2">"\x1b[37m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cwhi</span><span class="o">=</span><span class="s2">"\x1b[97m"</span>
+<span class="nv">cred</span><span class="o">=</span><span class="s2">"\x1b[31m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cgre</span><span class="o">=</span><span class="s2">"\x1b[32m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cyel</span><span class="o">=</span><span class="s2">"\x1b[33m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cblu</span><span class="o">=</span><span class="s2">"\x1b[34m"</span><span class="p">;</span><span class="w"> </span><span class="nv">cmag</span><span class="o">=</span><span class="s2">"\x1b[35m"</span><span class="p">;</span><span class="w"> </span><span class="nv">ccya</span><span class="o">=</span><span class="s2">"\x1b[36m"</span><span class="p">;</span>
+<span class="nv">clred</span><span class="o">=</span><span class="s2">"\x1b[91m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clgre</span><span class="o">=</span><span class="s2">"\x1b[92m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clyel</span><span class="o">=</span><span class="s2">"\x1b[93m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clblu</span><span class="o">=</span><span class="s2">"\x1b[94m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clmag</span><span class="o">=</span><span class="s2">"\x1b[95m"</span><span class="p">;</span><span class="w"> </span><span class="nv">clcya</span><span class="o">=</span><span class="s2">"\x1b[96m"</span>
+
+<span class="c1"># Create temporary directory with cleanup</span>
+<span class="nv">tmpdir</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
+<span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -rf "$tmpdir"'</span><span class="w"> </span>EXIT
+
+<span class="c1"># Split combined short arguments (eg -pw) into individual arguments (-p -w). Split --opt=val.</span>
+<span class="nv">new_args</span><span class="o">=()</span>
+<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"--"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nv">new_args</span><span class="o">+=(</span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span><span class="o">)</span>
+<span class="w">        </span><span class="k">break</span>
+<span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>--*<span class="o">=</span>*<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nv">new_args</span><span class="o">+=(</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="p">%%=*</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="p">#*=</span><span class="si">}</span><span class="s2">"</span><span class="o">)</span>
+<span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>-*<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>--*<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="si">${#</span><span class="nv">1</span><span class="si">}</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="o">((</span><span class="nv">i</span><span class="o">=</span><span class="m">1</span><span class="p">;</span><span class="w"> </span>i&lt;<span class="si">${#</span><span class="nv">1</span><span class="si">}</span><span class="p">;</span><span class="w"> </span>i++<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">            </span><span class="nv">arg</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="p">:</span><span class="nv">i</span><span class="p">:</span><span class="nv">1</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$arg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"="</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">new_args</span><span class="o">+=(</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="p">:</span><span class="nv">i</span><span class="p">+1</span><span class="si">}</span><span class="s2">"</span><span class="o">)</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="w">            </span><span class="nv">new_args</span><span class="o">+=(</span><span class="s2">"-</span><span class="nv">$arg</span><span class="s2">"</span><span class="o">)</span>
+<span class="w">        </span><span class="k">done</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span><span class="nv">new_args</span><span class="o">+=(</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="o">)</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">    </span><span class="nb">shift</span>
+<span class="k">done</span>
+<span class="nb">set</span><span class="w"> </span>--<span class="w"> </span><span class="si">${</span><span class="nv">new_args</span><span class="p">[@]+</span><span class="s2">"</span><span class="si">${</span><span class="nv">new_args</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="si">}</span>
+
+<span class="c1"># Defaults</span>
+<span class="nv">back</span><span class="o">=</span><span class="m">0</span>
+<span class="nv">back_set</span><span class="o">=</span>n
+<span class="nv">ref</span><span class="o">=</span><span class="s2">""</span>
+<span class="nv">mode</span><span class="o">=</span><span class="s2">"default"</span><span class="w"> </span><span class="c1"># default | side-by-side | vimdiff | stat</span>
+<span class="nv">ignore_ws</span><span class="o">=</span>n
+
+<span class="c1"># Parse command line arguments</span>
+<span class="k">while</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="k">in</span>
+<span class="w">        </span>-h<span class="p">|</span>--help<span class="o">)</span>
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$help_text</span><span class="s2">"</span>
+<span class="w">            </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>-p<span class="p">|</span>--prev<span class="o">)</span>
+<span class="w">            </span><span class="nv">back</span><span class="o">=</span><span class="m">1</span>
+<span class="w">            </span><span class="nv">back_set</span><span class="o">=</span>y
+<span class="w">            </span><span class="nb">shift</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>-n<span class="p">|</span>--back<span class="o">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-lt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: Option </span><span class="nv">$1</span><span class="s2"> requires a numeric argument.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">                </span>usage<span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">                </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span><span class="nv">$2</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span>^<span class="o">[</span><span class="m">0</span>-9<span class="o">]</span>+$<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: Invalid value for </span><span class="nv">$1</span><span class="s2">: '</span><span class="nv">$2</span><span class="s2">' (expected non-negative integer).</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">                </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="nv">back</span><span class="o">=</span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
+<span class="w">            </span><span class="nv">back_set</span><span class="o">=</span>y
+<span class="w">            </span><span class="nb">shift</span><span class="w"> </span><span class="m">2</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>-r<span class="p">|</span>--ref<span class="o">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-lt<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: Option </span><span class="nv">$1</span><span class="s2"> requires a git reference.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">                </span>usage<span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">                </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="nv">ref</span><span class="o">=</span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
+<span class="w">            </span><span class="nb">shift</span><span class="w"> </span><span class="m">2</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>-s<span class="p">|</span>--side-by-side<span class="o">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"default"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"side-by-side"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: Cannot combine -s/--side-by-side with </span><span class="nv">$mode</span><span class="s2"> mode.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">                </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="nv">mode</span><span class="o">=</span><span class="s2">"side-by-side"</span>
+<span class="w">            </span><span class="nb">shift</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>-v<span class="p">|</span>--vimdiff<span class="o">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"default"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"vimdiff"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: Cannot combine -v/--vimdiff with </span><span class="nv">$mode</span><span class="s2"> mode.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">                </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="nv">mode</span><span class="o">=</span><span class="s2">"vimdiff"</span>
+<span class="w">            </span><span class="nb">shift</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>--stat<span class="o">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"default"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"stat"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: Cannot combine --stat with </span><span class="nv">$mode</span><span class="s2"> mode.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">                </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="nv">mode</span><span class="o">=</span><span class="s2">"stat"</span>
+<span class="w">            </span><span class="nb">shift</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>-w<span class="p">|</span>--ignore-whitespace<span class="o">)</span>
+<span class="w">            </span><span class="nv">ignore_ws</span><span class="o">=</span>y
+<span class="w">            </span><span class="nb">shift</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>--<span class="o">)</span>
+<span class="w">            </span><span class="nb">shift</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>-*<span class="p">|</span>--*<span class="o">)</span>
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Unknown option: </span><span class="nv">$1</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">            </span>usage<span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">            </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>*<span class="o">)</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">    </span><span class="k">esac</span>
+<span class="k">done</span>
+
+<span class="c1"># Validate option combinations</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$ref</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$back_set</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>y<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: Cannot combine -r/--ref with -p/--prev or -n/--back.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"vimdiff"</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>!<span class="w"> </span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>vimdiff<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: vimdiff is not installed or not in PATH.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+
+<span class="c1"># Validate required arguments</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: No file provided.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">    </span>usage<span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+
+diff_file<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">file</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span>file_dir<span class="w"> </span>file_name<span class="w"> </span>file_dir_abs<span class="w"> </span>file_abs<span class="w"> </span>repo_prefix<span class="w"> </span>repo_path
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">commit</span><span class="o">=</span><span class="s2">""</span><span class="w"> </span><span class="nv">hist_path</span><span class="o">=</span><span class="s2">""</span><span class="w"> </span>commit_short<span class="w"> </span>commit_date<span class="w"> </span>commit_subject
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">target_exists</span><span class="o">=</span>y
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$file</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: '</span><span class="nv">$file</span><span class="s2">' is a directory, not a file.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="w">    </span><span class="nv">file_dir</span><span class="o">=</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$file</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">    </span><span class="nv">file_name</span><span class="o">=</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$file</span><span class="s2">"</span><span class="k">)</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: File not found: </span><span class="nv">$file</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="w">    </span><span class="nv">file_dir_abs</span><span class="o">=</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="w"> </span>-P<span class="k">)</span>
+<span class="w">    </span><span class="nv">file_abs</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">file_dir_abs</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">file_name</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>rev-parse<span class="w"> </span>--is-inside-work-tree<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: '</span><span class="nv">$file</span><span class="s2">' is not inside a git repository.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$file_abs</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nv">target_exists</span><span class="o">=</span>n
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>rev-parse<span class="w"> </span>--verify<span class="w"> </span>HEAD<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: Repository has no commits yet.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="w">    </span><span class="nv">repo_prefix</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>rev-parse<span class="w"> </span>--show-prefix<span class="k">)</span>
+<span class="w">    </span><span class="nv">repo_path</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">repo_prefix</span><span class="si">}${</span><span class="nv">file_name</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="w">    </span><span class="c1"># Determine target commit and path in that commit</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$ref</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nv">commit</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>rev-parse<span class="w"> </span>--verify<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ref</span><span class="si">}</span><span class="s2">^{commit}"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span><span class="k">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$commit</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: Invalid git reference: '</span><span class="nv">$ref</span><span class="s2">'</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">        </span><span class="nv">hist_path</span><span class="o">=</span><span class="s2">"</span><span class="nv">$repo_path</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>cat-file<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">commit</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">hist_path</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: '</span><span class="nv">$file</span><span class="s2">' does not exist in ref '</span><span class="nv">$ref</span><span class="s2">'.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$back</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>cat-file<span class="w"> </span>-e<span class="w"> </span><span class="s2">"HEAD:</span><span class="si">${</span><span class="nv">repo_path</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$target_exists</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>n<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: File not found: </span><span class="nv">$file</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">            </span><span class="k">else</span>
+<span class="w">                </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: No committed version in HEAD for: </span><span class="nv">$file</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">        </span><span class="nv">commit</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>log<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span>--format<span class="o">=</span><span class="s2">"%H"</span><span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="nv">$file_name</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span><span class="k">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$commit</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nv">commit</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="k">)</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">        </span><span class="nv">hist_path</span><span class="o">=</span><span class="s2">"</span><span class="nv">$repo_path</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span><span class="nb">local</span><span class="w"> </span><span class="nv">target_idx</span><span class="o">=</span><span class="k">$((</span><span class="nv">back</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="k">))</span>
+<span class="w">        </span><span class="nv">IFS</span><span class="o">=</span><span class="s1">$'\t'</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>commit<span class="w"> </span>hist_path<span class="w"> </span>&lt;<span class="w"> </span>&lt;<span class="o">(</span>
+<span class="w">            </span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>log<span class="w"> </span>--follow<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$target_idx</span><span class="s2">"</span><span class="w"> </span>--name-only<span class="w"> </span>--format<span class="o">=</span><span class="s2">"===%H"</span><span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="nv">$file_name</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">            </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-v<span class="w"> </span><span class="nv">target</span><span class="o">=</span><span class="s2">"</span><span class="nv">$target_idx</span><span class="s2">"</span><span class="w"> </span><span class="s1">'</span>
+<span class="s1">                /^===/ { count++; if (count == target) { hash = substr($0, 4); path = "" } next }</span>
+<span class="s1">                count == target &amp;&amp; NF &amp;&amp; path == "" { path = $0 }</span>
+<span class="s1">                END { if (hash != "") printf "%s\t%s\n", hash, path }</span>
+<span class="s1">            '</span>
+<span class="w">        </span><span class="o">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$commit</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nb">local</span><span class="w"> </span>total_commits
+<span class="w">            </span><span class="nv">total_commits</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>log<span class="w"> </span>--follow<span class="w"> </span>--oneline<span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="nv">$file_name</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s1">' '</span><span class="k">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$total_commits</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$target_exists</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>n<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: File not found: </span><span class="nv">$file</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">                </span><span class="k">else</span>
+<span class="w">                    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: No git commit history found for: </span><span class="nv">$file</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">                </span><span class="k">fi</span>
+<span class="w">            </span><span class="k">else</span>
+<span class="w">                </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: Cannot go back </span><span class="nv">$back</span><span class="s2"> commit(s) for '</span><span class="nv">$file</span><span class="s2">' (only </span><span class="nv">$total_commits</span><span class="s2"> commit(s) in history).</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$hist_path</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nv">hist_path</span><span class="o">=</span><span class="s2">"</span><span class="nv">$repo_path</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>cat-file<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">commit</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">hist_path</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cred</span><span class="si">}</span><span class="s2">Error: Could not read '</span><span class="nv">$hist_path</span><span class="s2">' at commit </span><span class="si">${</span><span class="nv">commit</span><span class="p">:</span><span class="nv">0</span><span class="p">:</span><span class="nv">7</span><span class="si">}</span><span class="s2">.</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="w">    </span><span class="nv">commit_short</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>rev-parse<span class="w"> </span>--short<span class="w"> </span><span class="s2">"</span><span class="nv">$commit</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">    </span><span class="nv">commit_date</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>show<span class="w"> </span>-s<span class="w"> </span>--format<span class="o">=</span><span class="s2">"%cs"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$commit</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">    </span><span class="nv">commit_subject</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>show<span class="w"> </span>-s<span class="w"> </span>--format<span class="o">=</span><span class="s2">"%s"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$commit</span><span class="s2">"</span><span class="k">)</span>
+
+<span class="w">    </span><span class="c1"># Materialize the git version into tmpdir for comparison / external tools</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">hist_file</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">tmpdir</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">commit_short</span><span class="si">}</span><span class="s2">_</span><span class="si">${</span><span class="nv">file_name</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span>rm<span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$hist_file</span><span class="s2">"</span>
+<span class="w">    </span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>show<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">commit</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">hist_path</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$hist_file</span><span class="s2">"</span>
+
+<span class="w">    </span><span class="c1"># Build whitespace flags</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">diff_ws_args</span><span class="o">=()</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$ignore_ws</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>y<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nv">diff_ws_args</span><span class="o">+=(</span>-w<span class="o">)</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="w">    </span><span class="c1"># Check if there are any differences</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$target_exists</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>y<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span>diff<span class="w"> </span>-q<span class="w"> </span><span class="si">${</span><span class="nv">diff_ws_args</span><span class="p">[@]+</span><span class="s2">"</span><span class="si">${</span><span class="nv">diff_ws_args</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="si">}</span><span class="w"> </span><span class="s2">"</span><span class="nv">$hist_file</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$file_abs</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cgre</span><span class="si">}</span><span class="s2">No differences between '</span><span class="si">${</span><span class="nv">file</span><span class="si">}</span><span class="s2">' and </span><span class="si">${</span><span class="nv">commit_short</span><span class="si">}</span><span class="s2"> (</span><span class="si">${</span><span class="nv">commit_date</span><span class="si">}</span><span class="s2">: </span><span class="si">${</span><span class="nv">commit_subject</span><span class="si">}</span><span class="s2">).</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$ref</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$back</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nb">local</span><span class="w"> </span>prev_commit
+<span class="w">                </span><span class="nv">prev_commit</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>log<span class="w"> </span>--follow<span class="w"> </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span>--format<span class="o">=</span><span class="s2">"%h"</span><span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="nv">$file_name</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'2p'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span><span class="k">)</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$prev_commit</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">cgra</span><span class="si">}</span><span class="s2">Tip: Use -p (--prev) to diff against the previous commit (</span><span class="si">${</span><span class="nv">prev_commit</span><span class="si">}</span><span class="s2">).</span><span class="si">${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">                </span><span class="k">fi</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="m">0</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="w">    </span><span class="c1"># Show compact header when outputting to a terminal</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-t<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"vimdiff"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">local</span><span class="w"> </span><span class="nv">label</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">commit_short</span><span class="si">}</span><span class="s2"> (</span><span class="si">${</span><span class="nv">commit_date</span><span class="si">}</span><span class="s2">: </span><span class="si">${</span><span class="nv">commit_subject</span><span class="si">}</span><span class="s2">)"</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$hist_path</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$repo_path</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">clcya</span><span class="si">}</span><span class="s2">Comparing </span><span class="si">${</span><span class="nv">label</span><span class="si">}</span><span class="s2"> [</span><span class="si">${</span><span class="nv">hist_path</span><span class="si">}</span><span class="s2">] -&gt; </span><span class="si">${</span><span class="nv">file</span><span class="si">}${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">            </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">clcya</span><span class="si">}</span><span class="s2">Comparing </span><span class="si">${</span><span class="nv">label</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">${</span><span class="nv">file</span><span class="si">}${</span><span class="nv">cdef</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span><span class="k">in</span>
+<span class="w">        </span>vimdiff<span class="o">)</span>
+<span class="w">            </span>chmod<span class="w"> </span>a-w<span class="w"> </span><span class="s2">"</span><span class="nv">$hist_file</span><span class="s2">"</span>
+<span class="w">            </span><span class="nb">local</span><span class="w"> </span><span class="nv">vim_args</span><span class="o">=()</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$ignore_ws</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>y<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nv">vim_args</span><span class="o">+=(</span>-c<span class="w"> </span><span class="s2">"set diffopt+=iwhite"</span><span class="o">)</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span>vimdiff<span class="w"> </span><span class="si">${</span><span class="nv">vim_args</span><span class="p">[@]+</span><span class="s2">"</span><span class="si">${</span><span class="nv">vim_args</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="si">}</span><span class="w"> </span><span class="s2">"</span><span class="nv">$hist_file</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$file_abs</span><span class="s2">"</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>side-by-side<span class="o">)</span>
+<span class="w">            </span><span class="nb">local</span><span class="w"> </span><span class="nv">width</span><span class="o">=</span><span class="m">120</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-t<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nv">width</span><span class="o">=</span><span class="k">$(</span>tput<span class="w"> </span>cols<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="m">120</span><span class="k">)</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="nb">local</span><span class="w"> </span><span class="nv">rhs</span><span class="o">=</span><span class="s2">"</span><span class="nv">$file_abs</span><span class="s2">"</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$target_exists</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>n<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nv">rhs</span><span class="o">=</span><span class="s2">"/dev/null"</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="nb">local</span><span class="w"> </span><span class="nv">rc</span><span class="o">=</span><span class="m">0</span>
+<span class="w">            </span>diff<span class="w"> </span>-y<span class="w"> </span>-W<span class="w"> </span><span class="s2">"</span><span class="nv">$width</span><span class="s2">"</span><span class="w"> </span><span class="si">${</span><span class="nv">diff_ws_args</span><span class="p">[@]+</span><span class="s2">"</span><span class="si">${</span><span class="nv">diff_ws_args</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="si">}</span><span class="w"> </span><span class="s2">"</span><span class="nv">$hist_file</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$rhs</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">rc</span><span class="o">=</span><span class="nv">$?</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$rc</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="s2">"</span><span class="nv">$rc</span><span class="s2">"</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">        </span>stat<span class="p">|</span>default<span class="o">)</span>
+<span class="w">            </span><span class="nb">local</span><span class="w"> </span><span class="nv">git_diff_args</span><span class="o">=()</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$ignore_ws</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>y<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nv">git_diff_args</span><span class="o">+=(</span>-w<span class="o">)</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"stat"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nv">git_diff_args</span><span class="o">+=(</span>--stat<span class="o">)</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$hist_path</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"</span><span class="nv">$repo_path</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                </span><span class="nb">local</span><span class="w"> </span><span class="nv">diff_target</span><span class="o">=</span><span class="s2">"</span><span class="nv">$commit</span><span class="s2">"</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$ref</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$back</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                    </span><span class="nv">diff_target</span><span class="o">=</span><span class="s2">"HEAD"</span>
+<span class="w">                </span><span class="k">fi</span>
+<span class="w">                </span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>diff<span class="w"> </span><span class="si">${</span><span class="nv">git_diff_args</span><span class="p">[@]+</span><span class="s2">"</span><span class="si">${</span><span class="nv">git_diff_args</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="si">}</span><span class="w"> </span><span class="s2">"</span><span class="nv">$diff_target</span><span class="s2">"</span><span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="nv">$file_name</span><span class="s2">"</span>
+<span class="w">            </span><span class="k">else</span>
+<span class="w">                </span><span class="nb">local</span><span class="w"> </span><span class="nv">rhs</span><span class="o">=</span><span class="s2">"</span><span class="nv">$file_abs</span><span class="s2">"</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$target_exists</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>n<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                    </span><span class="nv">rhs</span><span class="o">=</span><span class="s2">"/dev/null"</span>
+<span class="w">                </span><span class="k">fi</span>
+<span class="w">                </span><span class="nb">local</span><span class="w"> </span><span class="nv">rc</span><span class="o">=</span><span class="m">0</span>
+<span class="w">                </span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$file_dir_abs</span><span class="s2">"</span><span class="w"> </span>diff<span class="w"> </span><span class="si">${</span><span class="nv">git_diff_args</span><span class="p">[@]+</span><span class="s2">"</span><span class="si">${</span><span class="nv">git_diff_args</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="si">}</span><span class="w"> </span>--no-index<span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="nv">$hist_file</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$rhs</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">rc</span><span class="o">=</span><span class="nv">$?</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$rc</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">                    </span><span class="k">return</span><span class="w"> </span><span class="s2">"</span><span class="nv">$rc</span><span class="s2">"</span>
+<span class="w">                </span><span class="k">fi</span>
+<span class="w">            </span><span class="k">fi</span>
+<span class="w">            </span><span class="p">;;</span>
+<span class="w">    </span><span class="k">esac</span>
+<span class="o">}</span>
+
+<span class="nv">exit_code</span><span class="o">=</span><span class="m">0</span>
+<span class="k">for</span><span class="w"> </span>target<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>diff_file<span class="w"> </span><span class="s2">"</span><span class="nv">$target</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nv">exit_code</span><span class="o">=</span><span class="m">1</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="k">done</span>
+
+<span class="nb">exit</span><span class="w"> </span><span class="s2">"</span><span class="nv">$exit_code</span><span class="s2">"</span>
+</code></pre></div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <a href="/about_me.html" class="link">About Me</a> | 
+        <a href="/help.html" class="link">Help</a>
+      </p>
+      <p>
+        <a href="https://github.com/mjnurse" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="link footer__link">
+          <i aria-hidden="true" class="fab fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/martin-nurse" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="link footer__link">
+          <i aria-hidden="true" class="fab fa-linkedin"></i>
+        </a>
+      </p>
+      <p>Last updated: December 18, 2026</p>
+    </footer>
+
+    <div class="scroll-container">
+      <div class="scroll-top">
+        <a aria-label="Scroll up" href="#top">
+          <i aria-hidden="true" class="fas fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+
+    <script src="/static/page-nav.js"></script>
+    <script src="/static/script.js"></script>
+    <script src="/static/search.js"></script>
+  </body>
+</html>
